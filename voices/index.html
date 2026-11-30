@@ -1,0 +1,293 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#000000">
+<title>Голоси</title>
+<meta name="description" content="Каталог голосів для озвучки тексту: послухай і обери свій.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="../assets/tokens.css">
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<script src="config.js"></script>
+<style>
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body { margin: 0; background: var(--bg); color: var(--text); font-family: var(--font); }
+  body { min-height: 100vh; overflow-x: hidden; }
+  body::before {                     /* м'яке синє світіння зверху */
+    content: ""; position: fixed; inset: -20vh -20vw auto; height: 60vh; pointer-events: none; z-index: 0;
+    background: radial-gradient(ellipse at 50% 0%, var(--accent-glow), transparent 60%);
+    opacity: .55;
+  }
+  .wrap { position: relative; z-index: 1; max-width: 760px; margin: 0 auto; padding: 18px 16px 120px; }
+
+  header { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 4px 0 18px; }
+  .brand { font-family: var(--font-display); font-weight: 800; letter-spacing: .06em; font-size: 15px; text-decoration: none; }
+  .stat { font-size: 12px; color: var(--muted); white-space: nowrap; }
+  h1 { font-family: var(--font-display); font-weight: 700; font-size: clamp(26px, 7vw, 40px); line-height: 1.05; margin: 6px 0 6px; letter-spacing: -.01em; }
+  .lead { color: var(--muted); font-size: 14px; margin: 0 0 18px; line-height: 1.5; }
+
+  .search { position: relative; margin-bottom: 12px; }
+  .search input {
+    width: 100%; height: 48px; border-radius: 14px; border: 1px solid var(--line-2); background: var(--surface);
+    color: var(--text); font: 500 15px var(--font); padding: 0 44px 0 44px; outline: none; transition: border-color .2s;
+  }
+  .search input:focus { border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-glow); }
+  .search svg { position: absolute; left: 15px; top: 15px; width: 18px; height: 18px; color: var(--dim); }
+  .search button { position: absolute; right: 8px; top: 8px; width: 32px; height: 32px; border: 0; border-radius: 10px;
+    background: var(--surface-2); color: var(--muted); font-size: 16px; display: none; cursor: pointer; }
+  .search.has button { display: block; }
+
+  .seg { display: flex; gap: 4px; padding: 4px; background: var(--surface); border: 1px solid var(--line); border-radius: 14px; margin-bottom: 12px; }
+  .seg button { flex: 1; height: 38px; border: 0; border-radius: 10px; background: transparent; color: var(--muted);
+    font: 600 13px var(--font); cursor: pointer; transition: background .2s, color .2s; }
+  .seg button[aria-pressed="true"] { background: var(--surface-2); color: var(--text); box-shadow: inset 0 0 0 1px var(--line-2); }
+  .seg small { color: var(--accent-2); font-weight: 700; margin-left: 4px; }
+
+  .chips { display: flex; gap: 8px; overflow-x: auto; padding: 2px 0 10px; scrollbar-width: none; scroll-snap-type: x proximity; }
+  .chips::-webkit-scrollbar { display: none; }
+  .chip { flex: none; height: 34px; padding: 0 13px; border-radius: 999px; border: 1px solid var(--line-2); background: var(--surface);
+    color: var(--text); font: 600 13px var(--font); cursor: pointer; white-space: nowrap; scroll-snap-align: start;
+    display: inline-flex; align-items: center; gap: 6px; transition: border-color .2s, background .2s; }
+  .chip .n { color: var(--dim); font-weight: 600; }
+  .chip[aria-pressed="true"] { background: var(--text); color: #000; border-color: var(--text); }
+  .chip[aria-pressed="true"] .n { color: #555; }
+
+  .count { font-size: 12px; color: var(--dim); margin: 6px 2px 10px; }
+  .list { display: grid; gap: 10px; }
+  .card {
+    display: grid; grid-template-columns: 52px 1fr auto; align-items: center; gap: 12px; padding: 12px;
+    background: linear-gradient(180deg, var(--surface-2), var(--surface)); border: 1px solid var(--line); border-radius: var(--radius);
+    transition: border-color .2s, transform .2s var(--ease);
+  }
+  .card.sel { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent), 0 10px 40px -20px var(--accent-glow); }
+  .play {
+    position: relative; width: 52px; height: 52px; border-radius: 50%; border: 0; cursor: pointer; color: #000;
+    background: var(--chrome); display: grid; place-items: center; box-shadow: 0 6px 20px -8px rgba(255,255,255,.35);
+  }
+  .play:disabled { background: var(--surface-2); color: var(--dim); box-shadow: none; cursor: default; }
+  .play svg { width: 20px; height: 20px; }
+  .play .ring { position: absolute; inset: -3px; border-radius: 50%; pointer-events: none;
+    background: conic-gradient(var(--accent) calc(var(--p, 0) * 1turn), transparent 0); -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 3px), #000 0);
+    mask: radial-gradient(farthest-side, transparent calc(100% - 3px), #000 0); }
+  .meta { min-width: 0; }
+  .name { font-weight: 700; font-size: 15.5px; display: flex; align-items: center; gap: 6px; }
+  .badge { font: 700 10px var(--font); letter-spacing: .04em; padding: 3px 6px; border-radius: 6px; background: rgba(61,139,255,.14); color: var(--accent-2); }
+  .sub { color: var(--muted); font-size: 12.5px; margin-top: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .desc { color: var(--dim); font-size: 12px; margin-top: 4px; line-height: 1.4; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+  .pick { height: 38px; padding: 0 14px; border-radius: 12px; border: 1px solid var(--line-2); background: transparent; color: var(--text);
+    font: 700 13px var(--font); cursor: pointer; transition: background .2s, border-color .2s; }
+  .pick:hover { border-color: var(--accent); }
+  .card.sel .pick { background: var(--accent); border-color: var(--accent); color: #fff; }
+  .wave { display: inline-flex; gap: 2px; align-items: end; height: 12px; margin-left: 2px; }
+  .wave i { width: 2px; background: var(--accent-2); border-radius: 1px; animation: w 0.9s ease-in-out infinite; }
+  .wave i:nth-child(2) { animation-delay: .15s } .wave i:nth-child(3) { animation-delay: .3s } .wave i:nth-child(4) { animation-delay: .45s }
+  @keyframes w { 0%,100% { height: 3px } 50% { height: 12px } }
+  .empty { text-align: center; color: var(--muted); padding: 48px 12px; }
+  .more { height: 1px; }
+
+  .bar { position: fixed; left: 0; right: 0; bottom: 0; z-index: 5; padding: 12px 16px calc(12px + env(safe-area-inset-bottom));
+    background: linear-gradient(180deg, transparent, #000 40%); display: none; }
+  .bar a { display: flex; align-items: center; justify-content: center; gap: 8px; max-width: 728px; margin: 0 auto; height: 52px;
+    border-radius: 16px; background: var(--accent); color: #fff; font: 700 15px var(--font); text-decoration: none;
+    box-shadow: 0 12px 40px -12px var(--accent-glow); }
+  .bar.on { display: block; }
+
+  .sheet-bg { position: fixed; inset: 0; background: rgba(0,0,0,.6); z-index: 9; display: none; }
+  .sheet { position: fixed; left: 0; right: 0; bottom: 0; z-index: 10; max-height: 75vh; overflow: auto; background: var(--bg-2);
+    border-top: 1px solid var(--line-2); border-radius: 22px 22px 0 0; padding: 18px 16px calc(18px + env(safe-area-inset-bottom));
+    transform: translateY(100%); transition: transform .3s var(--ease); }
+  .sheet.on { transform: none; } .sheet-bg.on { display: block; }
+  .sheet h3 { font: 700 15px var(--font-display); margin: 0 0 12px; }
+  .sheet .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 8px; }
+  .sheet .chip { justify-content: space-between; width: 100%; }
+  :focus-visible { outline: 2px solid var(--accent-2); outline-offset: 2px; }
+  @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <a class="brand chrome-text" id="brand" href="../">VOCARA</a>
+    <span class="stat" id="stat"></span>
+  </header>
+  <h1>Обери <span class="chrome-text">свій голос</span></h1>
+  <p class="lead">Послухай прев'ю й натисни «Обрати» — голос одразу з'явиться в боті.</p>
+
+  <div class="search" id="searchBox">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+    <input id="q" type="search" placeholder="Ім'я, характер або код голосу" autocomplete="off" aria-label="Пошук голосу">
+    <button id="clear" aria-label="Очистити">×</button>
+  </div>
+
+  <div class="seg" id="models" role="group" aria-label="Модель"></div>
+  <div class="chips" id="langs" aria-label="Мова"></div>
+  <div class="chips" id="filters" aria-label="Фільтри"></div>
+
+  <div class="count" id="count"></div>
+  <div class="list" id="list"></div>
+  <div class="more" id="more"></div>
+</div>
+
+<div class="bar" id="bar"><a id="barBtn" href="#">Обрати</a></div>
+<div class="sheet-bg" id="sheetBg"></div>
+<div class="sheet" id="sheet" role="dialog" aria-label="Усі мови"><h3>Усі мови</h3><div class="grid" id="allLangs"></div></div>
+
+<script>
+(() => {
+  const tg = window.Telegram && Telegram.WebApp && Telegram.WebApp.initData ? Telegram.WebApp : null;
+  const APP = window.APP || { bot: "", brand: "VOCARA" };
+  const $ = (id) => document.getElementById(id);
+  const esc = (s) => String(s || "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  const plural = (n, a, b, c) => { n = Math.abs(n) % 100; const d = n % 10; return n > 10 && n < 20 ? c : d === 1 ? a : d >= 2 && d <= 4 ? b : c; };
+  const GENDER = { f: "♀ жіночий", m: "♂ чоловічий" };
+  const PER = 30;
+
+  let DATA, view = [], shown = 0, sel = null;
+  const st = { q: "", model: "all", lang: "uk", g: "all", style: "" };
+
+  if (tg) {
+    tg.ready(); tg.expand();
+    try { tg.setHeaderColor("#000000"); tg.setBackgroundColor("#000000"); tg.setBottomBarColor && tg.setBottomBarColor("#000000"); } catch (e) {}
+  }
+  $("brand").textContent = APP.brand;
+  document.title = `Голоси · ${APP.brand}`;
+
+  const audio = new Audio(); audio.preload = "none";
+  let playing = null;
+  audio.addEventListener("timeupdate", () => { const b = document.querySelector(`[data-play="${playing}"]`); if (b && audio.duration) b.style.setProperty("--p", audio.currentTime / audio.duration); });
+  audio.addEventListener("ended", () => stop());
+  function stop() {
+    const b = document.querySelector(`[data-play="${playing}"]`);
+    if (b) { b.innerHTML = ICON.play + '<span class="ring"></span>'; b.style.setProperty("--p", 0); b.closest(".card").querySelector(".wave")?.remove(); }
+    playing = null; audio.pause();
+  }
+  const ICON = {
+    play: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.4-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z"/></svg>',
+    pause: '<svg viewBox="0 0 24 24" fill="currentColor"><rect x="6.5" y="5" width="4" height="14" rx="1.2"/><rect x="13.5" y="5" width="4" height="14" rx="1.2"/></svg>',
+    mute: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="m22 9-6 6m0-6 6 6"/></svg>',
+  };
+
+  function togglePlay(code) {
+    if (playing === code) return stop();
+    stop();
+    audio.src = `audio/${code}.mp3`; audio.play().catch(() => {});
+    playing = code;
+    const b = document.querySelector(`[data-play="${code}"]`);
+    if (b) { b.innerHTML = ICON.pause + '<span class="ring"></span>'; b.closest(".card").querySelector(".name").insertAdjacentHTML("beforeend", '<span class="wave"><i></i><i></i><i></i><i></i></span>'); }
+    tg?.HapticFeedback?.impactOccurred("light");
+  }
+
+  function link(code) { return `https://t.me/${APP.bot}?start=${code}`; }
+  function choose(code) {
+    const v = DATA.voices.find((x) => x.c === code);
+    sel = code;
+    document.querySelectorAll(".card.sel").forEach((c) => c.classList.remove("sel"));
+    document.querySelector(`[data-card="${code}"]`)?.classList.add("sel");
+    const label = `Обрати ${v.n}`;
+    if (tg) {
+      tg.HapticFeedback?.selectionChanged();
+      tg.MainButton.setParams({ text: label, color: "#3d8bff", text_color: "#ffffff", is_visible: true, is_active: true });
+    } else {
+      $("barBtn").textContent = `${label} в Telegram`; $("barBtn").href = link(code); $("bar").classList.add("on");
+    }
+  }
+  function confirmPick() {
+    if (!sel) return;
+    stop();
+    tg.HapticFeedback?.notificationOccurred("success");
+    tg.openTelegramLink(link(sel));
+    setTimeout(() => tg.close(), 150);
+  }
+  if (tg) tg.MainButton.onClick(confirmPick);
+
+  function langName(l) { const x = DATA.langs[l] || ["🌐", l]; return `${x[0]} ${x[1]}`; }
+  function rate(v) { return DATA.models[v.e]?.rate || 1; }
+
+  function filter() {
+    const q = st.q.trim().toLowerCase();
+    view = DATA.voices.filter((v) =>
+      (st.model === "all" || v.e === st.model) &&
+      (q ? true : st.lang === "all" || v.l === st.lang) &&
+      (st.g === "all" || v.g === st.g) &&
+      (!st.style || (st.style === "pop" ? v.pop > 0 : v.s.includes(st.style))) &&
+      (!q || v.c === q || v.n.toLowerCase().includes(q) || v.t.toLowerCase().includes(q) || v.d.toLowerCase().includes(q)));
+    if (st.style === "pop") view.sort((a, b) => b.pop - a.pop);
+    shown = 0; $("list").innerHTML = ""; more();
+    $("count").textContent = view.length ? `${view.length} ${plural(view.length, "голос", "голоси", "голосів")}` + (q ? ` за запитом «${st.q.trim()}»` : "") : "";
+    if (!view.length) $("list").innerHTML = '<div class="empty">Нічого не знайдено. Спробуй іншу мову або слово.</div>';
+  }
+
+  function card(v) {
+    const r = rate(v);
+    return `<div class="card${v.c === sel ? " sel" : ""}" data-card="${v.c}">
+      <button class="play" data-play="${v.c}" ${v.p ? "" : "disabled"} aria-label="${v.p ? "Послухати " + esc(v.n) : "Прев'ю скоро"}">${v.p ? ICON.play : ICON.mute}<span class="ring"></span></button>
+      <div class="meta">
+        <div class="name">${esc(v.n)}${r > 1 ? ` <span class="badge">STUDIO ×${r}</span>` : ""}</div>
+        <div class="sub">${langName(v.l)} · ${GENDER[v.g] || ""}${v.t ? " · " + esc(v.t) : ""}</div>
+        ${v.d ? `<div class="desc">${esc(v.d)}</div>` : ""}
+      </div>
+      <button class="pick" data-pick="${v.c}">${v.c === sel ? "Обрано" : "Обрати"}</button>
+    </div>`;
+  }
+  function more() {
+    if (shown >= view.length) return;
+    $("list").insertAdjacentHTML("beforeend", view.slice(shown, shown + PER).map(card).join(""));
+    shown += PER;
+  }
+  new IntersectionObserver((e) => e[0].isIntersecting && more(), { rootMargin: "600px" }).observe($("more"));
+
+  $("list").addEventListener("click", (e) => {
+    const p = e.target.closest("[data-play]"); if (p && !p.disabled) return togglePlay(p.dataset.play);
+    const k = e.target.closest("[data-pick]"); if (k) { choose(k.dataset.pick); document.querySelectorAll("[data-pick]").forEach((b) => b.textContent = b.dataset.pick === sel ? "Обрано" : "Обрати"); }
+  });
+
+  function chips(el, items, key) {
+    el.innerHTML = items.map(([val, label, n]) => `<button class="chip" data-k="${key}" data-v="${val}" aria-pressed="${st[key] === val}">${label}${n != null ? ` <span class="n">${n}</span>` : ""}</button>`).join("");
+  }
+  function renderControls() {
+    const cnt = {}; DATA.voices.forEach((v) => (st.model === "all" || v.e === st.model) && (cnt[v.l] = (cnt[v.l] || 0) + 1));
+    const langs = Object.keys(cnt).sort((a, b) => (DATA.first.indexOf(a) + 1 || 99) - (DATA.first.indexOf(b) + 1 || 99) || cnt[b] - cnt[a]);
+    const top = langs.slice(0, 8);
+    if (!top.includes(st.lang) && st.lang !== "all") top.unshift(st.lang);
+    chips($("langs"), [...top.map((l) => [l, langName(l), cnt[l] || 0]), ["more", "Усі мови ›", null]], "lang");
+    chips($("allLangs"), [["all", "🌐 Усі", Object.values(cnt).reduce((a, b) => a + b, 0)], ...langs.map((l) => [l, langName(l), cnt[l]])], "lang");
+    const styles = [["", "Усі стилі"], ["pop", "★ Популярні"], ...[...new Set(DATA.voices.flatMap((v) => v.s))].filter((s) => s !== "Популярний").map((s) => [s, s])];
+    $("filters").innerHTML = [["all", "Усі"], ["f", "♀ Жіночі"], ["m", "♂ Чоловічі"]].map(([v, l]) => `<button class="chip" data-k="g" data-v="${v}" aria-pressed="${st.g === v}">${l}</button>`).join("") +
+      styles.map(([v, l]) => `<button class="chip" data-k="style" data-v="${v}" aria-pressed="${st.style === v}">${l}</button>`).join("");
+    const m = DATA.models, nAll = DATA.voices.length, nByE = (e) => DATA.voices.filter((v) => v.e === e).length;
+    $("models").innerHTML = [["all", "Усі", ""], ["neo", m.neo.name.split(" ").pop(), ""], ["studio", m.studio.name.split(" ").pop(), `×${m.studio.rate}`]]
+      .map(([k, l, x]) => `<button data-model="${k}" aria-pressed="${st.model === k}" ${k !== "all" && !nByE(k) ? 'title="Скоро"' : ""}>${l}${x ? `<small>${x}</small>` : ""}${k !== "all" && !nByE(k) ? ' <small style="color:var(--dim)">скоро</small>' : ""}</button>`).join("");
+    $("stat").textContent = `${nAll} ${plural(nAll, "голос", "голоси", "голосів")} · ${Object.keys(DATA.langs).length} ${plural(Object.keys(DATA.langs).length, "мова", "мови", "мов")}`;
+  }
+
+  document.addEventListener("click", (e) => {
+    const c = e.target.closest(".chip");
+    if (c) {
+      const k = c.dataset.k, v = c.dataset.v;
+      if (k === "lang" && v === "more") { $("sheet").classList.add("on"); $("sheetBg").classList.add("on"); return; }
+      st[k] = v; $("sheet").classList.remove("on"); $("sheetBg").classList.remove("on");
+      if (k === "lang" && st.q) { st.q = ""; $("q").value = ""; $("searchBox").classList.remove("has"); }
+      stop(); renderControls(); filter(); tg?.HapticFeedback?.selectionChanged(); return;
+    }
+    const m = e.target.closest("[data-model]");
+    if (m) { st.model = m.dataset.model; if (st.model !== "all") st.lang = "all"; stop(); renderControls(); filter(); }
+  });
+  $("sheetBg").onclick = () => { $("sheet").classList.remove("on"); $("sheetBg").classList.remove("on"); };
+  let t; $("q").addEventListener("input", (e) => { st.q = e.target.value; $("searchBox").classList.toggle("has", !!st.q); clearTimeout(t); t = setTimeout(filter, 150); });
+  $("clear").onclick = () => { st.q = ""; $("q").value = ""; $("searchBox").classList.remove("has"); filter(); };
+
+  // ?v=<код> — підсвітити поточний голос; ?lang=xx — стартова мова
+  const P = new URLSearchParams(location.search);
+  fetch("voices.json").then((r) => r.json()).then((d) => {
+    DATA = d;
+    const cur = P.get("v") && d.voices.find((x) => x.c === P.get("v"));
+    if (P.get("lang")) st.lang = P.get("lang"); else if (cur) st.lang = cur.l;
+    if (cur) sel = cur.c;
+    renderControls(); filter();
+  });
+})();
+</script>
+</body>
+</html>

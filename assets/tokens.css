@@ -1,0 +1,32 @@
+/* Дизайн-токени бренду — стиль «Studio Black»: чорний, хром, електричний синій.
+   Спільні для лендингу (/) і каталогу голосів (/voices/, він же Telegram Mini App). */
+@import url("https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700;800&family=Manrope:wght@400;500;600;700&display=swap");
+
+:root {
+  --bg: #000;
+  --bg-2: #07080b;
+  --surface: #0d0f13;
+  --surface-2: #14171d;
+  --line: rgba(255, 255, 255, .08);
+  --line-2: rgba(255, 255, 255, .14);
+  --text: #f4f6f9;
+  --muted: #8b919c;
+  --dim: #5a606b;
+  --accent: #3d8bff;          /* електричний синій */
+  --accent-2: #7fb4ff;
+  --accent-glow: rgba(61, 139, 255, .35);
+  --ok: #3ddc97;
+  --chrome: linear-gradient(180deg, #ffffff 0%, #c9d0d9 38%, #7d8794 55%, #e8edf3 78%, #ffffff 100%);
+  --radius: 18px;
+  --radius-sm: 12px;
+  --font-display: "Unbounded", system-ui, sans-serif;
+  --font: "Manrope", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --ease: cubic-bezier(.2, .8, .2, 1);
+}
+
+.chrome-text {
+  background: var(--chrome);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
