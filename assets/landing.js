@@ -6,7 +6,7 @@
   // bot і brand беруться з voices/config.js (генерує build.py з .env); тут — запасні значення.
   var APP = window.APP || {};
   var SITE = {
-    bot: APP.bot || "test4342mkf_bot",   // юзернейм бота без @
+    bot: APP.bot || "vocara_ai_bot",   // юзернейм бота без @
     brand: APP.brand || "VOCARA",       // назва бренду
     support: APP.support || "",         // юзернейм менеджера без @ (порожньо — підтримка через бота)
     bonus: 3000,                        // вітальний бонус, config.py → WELCOME_BONUS

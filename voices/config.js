@@ -1,1 +1,1 @@
-window.APP={bot:"test4342mkf_bot",brand:"VOCARA"};
+window.APP={bot:"vocara_ai_bot",brand:"VOCARA"};
