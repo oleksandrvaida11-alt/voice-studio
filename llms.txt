@@ -7,19 +7,22 @@
 - Документація: https://oleksandrvaida11-alt.github.io/voice-studio/api/
 - Ключ: у боті @vocara_ai_bot → меню «🔑 API» → «Створити ключ». Бот показує ключ (vk_live_…) і базову адресу API.
 - Авторизація: заголовок `Authorization: Bearer $VOCARA_API_KEY`. База: `$VOCARA_API_BASE/v1`.
-- `GET /v1/me` — баланс і ліміти.
-- `GET /v1/voices?model=neo|pro&lang=uk&gender=m|f&q=…` — каталог; голос задається кодом (`v…` — Neo, `p…` — Pro).
-- `POST /v1/estimate {text, voice}` — ціна до запуску, безкоштовно.
-- `POST /v1/speech {text, voice, speed?, language?, stability?, similarity?, wait?, callback_url?}` — озвучка; з `wait: true` повертає `audio/mpeg`, інакше задачу `202`.
+- `GET /v1/me` — баланс, тарифи, ліміти й назва ключа.
+- `GET /v1/voices?model=neo|pro&lang=uk&gender=m|f&q=…&limit=50&cursor=…` — каталог (`data`, `total`, `next_cursor`); `lang` — рідна мова голосу; голос задається кодом (`v…` — Neo, `p…` — Pro); `preview_url` може бути null.
+- `POST /v1/estimate {text, voice}` або `{script, roles}` — ціна до запуску (`cost`, `balance_after`, `enough`), безкоштовно.
+- `POST /v1/speech {text, voice, speed?, language?, stability?, similarity?, wait?, callback_url?}` — озвучка; типово (`wait: false`) повертає задачу `202`; з `wait: true` чекає до 120 с і повертає `audio/mpeg`, інакше теж `202`.
 - `POST /v1/dialogues {script: "Ім'я: репліка\n…", roles: {Ім'я: код}}` — діалог до 15 ролей (лише Neo), пауза `{пауза: 1}`.
-- `GET /v1/jobs/{id}` і `/v1/jobs/{id}/audio` — стан і MP3 задачі.
-- Помилки: `{"error": {"code", "message", "request_id"}}`; 401 invalid_api_key, 402 insufficient_credits, 404 voice_not_found, 413 text_too_long, 429 rate_limited, 503 maintenance.
+- `GET /v1/jobs/{id}` — стан (`queued|processing|done|failed`), `audio_url` з токеном (24 год, без ключа), `error {code: maintenance|synthesis_failed, message}`; при збої кредити повертаються, `cost: 0`.
+- `GET /v1/jobs/{id}/audio` — MP3 з ключем (`409 job_not_ready`, поки не готово); `GET /v1/jobs` — задачі ключа за 30 днів.
+- `Idempotency-Key` на POST: повтор за 24 год повертає ту саму задачу (`200`, `Idempotent-Replayed: true`).
+- Вебхук: `callback_url` (https) → POST з `X-Vocara-Signature: sha256=<hex HMAC-SHA256 тіла>`, секрет = hex(HMAC-SHA256(ключ_API, "webhook")).
+- Помилки: `{"error": {"code", "message", "request_id"}}` (у 402 ще `need`, `balance`); 400 invalid_request, 401 invalid_api_key, 402 insufficient_credits, 404 voice_not_found|job_not_found|not_found, 409 model_mismatch|job_not_ready, 413 text_too_long, 429 rate_limited, 503 maintenance, 500 internal_error.
 - Ліміти: 60 запитів/хв, 3 задачі одночасно, 100 000 символів за запит, файли — 24 год.
 
 ## MCP для агентів
 
 - Сервер: `npx -y vocara-mcp`, змінні `VOCARA_API_KEY`, `VOCARA_API_BASE`, необов'язково `VOCARA_OUTPUT_DIR`.
-- Інструменти: `list_voices`, `estimate`, `speak`, `dialogue`, `balance`.
+- Інструменти: `list_voices`, `estimate`, `speak`, `dialogue`, `balance`; `speak` і `dialogue` зберігають MP3 (параметр `filename`) і самі дочікуються довгих задач.
 - Claude Code: `claude mcp add --transport stdio --scope user --env VOCARA_API_KEY=… --env VOCARA_API_BASE=… vocara -- npx -y vocara-mcp`
 
 ## Інше

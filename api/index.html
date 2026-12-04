@@ -226,8 +226,8 @@ curl "$VOCARA_API_BASE/v1/speech" …</pre>
           <ul class="tools">
             <li><code>list_voices</code><b>Підібрати голос</b><span>За мовою, статтю, моделлю чи описом.</span></li>
             <li><code>estimate</code><b>Порахувати ціну</b><span>До запуску, безкоштовно.</span></li>
-            <li><code>speak</code><b>Озвучити текст</b><span>Neo або Pro, темп, мова, налаштування голосу.</span></li>
-            <li><code>dialogue</code><b>Зібрати діалог</b><span>До 15 ролей, паузи між репліками.</span></li>
+            <li><code>speak</code><b>Озвучити текст</b><span>Neo або Pro, темп, мова, налаштування голосу, назва файлу.</span></li>
+            <li><code>dialogue</code><b>Зібрати діалог</b><span>До 15 ролей, паузи між репліками; довгий — дочекається сам.</span></li>
             <li><code>balance</code><b>Перевірити баланс</b><span>Скільки кредитів лишилось.</span></li>
           </ul>
           <p class="prompt"><small>Спробуй сказати агенту</small>«Озвуч розділ README українською чоловічим голосом, спершу покажи ціну».</p>
@@ -338,7 +338,7 @@ gemini mcp add -s user \
           <article class="ep" id="base">
             <h3>Адреса й формати</h3>
             <p>Базову адресу API бот показує разом із ключем; у прикладах вона — змінна <code>VOCARA_API_BASE</code>. Запити й відповіді — JSON у UTF-8, аудіо — <code>audio/mpeg</code> (MP3, 44,1 кГц, 128 кбіт/с). Час — ISO-8601 UTC. Голос задається коротким кодом із каталогу: <code>v…</code> — Neo, <code>p…</code> — Pro.</p>
-            <p>Щоб повтор запиту після обриву зв'язку не списав кредити двічі, додай заголовок <code>Idempotency-Key</code> із будь-яким унікальним рядком: протягом 24 годин повтор поверне ту саму задачу.</p>
+            <p>Щоб повтор запиту після обриву зв'язку не списав кредити двічі, додай заголовок <code>Idempotency-Key</code> із будь-яким унікальним рядком: протягом 24 годин повтор поверне ту саму задачу з кодом <code>200</code> і заголовком <code>Idempotent-Replayed: true</code>, без повторного списання.</p>
           </article>
 
           <article class="ep" id="models-api">
@@ -358,23 +358,24 @@ gemini mcp add -s user \
   "user_id": 123456789,
   "balance": 20932,
   "rates": { "neo": 1.0, "pro": 1.5 },
-  "limits": { "max_chars": 100000, "rpm": 60, "concurrent_jobs": 3 }
+  "limits": { "max_chars": 100000, "rpm": 60, "concurrent_jobs": 3 },
+  "key": { "name": "Claude Code", "masked": "vk_live_…abcd" }
 }</code></pre></div>
           </article>
 
           <article class="ep" id="voices">
             <h3>Каталог голосів</h3>
             <span class="route"><span class="m m--get">GET</span>/v1/voices</span>
-            <p>Той самий каталог, що в боті й на <a class="link" href="../voices/">сторінці голосів</a>. Один голос — <code>GET /v1/voices/{id}</code>.</p>
+            <p>Той самий каталог, що в боті й на <a class="link" href="../voices/">сторінці голосів</a>: імена, описи й категорії однакові. Один голос — <code>GET /v1/voices/{id}</code>. Без <code>model</code> спершу йдуть Neo, потім Pro. <code>preview_url</code> буває <code>null</code>, якщо для голосу немає прослуховування.</p>
             <div class="ep__grid">
               <table class="params">
                 <thead><tr><th>Параметр</th><th>Опис</th></tr></thead>
                 <tbody>
                   <tr><td><code>model</code><span class="opt">необов'язково</span></td><td><code>neo</code> або <code>pro</code></td></tr>
-                  <tr><td><code>lang</code><span class="opt">необов'язково</span></td><td>код мови: <code>uk</code>, <code>en</code>, <code>pl</code>…</td></tr>
+                  <tr><td><code>lang</code><span class="opt">необов'язково</span></td><td>рідна мова голосу: <code>uk</code>, <code>en</code>, <code>pl</code>…</td></tr>
                   <tr><td><code>gender</code><span class="opt">необов'язково</span></td><td><code>m</code> або <code>f</code></td></tr>
-                  <tr><td><code>q</code><span class="opt">необов'язково</span></td><td>пошук за іменем чи описом</td></tr>
-                  <tr><td><code>limit</code>, <code>cursor</code><span class="opt">необов'язково</span></td><td>до 100 за сторінку, далі — <code>next_cursor</code></td></tr>
+                  <tr><td><code>q</code><span class="opt">необов'язково</span></td><td>пошук за іменем, описом або точний код</td></tr>
+                  <tr><td><code>limit</code>, <code>cursor</code><span class="opt">необов'язково</span></td><td>до 100 за сторінку (типово 50), далі — <code>next_cursor</code></td></tr>
                 </tbody>
               </table>
               <div class="code code--sm"><pre data-lang="json"><code>{
@@ -384,9 +385,12 @@ gemini mcp add -s user \
     "model": "neo",
     "lang": "uk",
     "gender": "m",
+    "tagline": "Уважний помічник",
+    "tags": ["Розмовний"],
     "preview_url": "https://…/v42b516.mp3"
   }],
-  "next_cursor": "eyJvIjo1MH0"
+  "total": 89,
+  "next_cursor": "50"
 }</code></pre></div>
             </div>
           </article>
@@ -394,17 +398,17 @@ gemini mcp add -s user \
           <article class="ep" id="estimate">
             <h3>Ціна до запуску</h3>
             <span class="route"><span class="m m--post">POST</span>/v1/estimate</span>
-            <p>Безкоштовно: скільки символів, скільки кредитів і що лишиться на балансі.</p>
+            <p>Безкоштовно: скільки символів, скільки кредитів, що лишиться на балансі й чи вистачає (<code>enough</code>). Для діалогу передай <code>script</code> і <code>roles</code> замість <code>text</code> і <code>voice</code>.</p>
             <div class="ep__grid">
               <div class="code code--sm"><div class="code__lbl" style="padding-left:18px">Запит</div><pre data-lang="json"><code>{ "text": "Привіт!", "voice": "v42b516" }</code></pre></div>
-              <div class="code code--sm"><div class="code__lbl" style="padding-left:18px">Відповідь</div><pre data-lang="json"><code>{ "chars": 7, "model": "neo", "cost": 7, "balance_after": 20925 }</code></pre></div>
+              <div class="code code--sm"><div class="code__lbl" style="padding-left:18px">Відповідь</div><pre data-lang="json"><code>{ "chars": 7, "model": "neo", "cost": 7, "balance_after": 20925, "enough": true }</code></pre></div>
             </div>
           </article>
 
           <article class="ep" id="speech">
             <h3>Озвучка тексту</h3>
             <span class="route"><span class="m m--post">POST</span>/v1/speech</span>
-            <p>З <code>"wait": true</code> сервер чекає до 120 секунд і віддає MP3 одразу (заголовки <code>X-Job-Id</code>, <code>X-Cost</code>, <code>X-Balance</code>). Інакше або якщо текст довгий — відповідь <code>202</code> із задачею, яку забирають через <a class="link" href="#jobs">/jobs</a> чи <a class="link" href="#webhooks">вебхук</a>.</p>
+            <p>Типово відповідь — <code>202</code> із задачею, яку забирають через <a class="link" href="#jobs">/jobs</a> чи <a class="link" href="#webhooks">вебхук</a>. З <code>"wait": true</code> сервер чекає до 120 секунд і віддає MP3 одразу (заголовки <code>X-Job-Id</code>, <code>X-Cost</code>, <code>X-Balance</code>); якщо не встиг — теж <code>202</code> із задачею. Якщо озвучка не вдалась, прийде <a class="link" href="#errors">помилка</a> з полем <code>job_id</code>, а кредити вже повернуто.</p>
             <div class="ep__grid">
               <table class="params">
                 <thead><tr><th>Поле</th><th>Опис</th></tr></thead>
@@ -415,7 +419,7 @@ gemini mcp add -s user \
                   <tr><td><code>language</code></td><td>лише Pro: код мови або <code>auto</code></td></tr>
                   <tr><td><code>stability</code></td><td>лише Pro, 0–1: нижче — виразніше, вище — рівніше</td></tr>
                   <tr><td><code>similarity</code></td><td>лише Pro, 0–1: наскільки близько до оригіналу</td></tr>
-                  <tr><td><code>wait</code></td><td><code>true</code> — одразу MP3; <code>false</code> — задача</td></tr>
+                  <tr><td><code>wait</code></td><td><code>true</code> — одразу MP3; типово <code>false</code> — задача</td></tr>
                   <tr><td><code>callback_url</code></td><td>куди надіслати результат, див. вебхуки</td></tr>
                 </tbody>
               </table>
@@ -438,50 +442,67 @@ gemini mcp add -s user \
             <div class="code code--sm"><pre data-lang="json"><code>{
   "script": "Анна: Привіт! Ти вже чув новину? {пауза: 1}\nМарк: Розповідай.",
   "roles": { "Анна": "v…", "Марк": "v…" },
-  "speed": "normal"
+  "speed": "normal",
+  "wait": true
 }</code></pre></div>
           </article>
 
           <article class="ep" id="jobs">
             <h3>Задачі</h3>
             <span class="route"><span class="m m--get">GET</span>/v1/jobs/{id}</span>
-            <p>Стан: <code>queued</code> → <code>processing</code> → <code>done</code> або <code>failed</code>. Файл — за <code>audio_url</code> (живе 24 години) чи <code>GET /v1/jobs/{id}/audio</code>. Останні задачі ключа — <code>GET /v1/jobs</code>. Готові файли також з'являються в «Моїх файлах» бота.</p>
+            <p>Стан: <code>queued</code> → <code>processing</code> → <code>done</code> або <code>failed</code>. Файл — за <code>audio_url</code>: це посилання з токеном, воно відкривається без ключа 24 години. Або <code>GET /v1/jobs/{id}/audio</code> із ключем (<code>409 job_not_ready</code>, поки задача не готова). Задачі ключа за 30 днів — <code>GET /v1/jobs</code>. Готові файли також з'являються в «Моїх файлах» бота.</p>
             <div class="code code--sm"><pre data-lang="json"><code>{
   "id": "job_8f3kq2",
   "status": "done",
   "kind": "speech",
+  "voice": "v42b516",
+  "model": "neo",
   "chars": 1240,
   "cost": 1240,
-  "audio_url": "https://…/job_8f3kq2.mp3",
-  "duration_sec": 74.2
+  "progress": 1.0,
+  "audio_url": "$VOCARA_API_BASE/v1/files/job_8f3kq2.mp3?t=…",
+  "duration_sec": 74.2,
+  "error": null
 }</code></pre></div>
+            <p>Якщо задача впала, <code>status</code> — <code>failed</code>, <code>cost</code> — 0, а <code>error</code> — об'єкт <code>{ "code": "maintenance" | "synthesis_failed", "message": "…" }</code>: кредити повернуто автоматично. У діалогу замість <code>voice</code> — <code>roles</code>.</p>
           </article>
 
           <article class="ep" id="webhooks">
             <h3>Вебхуки</h3>
-            <p>Передай <code>callback_url</code> — і не потрібно опитувати статус. Коли задача завершиться, ми надішлемо <code>POST</code> з об'єктом задачі й підписом <code>X-Vocara-Signature: sha256=…</code> (HMAC тіла запиту). Перевір підпис, перш ніж довіряти даним.</p>
+            <p>Передай <code>callback_url</code> (публічна адреса <code>https</code>) — і не потрібно опитувати статус. Коли задача завершиться, ми надішлемо <code>POST</code> з об'єктом задачі й підписом <code>X-Vocara-Signature: sha256=…</code> (HMAC-SHA256 тіла). Секрет підпису рахується з твого ключа API — окремо його зберігати не треба. Чекаємо відповідь <code>2xx</code> за 10 секунд; інакше ще три спроби: через 5 с, 30 с і 2 хв.</p>
             <div class="code code--sm"><pre data-lang="py"><code>import hmac, hashlib
 
-def is_valid(body: bytes, header: str, secret: str) -> bool:
+def is_valid(body: bytes, header: str, api_key: str) -> bool:
+    secret = hmac.new(api_key.encode(), b"webhook", hashlib.sha256).hexdigest()
     sig = hmac.new(secret.encode(), body, hashlib.sha256).hexdigest()
     return hmac.compare_digest("sha256=" + sig, header)</code></pre></div>
           </article>
 
           <article class="ep" id="errors">
             <h3>Помилки</h3>
-            <p>Формат завжди однаковий — людське пояснення українською і <code>request_id</code> для підтримки:</p>
-            <div class="code code--sm"><pre data-lang="json"><code>{ "error": { "code": "insufficient_credits", "message": "Потрібно 1 500 кредитів, на балансі 320.", "request_id": "req_2Hx9" } }</code></pre></div>
+            <p>Формат завжди однаковий — людське пояснення українською і <code>request_id</code> для підтримки. У <code>402</code> є ще <code>need</code> і <code>balance</code>, а якщо впала задача з <code>"wait": true</code> — <code>job_id</code>:</p>
+            <div class="code code--sm"><pre data-lang="json"><code>{
+  "error": {
+    "code": "insufficient_credits",
+    "message": "Потрібно 1 500 кредитів, на балансі 320.",
+    "need": 1500,
+    "balance": 320,
+    "request_id": "req_2Hx9"
+  }
+}</code></pre></div>
             <table class="params" style="margin-top:18px">
               <thead><tr><th>Код</th><th>Що сталося й що робити</th></tr></thead>
               <tbody>
                 <tr><td><code>400 invalid_request</code></td><td>Немає поля чи не той тип — дивись <code>message</code>.</td></tr>
                 <tr><td><code>401 invalid_api_key</code></td><td>Ключа немає або його відкликано — створи новий у боті.</td></tr>
                 <tr><td><code>402 insufficient_credits</code></td><td>Бракує кредитів — поповни баланс у боті.</td></tr>
-                <tr><td><code>404 voice_not_found</code></td><td>Такого голосу немає — перевір код у каталозі.</td></tr>
+                <tr><td><code>404 voice_not_found</code></td><td>Такого голосу немає — перевір код у каталозі. Схожі: <code>job_not_found</code>, <code>not_found</code> (немає такої адреси).</td></tr>
                 <tr><td><code>409 model_mismatch</code></td><td>Параметри Pro для голосу Neo або діалог із голосом Pro.</td></tr>
+                <tr><td><code>409 job_not_ready</code></td><td>Аудіо задачі ще не готове — дочекайся <code>done</code>.</td></tr>
                 <tr><td><code>413 text_too_long</code></td><td>Понад 100 000 символів — поділи текст.</td></tr>
                 <tr><td><code>429 rate_limited</code></td><td>Забагато запитів — зачекай <code>Retry-After</code> секунд.</td></tr>
-                <tr><td><code>503 maintenance</code></td><td>Коротке обслуговування — повтори після <code>Retry-After</code>; кредити не списано.</td></tr>
+                <tr><td><code>503 maintenance</code></td><td>Коротке обслуговування — повтори після <code>Retry-After</code>; кредити не списано або вже повернуто.</td></tr>
+                <tr><td><code>500 internal_error</code></td><td>Збій на нашому боці — повтори запит; якщо є <code>job_id</code>, кредити повернуто.</td></tr>
               </tbody>
             </table>
           </article>
