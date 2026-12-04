@@ -72,7 +72,7 @@
 .step3::before { counter-increment: s; content: "0" counter(s); font: 800 13px var(--mono); color: var(--accent-2); letter-spacing: .08em; }
 .step3 h3 { font: 700 21px/1.2 var(--font-display); letter-spacing: -.02em; margin: 12px 0 8px; }
 .step3 p { color: var(--muted); margin: 0 0 18px; }
-.step3__vis { margin-top: auto; border-radius: 16px; border: 1px solid var(--line); background: var(--code-bg); padding: 14px 16px; font: 500 12.5px/1.7 var(--mono); color: #c4c9d1; min-height: 112px; }
+.step3__vis { white-space: pre-wrap; overflow-wrap: anywhere; margin-top: auto; border-radius: 16px; border: 1px solid var(--line); background: var(--code-bg); padding: 14px 16px; font: 500 12.5px/1.7 var(--mono); color: #c4c9d1; min-height: 112px; }
 .tgmsg { display: flex; flex-direction: column; gap: 8px; font-family: var(--font); font-size: 13.5px; }
 .tgmsg__in { align-self: flex-start; max-width: 92%; padding: 9px 12px; border-radius: 14px 14px 14px 4px; background: #1b2230; color: #e8edf3; }
 .tgmsg__in code { display: block; margin-top: 6px; padding: 7px 9px; border-radius: 8px; background: rgba(0, 0, 0, .4); font: 500 12px var(--mono); color: var(--ok); word-break: break-all; }

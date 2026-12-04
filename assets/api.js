@@ -72,7 +72,7 @@
       var box = btn.closest("[data-tabs]") || btn.parentNode;
       var pre = $$("pre[data-pane]", box).filter(function (p) { return !p.hidden; })[0] || box.querySelector("pre");
       var txt = pre.dataset.src || pre.textContent, lbl = btn.querySelector("span");
-      var ok = function () { btn.classList.add("is-done"); lbl.textContent = "Скопійовано"; setTimeout(function () { btn.classList.remove("is-done"); lbl.textContent = "Копіювати"; }, 1600); };
+      var ok = function () { btn.classList.add("is-done"); lbl.textContent = (SITE.t || {}).copied || "Скопійовано"; setTimeout(function () { btn.classList.remove("is-done"); lbl.textContent = (SITE.t || {}).copy || "Копіювати"; }, 1600); };
       if (navigator.clipboard) navigator.clipboard.writeText(txt).then(ok, function () {}); else {
         var ta = document.createElement("textarea"); ta.value = txt; document.body.appendChild(ta); ta.select();
         try { document.execCommand("copy"); ok(); } catch (e) {} ta.remove();

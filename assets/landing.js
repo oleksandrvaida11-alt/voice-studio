@@ -25,10 +25,39 @@
   };
   window.SITE = SITE;
 
+  // ── мова сторінки: тексти, які малює скрипт (тексти в HTML перекладає i18n/translate.py) ──
+  var LANG = (document.documentElement.lang || "uk").slice(0, 2);
+  var T = {
+    uk: { loc: "uk-UA", open: "Відкрити меню", close: "Закрити меню", listen: "Прослухати", pause: "Пауза", pending: "Прев'ю ще готується",
+          min: " хв", h: " год", audio: "озвучки", permil: "за 1 млн символів", vplay: "Відтворити відео", vpause: "Поставити відео на паузу",
+          tax: "РНОКПП", copy: "Копіювати", copied: "Скопійовано", plural: "slavic" },
+    en: { loc: "en-US", open: "Open menu", close: "Close menu", listen: "Play", pause: "Pause", pending: "Preview coming soon",
+          min: " min", h: " h", audio: "of audio", permil: "per 1M characters", vplay: "Play video", vpause: "Pause video",
+          tax: "Tax ID", copy: "Copy", copied: "Copied", plural: "one" },
+    ru: { loc: "ru-RU", open: "Открыть меню", close: "Закрыть меню", listen: "Прослушать", pause: "Пауза", pending: "Превью ещё готовится",
+          min: " мин", h: " ч", audio: "озвучки", permil: "за 1 млн символов", vplay: "Воспроизвести видео", vpause: "Поставить видео на паузу",
+          tax: "РНОКПП", copy: "Копировать", copied: "Скопировано", plural: "slavic" },
+    es: { loc: "es-ES", open: "Abrir menú", close: "Cerrar menú", listen: "Escuchar", pause: "Pausar", pending: "La vista previa aún se está preparando",
+          min: " min", h: " h", audio: "de audio", permil: "por 1 M de caracteres", vplay: "Reproducir el vídeo", vpause: "Pausar el vídeo",
+          tax: "ID fiscal", copy: "Copiar", copied: "Copiado", plural: "one" },
+    pt: { loc: "pt-BR", open: "Abrir menu", close: "Fechar menu", listen: "Ouvir", pause: "Pausar", pending: "A prévia ainda está sendo preparada",
+          min: " min", h: " h", audio: "de áudio", permil: "por 1 mi de caracteres", vplay: "Reproduzir o vídeo", vpause: "Pausar o vídeo",
+          tax: "ID fiscal", copy: "Copiar", copied: "Copiado", plural: "one" },
+    tr: { loc: "tr-TR", open: "Menüyü aç", close: "Menüyü kapat", listen: "Dinle", pause: "Duraklat", pending: "Önizleme hazırlanıyor",
+          min: " dk", h: " sa", audio: "seslendirme", permil: "1 milyon karakter başına", vplay: "Videoyu oynat", vpause: "Videoyu duraklat",
+          tax: "Vergi no", copy: "Kopyala", copied: "Kopyalandı", plural: "none" },
+    vi: { loc: "vi-VN", open: "Mở menu", close: "Đóng menu", listen: "Nghe", pause: "Tạm dừng", pending: "Bản nghe thử đang được chuẩn bị",
+          min: " phút", h: " giờ", audio: "âm thanh", permil: "cho 1 triệu ký tự", vplay: "Phát video", vpause: "Tạm dừng video",
+          tax: "MST", copy: "Sao chép", copied: "Đã sao chép", plural: "none" }
+  };
+  var L = T[LANG] || T.uk;
+  SITE.lang = LANG;
+  SITE.t = L;
+
   var doc = document.documentElement;
   doc.classList.add("js");
   var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
-  var nf = new Intl.NumberFormat("uk-UA");
+  var nf = new Intl.NumberFormat(L.loc);
 
   // ── бренд і посилання ─────────────────────────────────────────────
   var tg = "https://t.me/" + SITE.bot;
@@ -46,7 +75,7 @@
   });
   $$("[data-legal-empty]").forEach(function (el) { el.hidden = legalAny; });
   $$("[data-legal-line]").forEach(function (el) {
-    var l = SITE.legal, parts = [l.name, l.taxId ? "РНОКПП " + l.taxId : ""].filter(Boolean);
+    var l = SITE.legal, parts = [l.name, l.taxId ? L.tax + " " + l.taxId : ""].filter(Boolean);
     el.textContent = parts.length ? " " + parts.join(" · ") : "";
   });
   $$("[data-year]").forEach(function (el) { el.textContent = new Date().getFullYear(); });
@@ -66,7 +95,7 @@
     nav.classList.toggle("is-open", open);
     hdr.classList.toggle("menu-open", open);
     burger.setAttribute("aria-expanded", String(open));
-    burger.setAttribute("aria-label", open ? "Закрити меню" : "Відкрити меню");
+    burger.setAttribute("aria-label", open ? L.close : L.open);
   }
   burger.addEventListener("click", function () { setMenu(burger.getAttribute("aria-expanded") !== "true"); });
   nav.addEventListener("click", function (e) { if (e.target.closest("a")) setMenu(false); });
@@ -74,6 +103,18 @@
     if (e.key === "Escape" && burger.getAttribute("aria-expanded") === "true") { setMenu(false); burger.focus(); }
   });
   window.matchMedia("(min-width: 961px)").addEventListener("change", function (m) { if (m.matches) setMenu(false); });
+
+  // ── перемикач мови: випадний список; вибір запам'ятовуємо
+  $$("[data-lsw]").forEach(function (box) {
+    var btn = box.querySelector(".lsw__btn");
+    function set(open) { box.classList.toggle("is-open", open); btn.setAttribute("aria-expanded", String(open)); }
+    btn.addEventListener("click", function (e) { e.stopPropagation(); set(!box.classList.contains("is-open")); });
+    document.addEventListener("click", function (e) { if (!box.contains(e.target)) set(false); });
+    document.addEventListener("keydown", function (e) { if (e.key === "Escape" && box.classList.contains("is-open")) { set(false); btn.focus(); } });
+    $$("a[data-lang]", box).forEach(function (a) {
+      a.addEventListener("click", function () { try { localStorage.setItem("vocara-lang", a.dataset.lang); } catch (err) {} });
+    });
+  });
 
   // ── плеєр прев'ю (один на сторінку) ───────────────────────────────
   var audio = new Audio();
@@ -85,7 +126,7 @@
       b.classList.toggle("is-playing", on);
       host(b).classList.toggle("is-playing", on);
       var label = b.getAttribute("aria-label") || "";
-      b.setAttribute("aria-label", on ? label.replace("Прослухати", "Пауза") : label.replace("Пауза", "Прослухати"));
+      b.setAttribute("aria-label", on ? label.replace(L.listen, L.pause) : label.replace(L.pause, L.listen));
       b.setAttribute("aria-pressed", String(on));
     });
   }
@@ -96,7 +137,7 @@
     if (!current) return;
     var code = current.dataset.play;
     stop();
-    $$('[data-play="' + code + '"]').forEach(function (b) { b.disabled = true; b.title = "Прев'ю ще готується"; });
+    $$('[data-play="' + code + '"]').forEach(function (b) { b.disabled = true; b.title = L.pending; });
   });
   $$("[data-play]").forEach(function (btn) {
     btn.setAttribute("aria-pressed", "false");
@@ -115,17 +156,17 @@
 
   // ── калькулятор пакетів ───────────────────────────────────────────
   function fmtHours(min) {
-    if (min < 60) return Math.round(min) + " хв";
+    if (min < 60) return Math.round(min) + L.min;
     var h = min / 60;
-    return nf.format(h < 10 ? Math.round(h * 10) / 10 : Math.round(h)) + " год";
+    return nf.format(h < 10 ? Math.round(h * 10) / 10 : Math.round(h)) + L.h;
   }
-  function money(v) { return "$" + v.toFixed(2).replace(".", ","); }
+  function money(v) { return "$" + (LANG === "en" ? v.toFixed(2) : v.toFixed(2).replace(".", ",")); }
   function renderPacks(rate) {
     $$(".pack").forEach(function (p) {
       var cr = +p.dataset.credits, usd = +p.dataset.usd;
       var chars = cr / rate;
-      p.querySelector("[data-hours]").innerHTML = "≈ <b>" + fmtHours(chars / SITE.charsPerMin) + "</b> озвучки";
-      p.querySelector("[data-permil]").innerHTML = "<b>" + money(usd / chars * 1e6) + "</b> за 1 млн символів";
+      p.querySelector("[data-hours]").innerHTML = "≈ <b>" + fmtHours(chars / SITE.charsPerMin) + "</b> " + L.audio;
+      p.querySelector("[data-permil]").innerHTML = "<b>" + money(usd / chars * 1e6) + "</b> " + L.permil;
     });
   }
   var seg = $$(".seg [data-rate]");
@@ -222,7 +263,7 @@
       var on = !v.paused;
       box.classList.toggle("is-playing", on);
       btn.setAttribute("aria-pressed", String(on));
-      btn.setAttribute("aria-label", on ? "Поставити відео на паузу" : "Відтворити відео");
+      btn.setAttribute("aria-label", on ? L.vpause : L.vplay);
     }
     function play() { var p = v.play(); if (p && p.catch) p.catch(function () {}); }
     v.addEventListener("play", sync);
@@ -267,8 +308,10 @@
   // ── живі цифри й імена з каталогу: stats і імена голосів беремо з voices/voices.json
   // (бібліотека росте, тож числа в HTML не вписуємо; там — нейтральний запасний текст).
   function plural(n, forms) {
-    var f = forms.split("|"), a = n % 10, b = n % 100;
-    return f[a === 1 && b !== 11 ? 0 : a >= 2 && a <= 4 && (b < 12 || b > 14) ? 1 : 2];
+    var f = forms.split("|"), a = n % 10, b = n % 100, i = 0;
+    if (L.plural === "slavic") i = a === 1 && b !== 11 ? 0 : a >= 2 && a <= 4 && (b < 12 || b > 14) ? 1 : 2;
+    else if (L.plural === "one") i = n === 1 ? 0 : 1;
+    return f[Math.min(i, f.length - 1)];
   }
   if (document.querySelector("[data-stat], [data-vname]")) {
     fetch(ROOT + "voices/voices.json").then(function (r) { return r.ok ? r.json() : null; }).then(function (d) {
