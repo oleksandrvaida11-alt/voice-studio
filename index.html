@@ -4,25 +4,25 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>VOCARA — озвучка тексту живими голосами в Telegram</title>
-  <meta name="description" content="959 голосів і 44 мови. Надішли текст у Telegram — і за секунди отримай MP3. Діалоги до 15 ролей, без підписок, кредити не згорають.">
+  <meta name="description" content="Понад 10 000 голосів і 90+ мов. Надішли текст у Telegram — і за секунди отримай MP3. Діалоги до 15 ролей, без підписок, кредити не згорають.">
   <meta name="theme-color" content="#000000">
   <meta name="color-scheme" content="dark">
   <meta property="og:type" content="website">
   <meta property="og:title" content="VOCARA — озвучка тексту живими голосами">
-  <meta property="og:description" content="959 голосів · 44 мови · за секунди. Прямо в Telegram.">
+  <meta property="og:description" content="Понад 10 000 голосів · 90+ мов · за секунди. Прямо в Telegram.">
   <meta property="og:image" content="assets/img/og.jpg">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="assets/img/icon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="preload" as="image" href="assets/img/buddy-hello.webp" type="image/webp">
-  <link rel="stylesheet" href="assets/tokens.css">
+  <link rel="stylesheet" href="assets/tokens.css?v=12041659">
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&display=swap">
-  <link rel="stylesheet" href="assets/motion.css">
-  <link rel="stylesheet" href="assets/landing.css">
+  <link rel="stylesheet" href="assets/motion.css?v=12041659">
+  <link rel="stylesheet" href="assets/landing.css?v=12041659">
   <!-- Бренд і юзернейм бота — одне джерело: voices/config.js (його пише build.py з .env). Запасні значення й реквізити — у assets/landing.js → SITE. -->
   <script src="voices/config.js"></script>
-  <script src="assets/landing.js" defer></script>
+  <script src="assets/landing.js?v=12041659" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">Перейти до змісту</a>
@@ -95,9 +95,9 @@
     <div class="hero__glow" aria-hidden="true"></div>
     <div class="wrap hero__in">
       <div class="hero__txt">
-        <p class="eyebrow rise"><svg aria-hidden="true"><use href="#b-tg"/></svg>Студія голосу в Telegram<span class="eyebrow__tag">959 голосів</span></p>
+        <p class="eyebrow rise"><svg aria-hidden="true"><use href="#b-tg"/></svg>Студія голосу в Telegram<span class="eyebrow__tag" data-stat="bot_voices" data-forms="голос|голоси|голосів">10 000+ голосів</span></p>
         <h1 class="hero__title rise">Текст, що звучить <span class="hero__accent"><span class="chrome-text chrome-shine">живим голосом</span><svg class="swash" viewBox="0 0 300 14" preserveAspectRatio="none" aria-hidden="true"><path d="M3 9c40-7 76 5 118-1s70-6 104-2 50 3 72-1" fill="none" stroke="url(#g-accent)" stroke-width="3" stroke-linecap="round"/></svg></span></h1>
-        <p class="hero__sub rise">Надішли текст боту — і за кілька секунд отримай готовий <span class="hl">MP3</span>. <b>959 голосів</b>, <b>44 мови</b>, діалоги на кілька ролей. Без підписок.</p>
+        <p class="hero__sub rise">Надішли текст боту — і за кілька секунд отримай готовий <span class="hl">MP3</span>. <b data-stat="bot_voices" data-forms="голос|голоси|голосів">понад 10 000 голосів</b>, <b data-stat="langs" data-forms="мова|мови|мов">понад 90 мов</b>, діалоги на кілька ролей. Без підписок.</p>
         <div class="hero__cta rise">
           <a class="btn btn--chrome btn--lg sheen" data-magnet data-tg href="https://t.me/vocara_ai_bot" target="_blank" rel="noopener">
             <svg class="btn__tg" aria-hidden="true"><use href="#b-tg"/></svg>Відкрити в Telegram
@@ -113,19 +113,19 @@
         <img class="stage__buddy" src="assets/img/buddy-hello.webp" width="720" height="720" alt="Бульбашка, пухнастий талісман сервісу, махає рукою" fetchpriority="high" decoding="async">
         <div class="fchip fchip--voice" aria-hidden="true">
           <span class="fchip__play"><svg><use href="#i-play"/></svg></span>
-          <span class="fchip__col"><b>Михайло</b><span class="bars bars--mini"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span></span>
+          <span class="fchip__col"><b data-vname="v42b516">Зеновій</b><span class="bars bars--mini"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span></span>
           <small>0:05</small>
         </div>
         <div class="fchip fchip--langs" aria-hidden="true">
           <span class="flagstack"><i class="fl" style="--f:0"></i><i class="fl" style="--f:1"></i><i class="fl" style="--f:5"></i><i class="fl" style="--f:8"></i></span>
-          <b>44 мови</b>
+          <b data-stat="langs" data-forms="мова|мови|мов">90+ мов</b>
         </div>
         <div class="fchip fchip--bonus" aria-hidden="true"><svg><use href="#i-check"/></svg><b>+<span data-bonus>3 000</span></b> кредитів</div>
       </div>
 
       <dl class="stats rise">
-        <div><dt>голосів</dt><dd data-count="959">959</dd></div>
-        <div><dt>мови</dt><dd data-count="44">44</dd></div>
+        <div><dt data-stat-word="bot_voices" data-forms="голос|голоси|голосів">голосів</dt><dd data-stat="bot_voices" data-num>10 000+</dd></div>
+        <div><dt data-stat-word="langs" data-forms="мова|мови|мов">мов</dt><dd data-stat="langs" data-num>90+</dd></div>
         <div><dt>ролей у діалозі</dt><dd data-count="15">15</dd></div>
         <div><dt>символів за раз</dt><dd>100&nbsp;тис.</dd></div>
       </dl>
@@ -133,86 +133,62 @@
   </section>
 
   <!-- Мови стрічкою: прапор — це позначка мови, а не країни. Індекс --f відповідає порядку прапорів у assets/img/flags.webp -->
-  <div class="langs" aria-label="44 мови озвучки">
+  <div class="langs" aria-label="Мови озвучки">
     <ul class="langs__track">
-      <li><i class="fl" style="--f:0"></i>Українська</li><li><i class="fl" style="--f:1"></i>English</li><li><i class="fl" style="--f:2"></i>Español</li><li><i class="fl" style="--f:3"></i>Deutsch</li><li><i class="fl" style="--f:4"></i>Français</li><li><i class="fl" style="--f:5"></i>Polski</li><li><i class="fl" style="--f:6"></i>Italiano</li><li><i class="fl" style="--f:7"></i>Português</li><li><i class="fl" style="--f:8"></i>日本語</li><li><i class="fl" style="--f:9"></i>한국어</li><li><i class="fl" style="--f:10"></i>中文</li><li><i class="fl" style="--f:11"></i>Hindi</li><li><i class="fl" style="--f:12"></i>Türkçe</li><li><i class="fl" style="--f:13"></i>Čeština</li><li><i class="fl" style="--f:14"></i>Slovenčina</li><li><i class="fl" style="--f:15"></i>Română</li><li><i class="fl" style="--f:16"></i>Magyar</li><li><i class="fl" style="--f:17"></i>Български</li><li><i class="fl" style="--f:18"></i>Hrvatski</li><li><i class="fl" style="--f:19"></i>Ελληνικά</li><li><i class="fl" style="--f:20"></i>Nederlands</li><li><i class="fl" style="--f:21"></i>Svenska</li>
+      <li><i class="fl" style="--f:0"></i>Українська</li><li><i class="fl fl--ru"></i>Російська</li><li><i class="fl" style="--f:1"></i>Англійська</li><li><i class="fl" style="--f:2"></i>Іспанська</li><li><i class="fl" style="--f:3"></i>Німецька</li><li><i class="fl" style="--f:4"></i>Французька</li><li><i class="fl" style="--f:5"></i>Польська</li><li><i class="fl" style="--f:6"></i>Італійська</li><li><i class="fl" style="--f:7"></i>Португальська</li><li><i class="fl" style="--f:8"></i>Японська</li><li><i class="fl" style="--f:9"></i>Корейська</li><li><i class="fl" style="--f:10"></i>Китайська</li><li><i class="fl" style="--f:11"></i>Гінді</li><li><i class="fl" style="--f:12"></i>Турецька</li><li><i class="fl" style="--f:13"></i>Чеська</li><li><i class="fl" style="--f:14"></i>Словацька</li><li><i class="fl" style="--f:15"></i>Румунська</li><li><i class="fl" style="--f:16"></i>Угорська</li><li><i class="fl" style="--f:17"></i>Болгарська</li><li><i class="fl" style="--f:18"></i>Хорватська</li><li><i class="fl" style="--f:19"></i>Грецька</li><li><i class="fl" style="--f:20"></i>Нідерландська</li>
     </ul>
     <ul class="langs__track langs__track--rev">
-      <li><i class="fl" style="--f:22"></i>Norsk</li><li><i class="fl" style="--f:11"></i>தமிழ்</li><li><i class="fl" style="--f:23"></i>Dansk</li><li><i class="fl" style="--f:11"></i>తెలుగు</li><li><i class="fl" style="--f:24"></i>Suomi</li><li><i class="fl" style="--f:11"></i>मराठी</li><li><i class="fl" style="--f:25"></i>العربية</li><li><i class="fl" style="--f:11"></i>ગુજરાતી</li><li><i class="fl" style="--f:26"></i>עברית</li><li><i class="fl" style="--f:11"></i>ಕನ್ನಡ</li><li><i class="fl" style="--f:27"></i>اردو</li><li><i class="fl" style="--f:11"></i>മലയാളം</li><li><i class="fl" style="--f:28"></i>ქართული</li><li><i class="fl" style="--f:11"></i>ਪੰਜਾਬੀ</li><li><i class="fl" style="--f:29"></i>Indonesia</li><li><i class="fl" style="--f:11"></i>ଓଡ଼ିଆ</li><li><i class="fl" style="--f:30"></i>Melayu</li><li><i class="fl" style="--f:31"></i>Tagalog</li><li><i class="fl" style="--f:32"></i>Tiếng Việt</li><li><i class="fl" style="--f:33"></i>ไทย</li><li><i class="fl" style="--f:34"></i>বাংলা</li><li><i class="fl fl--none"></i>Русский</li>
+      <li><i class="fl" style="--f:21"></i>Шведська</li><li><i class="fl" style="--f:22"></i>Норвезька</li><li><i class="fl" style="--f:11"></i>Тамільська</li><li><i class="fl" style="--f:23"></i>Данська</li><li><i class="fl" style="--f:11"></i>Телугу</li><li><i class="fl" style="--f:24"></i>Фінська</li><li><i class="fl" style="--f:11"></i>Маратхі</li><li><i class="fl" style="--f:25"></i>Арабська</li><li><i class="fl" style="--f:11"></i>Гуджараті</li><li><i class="fl" style="--f:26"></i>Іврит</li><li><i class="fl" style="--f:11"></i>Каннада</li><li><i class="fl" style="--f:27"></i>Урду</li><li><i class="fl" style="--f:11"></i>Малаялам</li><li><i class="fl" style="--f:28"></i>Грузинська</li><li><i class="fl" style="--f:11"></i>Панджабі</li><li><i class="fl" style="--f:29"></i>Індонезійська</li><li><i class="fl" style="--f:11"></i>Орія</li><li><i class="fl" style="--f:30"></i>Малайська</li><li><i class="fl" style="--f:31"></i>Філіппінська</li><li><i class="fl" style="--f:32"></i>В'єтнамська</li><li><i class="fl" style="--f:33"></i>Тайська</li><li><i class="fl" style="--f:34"></i>Бенгальська</li>
     </ul>
   </div>
 
-  <!-- МОЖЛИВОСТІ -->
+  <!-- МОЖЛИВОСТІ: ліворуч сцена з хромовим аркушем і живими чипами, праворуч заголовок і чотири вміння -->
   <section class="sec" id="features" aria-labelledby="features-h">
-    <div class="wrap">
-      <header class="sec__head reveal">
-        <p class="kicker"><span>01</span>Можливості</p>
-        <h2 id="features-h">Студія озвучки, яка вміщається <span class="grad-text">в один чат</span></h2>
-        <p class="lead">Ні програм, ні мікрофона, ні диктора на годину. <span class="hl">Пишеш — слухаєш — забираєш файл.</span></p>
-      </header>
+    <div class="wrap feat">
+      <div class="feat__vis reveal">
+        <div class="feat__glow" aria-hidden="true"></div>
+        <img class="feat__globe" src="assets/img/globe.webp" width="560" height="560" alt="" loading="lazy" decoding="async">
+        <img class="feat__art" src="assets/img/tts.webp" width="560" height="560" alt="Хромовий аркуш тексту, що перетікає у звукову хвилю" loading="lazy" decoding="async">
+        <div class="fchip feat__c feat__c--voice">
+          <button class="play play--sm press" type="button" data-play="v42b516" data-vlabel="Прослухати голос " aria-label="Прослухати голос Зеновій">
+            <svg class="i-play" aria-hidden="true"><use href="#i-play"/></svg><svg class="i-pause" aria-hidden="true"><use href="#i-pause"/></svg>
+          </button>
+          <span class="fchip__col"><b data-vname="v42b516">Зеновій</b><span class="bars bars--mini" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span></span>
+          <small>MP3</small>
+        </div>
+        <div class="fchip feat__c feat__c--cat" aria-hidden="true"><b data-stat="bot_voices" data-forms="голос|голоси|голосів">тисячі голосів</b><small data-stat="langs" data-forms="мова|мови|мов">90+ мов</small></div>
+        <div class="fchip feat__c feat__c--price" aria-hidden="true"><span>1&nbsp;240 символів</span><svg><use href="#i-arrow"/></svg><b>1&nbsp;240 кредитів</b></div>
+        <pre class="feat__c feat__c--script" aria-hidden="true"><span class="r1">Анна:</span> Привіт! <span class="cmd">{пауза: 1}</span>
+<span class="r2">Марк:</span> Розповідай.</pre>
+      </div>
 
-      <div class="bento">
-        <article class="card card--hero t-blue reveal glow">
-          <div class="card__txt">
-            <span class="chip"><svg aria-hidden="true"><use href="#i-bolt"/></svg>За секунди</span>
-            <h3>Озвучка будь&#8209;якого тексту</h3>
-            <p>Вставляй текст до <b>100&nbsp;000 символів</b> або надсилай файл <code>.txt</code> чи <code>.docx</code>. Готовий MP3 прийде просто в чат.</p>
-            <div class="demo glow" data-demo>
-              <button class="play play--lg sheen press" type="button" data-play="v42b516" aria-label="Прослухати голос Михайло">
-                <svg class="i-play" aria-hidden="true"><use href="#i-play"/></svg><svg class="i-pause" aria-hidden="true"><use href="#i-pause"/></svg>
-              </button>
-              <div class="demo__meta">
-                <span class="demo__name"><i class="fl" style="--f:0"></i>Михайло · українська</span>
-                <span class="bars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
-              </div>
-            </div>
-          </div>
-          <img class="card__art" src="assets/img/tts.webp" width="560" height="560" alt="Хромовий аркуш тексту, що перетікає у звукову хвилю" loading="lazy" decoding="async">
-        </article>
-
-        <article class="card card--tall t-cyan reveal glow">
-          <img class="card__art card__art--top" src="assets/img/globe.webp" width="560" height="560" alt="Хромова сфера, оповита звуковими хвилями" loading="lazy" decoding="async">
-          <div class="card__txt">
-            <span class="chip">Каталог</span>
-            <h3><span class="big grad-text">959</span> голосів · 44 мови</h3>
-            <p>Чоловічі й жіночі, спокійні й енергійні — для реклами, навчання, подкастів і відео. Фільтр за мовою, пошук за іменем, обрані.</p>
-            <a class="link" href="voices/">Відкрити каталог <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
-          </div>
-        </article>
-
-        <article class="card t-violet reveal glow">
-          <div class="card__txt">
-            <span class="chip"><svg aria-hidden="true"><use href="#i-chat"/></svg>Діалоги</span>
-            <h3>До 15 ролей в одному файлі</h3>
-            <p>Кожна репліка з нового рядка — кожна роль говорить своїм голосом, а паузи ставиш сам.</p>
-          </div>
-          <pre class="script" aria-label="Приклад сценарію діалогу"><span class="r1">Анна:</span> Привіт! Ти вже чув новину? <span class="cmd">{пауза: 1}</span>
-<span class="r2">Марк:</span> Ні, розповідай.
-<span class="r1">Анна:</span> Тепер нас озвучує бот.</pre>
-        </article>
-
-        <article class="card t-mint reveal glow">
-          <div class="card__txt">
-            <span class="chip"><svg aria-hidden="true"><use href="#i-eye"/></svg>Чесна ціна</span>
-            <h3>Вартість видно до запуску</h3>
-            <p>Бот рахує символи й показує ціну в кредитах. Списання — лише після твого «так».</p>
-          </div>
-          <div class="quote" aria-hidden="true">
-            <span>1&nbsp;240 символів</span><svg><use href="#i-arrow"/></svg><b>1&nbsp;240 кредитів</b>
-          </div>
-        </article>
-
-        <article class="card t-amber reveal glow">
-          <div class="card__txt">
-            <span class="chip"><svg aria-hidden="true"><use href="#i-folder"/></svg>Мої файли</span>
-            <h3>Усі озвучки під рукою</h3>
-            <p>Готові MP3 зберігаються в «Моїх файлах» — переслухай або забери ще раз будь-коли.</p>
-          </div>
-          <ul class="files" aria-hidden="true">
-            <li><span class="files__i">MP3</span>Реклама_кав'ярня<small>0:32</small></li>
-            <li><span class="files__i">MP3</span>Урок_3_вступ<small>4:10</small></li>
-          </ul>
-        </article>
+      <div class="feat__txt">
+        <header class="sec__head reveal">
+          <h2 id="features-h">Студія озвучки, яка вміщається <span class="grad-text">в один чат</span></h2>
+          <p class="lead">Ні програм, ні мікрофона, ні диктора на годину. <span class="hl">Пишеш — слухаєш — забираєш файл.</span></p>
+        </header>
+        <ul class="feat__list swipe">
+          <li class="feat__i t-blue reveal">
+            <span class="tl__n"><svg aria-hidden="true"><use href="#i-bolt"/></svg></span>
+            <h3>Будь&#8209;який текст за секунди</h3>
+            <p>До <b>100&nbsp;000 символів</b> повідомленням або файлом <code>.txt</code> чи <code>.docx</code>. MP3 приходить просто в чат.</p>
+          </li>
+          <li class="feat__i t-cyan reveal">
+            <span class="tl__n"><svg aria-hidden="true"><use href="#i-mic"/></svg></span>
+            <h3><span data-stat="bot_voices" data-forms="голос|голоси|голосів">Тисячі голосів</span> · <span data-stat="langs" data-forms="мова|мови|мов">90+ мов</span></h3>
+            <p>Чоловічі й жіночі, спокійні й енергійні. <a class="link" href="voices/">Слухати в каталозі <svg aria-hidden="true"><use href="#i-arrow"/></svg></a></p>
+          </li>
+          <li class="feat__i t-violet reveal">
+            <span class="tl__n"><svg aria-hidden="true"><use href="#i-chat"/></svg></span>
+            <h3>Діалоги до 15 ролей</h3>
+            <p>Кожна репліка з нового рядка — кожна роль своїм голосом, паузи ставиш сам.</p>
+          </li>
+          <li class="feat__i t-mint reveal">
+            <span class="tl__n"><svg aria-hidden="true"><use href="#i-eye"/></svg></span>
+            <h3>Ціну видно до запуску</h3>
+            <p>Бот рахує символи й списує кредити лише після твого «так». Усі озвучки лежать у «Моїх файлах».</p>
+          </li>
+        </ul>
       </div>
     </div>
   </section>
@@ -222,7 +198,6 @@
     <div class="wrap how">
       <div class="how__txt">
         <header class="sec__head reveal">
-          <p class="kicker"><span>02</span>Як це працює</p>
           <h2 id="how-h">Уся студія — в одному чаті <span class="tg-text">Telegram</span></h2>
           <p class="lead">Нічого встановлювати й ніде реєструватися: бот уже у твоєму месенджері.</p>
         </header>
@@ -262,7 +237,7 @@
             <p class="msg msg--out">Привіт! Сьогодні покажу, як за хвилину зробити озвучку для відео.<time>12:04</time></p>
             <div class="msg msg--in">
               <b>Готово до озвучки</b>
-              <span>Голос: Михайло · українська</span>
+              <span>Голос: <span data-vname="v42b516">Зеновій</span> · українська</span>
               <span>65 символів → <b>65 кредитів</b></span>
               <time>12:04</time>
             </div>
@@ -288,7 +263,6 @@
   <section class="sec sec--line" id="video" aria-labelledby="video-h">
     <div class="wrap">
       <header class="sec__head sec__head--center reveal">
-        <p class="kicker"><span>03</span>Відео</p>
         <h2 id="video-h">Знайомство за <span class="grad-text">13 секунд</span></h2>
         <p class="lead">Бульбашка покаже все сама: текст, голос, мови і те, що буде далі.</p>
       </header>
@@ -304,39 +278,50 @@
     </div>
   </section>
 
+  <!-- АКЦЕНТ: каталог -->
+  <section class="cta cta--mid" aria-labelledby="cta-cat-h">
+    <div class="wrap"><div class="cta__in cta__in--r reveal glow">
+      <img class="cta__wave" src="assets/img/wave.webp" width="1200" height="675" alt="" loading="lazy" decoding="async">
+      <img class="cta__buddy" src="assets/img/buddy-explain.webp" width="720" height="720" alt="Бульбашка показує на каталог голосів" loading="lazy" decoding="async">
+      <div class="cta__txt">
+        <h2 id="cta-cat-h"><span data-stat="bot_voices" data-forms="голос|голоси|голосів">Тисячі голосів</span> —<br><span class="chrome-text chrome-shine">знайди свій</span></h2>
+        <p>Слухай прев'ю в каталозі й обирай за мовою та характером.</p>
+        <a class="btn btn--chrome btn--lg sheen" data-magnet href="voices/">Відкрити каталог <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+      </div>
+    </div></div>
+  </section>
+
   <!-- ГОЛОСИ -->
   <section class="sec sec--line t-cyan" id="voices" aria-labelledby="voices-h">
     <div class="wrap">
       <header class="sec__head sec__head--row reveal">
         <div>
-          <p class="kicker"><span>04</span>Голоси</p>
           <h2 id="voices-h">Послухай, як вони <span class="chrome-text chrome-shine">звучать</span></h2>
         </div>
-        <a class="btn btn--ghost" href="voices/">Усі 959 голосів <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+        <a class="btn btn--ghost" href="voices/"><span>Усі <span data-stat="bot_voices" data-forms="голос|голоси|голосів">голоси</span></span> <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
       </header>
-      <ul class="voices">
-        <li class="voice reveal glow"><button class="play sheen press" type="button" data-play="v42b516" aria-label="Прослухати: Михайло"><svg class="i-play" aria-hidden="true"><use href="#i-play"/></svg><svg class="i-pause" aria-hidden="true"><use href="#i-pause"/></svg></button><div class="voice__t"><b>Михайло</b><span><i class="fl" style="--f:0"></i>Українська · чоловічий</span></div></li>
-        <li class="voice reveal glow"><button class="play sheen press" type="button" data-play="v250d48" aria-label="Прослухати: Ярина"><svg class="i-play" aria-hidden="true"><use href="#i-play"/></svg><svg class="i-pause" aria-hidden="true"><use href="#i-pause"/></svg></button><div class="voice__t"><b>Ярина</b><span><i class="fl" style="--f:0"></i>Українська · жіночий</span></div></li>
-        <li class="voice reveal glow"><button class="play sheen press" type="button" data-play="v69099e" aria-label="Прослухати: Jacqueline"><svg class="i-play" aria-hidden="true"><use href="#i-play"/></svg><svg class="i-pause" aria-hidden="true"><use href="#i-pause"/></svg></button><div class="voice__t"><b>Jacqueline</b><span><i class="fl" style="--f:1"></i>English · жіночий</span></div></li>
-        <li class="voice reveal glow"><button class="play sheen press" type="button" data-play="vb5beab" aria-label="Прослухати: Ronald"><svg class="i-play" aria-hidden="true"><use href="#i-play"/></svg><svg class="i-pause" aria-hidden="true"><use href="#i-pause"/></svg></button><div class="voice__t"><b>Ronald</b><span><i class="fl" style="--f:1"></i>English · чоловічий</span></div></li>
-        <li class="voice reveal glow"><button class="play sheen press" type="button" data-play="ve40378" aria-label="Прослухати: Adriana"><svg class="i-play" aria-hidden="true"><use href="#i-play"/></svg><svg class="i-pause" aria-hidden="true"><use href="#i-pause"/></svg></button><div class="voice__t"><b>Adriana</b><span><i class="fl" style="--f:2"></i>Español · жіночий</span></div></li>
-        <li class="voice reveal glow"><button class="play sheen press" type="button" data-play="v474e54" aria-label="Прослухати: Henrik"><svg class="i-play" aria-hidden="true"><use href="#i-play"/></svg><svg class="i-pause" aria-hidden="true"><use href="#i-pause"/></svg></button><div class="voice__t"><b>Henrik</b><span><i class="fl" style="--f:3"></i>Deutsch · чоловічий</span></div></li>
-        <li class="voice reveal glow"><button class="play sheen press" type="button" data-play="v61ba68" aria-label="Прослухати: Amélie"><svg class="i-play" aria-hidden="true"><use href="#i-play"/></svg><svg class="i-pause" aria-hidden="true"><use href="#i-pause"/></svg></button><div class="voice__t"><b>Amélie</b><span><i class="fl" style="--f:4"></i>Français · жіночий</span></div></li>
-        <li class="voice reveal glow"><button class="play sheen press" type="button" data-play="vf66ccd" aria-label="Прослухати: Aiko"><svg class="i-play" aria-hidden="true"><use href="#i-play"/></svg><svg class="i-pause" aria-hidden="true"><use href="#i-pause"/></svg></button><div class="voice__t"><b>Aiko</b><span><i class="fl" style="--f:8"></i>日本語 · жіночий</span></div></li>
+      <ul class="voices swipe swipe--2">
+        <li class="voice reveal glow"><button class="play sheen press" type="button" data-play="v42b516" data-vlabel="Прослухати: " aria-label="Прослухати: Зеновій"><svg class="i-play" aria-hidden="true"><use href="#i-play"/></svg><svg class="i-pause" aria-hidden="true"><use href="#i-pause"/></svg></button><div class="voice__t"><b data-vname="v42b516">Зеновій</b><span><i class="fl" style="--f:0"></i>Українська · чоловічий</span></div></li>
+        <li class="voice reveal glow"><button class="play sheen press" type="button" data-play="v250d48" data-vlabel="Прослухати: " aria-label="Прослухати: Богдана"><svg class="i-play" aria-hidden="true"><use href="#i-play"/></svg><svg class="i-pause" aria-hidden="true"><use href="#i-pause"/></svg></button><div class="voice__t"><b data-vname="v250d48">Богдана</b><span><i class="fl" style="--f:0"></i>Українська · жіночий</span></div></li>
+        <li class="voice reveal glow"><button class="play sheen press" type="button" data-play="v69099e" data-vlabel="Прослухати: " aria-label="Прослухати: Rosalind"><svg class="i-play" aria-hidden="true"><use href="#i-play"/></svg><svg class="i-pause" aria-hidden="true"><use href="#i-pause"/></svg></button><div class="voice__t"><b data-vname="v69099e">Rosalind</b><span><i class="fl" style="--f:1"></i>Англійська · жіночий</span></div></li>
+        <li class="voice reveal glow"><button class="play sheen press" type="button" data-play="vb5beab" data-vlabel="Прослухати: " aria-label="Прослухати: Ellis Cross"><svg class="i-play" aria-hidden="true"><use href="#i-play"/></svg><svg class="i-pause" aria-hidden="true"><use href="#i-pause"/></svg></button><div class="voice__t"><b data-vname="vb5beab">Ellis Cross</b><span><i class="fl" style="--f:1"></i>Англійська · чоловічий</span></div></li>
+        <li class="voice reveal glow"><button class="play sheen press" type="button" data-play="ve40378" data-vlabel="Прослухати: " aria-label="Прослухати: Gloria"><svg class="i-play" aria-hidden="true"><use href="#i-play"/></svg><svg class="i-pause" aria-hidden="true"><use href="#i-pause"/></svg></button><div class="voice__t"><b data-vname="ve40378">Gloria</b><span><i class="fl" style="--f:2"></i>Іспанська · жіночий</span></div></li>
+        <li class="voice reveal glow"><button class="play sheen press" type="button" data-play="v474e54" data-vlabel="Прослухати: " aria-label="Прослухати: Dominik"><svg class="i-play" aria-hidden="true"><use href="#i-play"/></svg><svg class="i-pause" aria-hidden="true"><use href="#i-pause"/></svg></button><div class="voice__t"><b data-vname="v474e54">Dominik</b><span><i class="fl" style="--f:3"></i>Німецька · чоловічий</span></div></li>
+        <li class="voice reveal glow"><button class="play sheen press" type="button" data-play="v61ba68" data-vlabel="Прослухати: " aria-label="Прослухати: Romane"><svg class="i-play" aria-hidden="true"><use href="#i-play"/></svg><svg class="i-pause" aria-hidden="true"><use href="#i-pause"/></svg></button><div class="voice__t"><b data-vname="v61ba68">Romane</b><span><i class="fl" style="--f:4"></i>Французька · жіночий</span></div></li>
+        <li class="voice reveal glow"><button class="play sheen press" type="button" data-play="vf66ccd" data-vlabel="Прослухати: " aria-label="Прослухати: Kaede"><svg class="i-play" aria-hidden="true"><use href="#i-play"/></svg><svg class="i-pause" aria-hidden="true"><use href="#i-pause"/></svg></button><div class="voice__t"><b data-vname="vf66ccd">Kaede</b><span><i class="fl" style="--f:8"></i>Японська · жіночий</span></div></li>
       </ul>
     </div>
   </section>
 
-  <!-- МОДЕЛІ. Характеристики Studio — робочі: числа голосів і мов оголосимо перед запуском. -->
+  <!-- МОДЕЛІ. Факти Pro — з bot/pro.py і config.py (RATES): 94 мови, ×1,5. Кількість голосів і мов підставляє landing.js зі stats у voices/voices.json. Змінили там — змініть тут. -->
   <section class="sec sec--line" id="models" aria-labelledby="models-h">
     <div class="wrap">
       <header class="sec__head sec__head--center reveal">
-        <p class="kicker"><span>05</span>Моделі</p>
         <h2 id="models-h">Дві моделі — <span class="grad-text">два характери</span></h2>
-        <p class="lead">Neo — на щодень, Studio — коли голос має грати. Обидві працюють з одного балансу.</p>
+        <p class="lead">Neo — на щодень, Pro — коли голос має грати. Обидві вже працюють у боті й списують кредити з одного балансу.</p>
       </header>
 
-      <div class="duo">
+      <div class="duo swipe">
         <article class="model model--neo t-blue reveal glow">
           <div class="model__stage">
             <img src="assets/img/buddy-explain.webp" width="720" height="720" alt="Бульбашка показує рукою на модель Neo" loading="lazy" decoding="async">
@@ -349,7 +334,7 @@
           <dl class="spec">
             <div><dt>Швидкість</dt><dd><span class="meter" style="--v:5" role="img" aria-label="5 з 5"></span></dd></div>
             <div><dt>Виразність</dt><dd><span class="meter" style="--v:3" role="img" aria-label="3 з 5"></span></dd></div>
-            <div><dt>Голоси</dt><dd>959</dd></div>
+            <div><dt>Голоси</dt><dd>сотні</dd></div>
             <div><dt>Мови</dt><dd>44</dd></div>
             <div><dt>Діалоги</dt><dd>до 15 ролей</dd></div>
             <div><dt>Найкраще для</dt><dd>щоденних задач</dd></div>
@@ -361,37 +346,51 @@
 
         <article class="model model--studio t-violet reveal glow">
           <div class="model__stage">
-            <img src="assets/img/buddy-studio.webp" width="680" height="680" alt="Хвилька, графітовий пухнастий друг із мікрофоном, представляє модель Studio" loading="lazy" decoding="async">
-            <span class="status status--soon"><i aria-hidden="true"></i>Скоро</span>
+            <img src="assets/img/buddy-studio.webp" width="680" height="680" alt="Хвилька, графітовий пухнастий друг із мікрофоном, представляє модель Pro" loading="lazy" decoding="async">
+            <span class="status status--live"><i aria-hidden="true"></i>Доступна</span>
           </div>
           <p class="model__tag">Преміальна · акторська</p>
-          <h3><span data-brand>VOCARA</span> <em>Studio</em></h3>
-          <p class="model__desc">Максимум емоцій та інтонацій — для реклами, аудіокниг і відео, де голос має грати.</p>
+          <h3><span data-brand>VOCARA</span> <em>Pro</em></h3>
+          <p class="model__desc">Максимум емоцій та інтонацій — для реклами, аудіокниг і відео. Емоції пишеш прямо в тексті: <code>[whispers]</code>, <code>[laughs]</code>, <code>[excited]</code>.</p>
           <p class="model__price"><b>1,5</b> кредита <span>за символ</span></p>
           <dl class="spec">
-            <div><dt>Швидкість</dt><dd><span class="meter" style="--v:4" role="img" aria-label="4 з 5"></span></dd></div>
+            <div><dt>Швидкість</dt><dd><span class="meter" style="--v:3" role="img" aria-label="3 з 5"></span></dd></div>
             <div><dt>Виразність</dt><dd><span class="meter" style="--v:5" role="img" aria-label="5 з 5"></span></dd></div>
-            <div><dt>Голоси</dt><dd class="tbd">оголосимо до запуску</dd></div>
-            <div><dt>Мови</dt><dd class="tbd">оголосимо до запуску</dd></div>
-            <div><dt>Діалоги</dt><dd>до 15 ролей</dd></div>
-            <div><dt>Найкраще для</dt><dd>реклами й аудіокниг</dd></div>
+            <div><dt>Голоси</dt><dd>тисячі преміальних</dd></div>
+            <div><dt>Мови</dt><dd>94 · кожним голосом</dd></div>
+            <div><dt>Діалоги</dt><dd class="tbd">поки лише в Neo</dd></div>
+            <div><dt>Налаштування</dt><dd>голосу й темпу</dd></div>
           </dl>
-          <a class="btn btn--ghost btn--block" data-tg href="https://t.me/vocara_ai_bot" target="_blank" rel="noopener">Дізнатися про запуск у боті</a>
+          <a class="btn btn--chrome btn--block sheen" data-tg href="https://t.me/vocara_ai_bot" target="_blank" rel="noopener">Спробувати Pro</a>
         </article>
       </div>
     </div>
+  </section>
+
+  <!-- АКЦЕНТ: бонус -->
+  <section class="cta cta--mid" aria-labelledby="cta-bonus-h">
+    <div class="wrap"><div class="cta__in reveal glow">
+      <img class="cta__wave" src="assets/img/wave.webp" width="1200" height="675" alt="" loading="lazy" decoding="async">
+      <img class="cta__buddy" src="assets/img/buddy-wow.webp" width="720" height="720" alt="Бульбашка радіє подарунку" loading="lazy" decoding="async">
+      <div class="cta__txt">
+        <h2 id="cta-bonus-h">Порівняй Neo і Pro —<br><span class="chrome-text chrome-shine"><b data-bonus>3 000</b> кредитів у&nbsp;подарунок</span></h2>
+        <p>Без картки й реєстрації: відкрий бота й озвуч свій текст обома моделями.</p>
+        <a class="btn btn--chrome btn--lg sheen" data-magnet data-tg href="https://t.me/vocara_ai_bot" target="_blank" rel="noopener">
+          <svg class="btn__tg" aria-hidden="true"><use href="#b-tg"/></svg>Відкрити в Telegram
+        </a>
+      </div>
+    </div></div>
   </section>
 
   <!-- СКОРО: ЗОБРАЖЕННЯ Й ВІДЕО -->
   <section class="sec sec--line" id="next" aria-labelledby="next-h">
     <div class="wrap">
       <header class="sec__head reveal">
-        <p class="kicker"><span>06</span>Скоро</p>
         <h2 id="next-h">Далі: <span class="chrome-text chrome-shine">твій голос</span>, <span class="grad-text grad-text--warm">зображення й відео</span></h2>
         <p class="lead">Та сама студія в Telegram заговорить твоїм власним голосом, навчиться малювати картинки й збирати короткі відео. <span class="hl">Кредити з твого балансу підійдуть і для них.</span></p>
       </header>
 
-      <div class="next">
+      <div class="next swipe">
         <article class="nx nx--wide t-blue reveal glow" id="my-voice">
           <div class="nx__txt">
             <span class="chip chip--soon"><i aria-hidden="true"></i>Новинка · скоро</span>
@@ -435,7 +434,7 @@
             <p>Короткі ролики з того самого чату — з озвучкою голосами з каталогу.</p>
             <ul class="ticks">
               <li>Ролики для сторіс і коротких відео</li>
-              <li>Озвучка одним із 959 голосів</li>
+              <li>Озвучка будь&#8209;яким голосом із каталогу</li>
               <li>Оплата тими самими кредитами</li>
             </ul>
           </div>
@@ -454,18 +453,17 @@
   <section class="sec sec--line" id="pricing" aria-labelledby="pricing-h">
     <div class="wrap">
       <header class="sec__head reveal">
-        <p class="kicker"><span>07</span>Ціни</p>
         <h2 id="pricing-h">Платиш лише <span class="grad-text">за символи</span></h2>
         <p class="lead">Без підписок. Кредити не згорають. <span class="hl">1 символ у моделі Neo — 1 кредит.</span></p>
       </header>
 
       <div class="seg reveal" role="radiogroup" aria-label="Рахувати для моделі">
         <button type="button" role="radio" aria-checked="true" data-rate="1"><span data-brand>VOCARA</span> Neo</button>
-        <button type="button" role="radio" aria-checked="false" data-rate="1.5"><span data-brand>VOCARA</span> Studio ×1,5</button>
+        <button type="button" role="radio" aria-checked="false" data-rate="1.5"><span data-brand>VOCARA</span> Pro ×1,5</button>
       </div>
 
       <!-- Пакети дзеркалять bot/config.py → PACKS (кредити, ціна $, позначка). Змінили там — змініть тут. -->
-      <ul class="packs">
+      <ul class="packs swipe">
         <li class="pack reveal glow" data-credits="600000" data-usd="4">
           <h3>Старт</h3>
           <p class="pack__price"><span>$</span>4</p>
@@ -519,11 +517,10 @@
   <section class="sec sec--line" id="pay" aria-labelledby="pay-h">
     <div class="wrap">
       <header class="sec__head reveal">
-        <p class="kicker"><span>08</span>Оплата</p>
         <h2 id="pay-h">Поповнюй так, <span class="chrome-text chrome-shine">як зручно</span></h2>
         <p class="lead">Обираєш пакет у боті — криптооплата зараховується автоматично, картку підтверджує менеджер.</p>
       </header>
-      <ul class="pay">
+      <ul class="pay swipe">
         <li class="pay__i t-tg reveal glow">
           <div class="pay__logos"><svg class="pay__logo" aria-hidden="true"><use href="#b-tg"/></svg></div>
           <h3>CryptoBot</h3>
@@ -550,13 +547,12 @@
   <section class="sec sec--line" id="faq" aria-labelledby="faq-h">
     <div class="wrap wrap--narrow">
       <header class="sec__head reveal">
-        <p class="kicker"><span>09</span>FAQ</p>
         <h2 id="faq-h">Часті питання</h2>
       </header>
       <div class="faq">
         <details class="reveal">
           <summary>Що таке кредит і скільки коштує озвучка?<svg aria-hidden="true"><use href="#i-plus"/></svg></summary>
-          <p>Кредит — внутрішня одиниця балансу. У моделі <span data-brand>VOCARA</span> Neo один символ тексту коштує один кредит, у Studio — півтора. Перед кожною озвучкою бот показує точну вартість, і ти підтверджуєш її.</p>
+          <p>Кредит — внутрішня одиниця балансу. У моделі <span data-brand>VOCARA</span> Neo один символ тексту коштує один кредит, у Pro — півтора. Перед кожною озвучкою бот показує точну вартість, і ти підтверджуєш її.</p>
         </details>
         <details class="reveal">
           <summary>Кредити згорають? Є підписка?<svg aria-hidden="true"><use href="#i-plus"/></svg></summary>
@@ -572,15 +568,15 @@
         </details>
         <details class="reveal">
           <summary>Які мови підтримуються?<svg aria-hidden="true"><use href="#i-plus"/></svg></summary>
-          <p>44 мови, серед них українська, англійська, іспанська, німецька, французька, польська, японська, корейська, китайська та хінді. Повний список і всі голоси — у <a href="voices/">каталозі</a>.</p>
+          <p>Усього <span data-stat="langs" data-forms="мова|мови|мов">понад 90 мов</span>, серед них українська, російська, англійська, іспанська, німецька, французька, польська, японська, корейська, китайська та хінді. У Pro кожен голос говорить будь&#8209;якою з 94 мов, українською теж: мову бот визначає за текстом, або обираєш її сам. У Neo — 44 мови, кожен голос своєю. Повний список і всі голоси — у <a href="voices/">каталозі</a>.</p>
         </details>
         <details class="reveal">
           <summary>Скільки тексту можна озвучити за раз?<svg aria-hidden="true"><use href="#i-plus"/></svg></summary>
           <p>До 100&nbsp;000 символів одним повідомленням або файлом .txt чи .docx. Готовий файл приходить у форматі MP3 і зберігається в «Моїх файлах».</p>
         </details>
         <details class="reveal">
-          <summary>Чим відрізняються Neo і Studio?<svg aria-hidden="true"><use href="#i-plus"/></svg></summary>
-          <p>Neo — швидка й природна модель для більшості задач. Studio — преміальна, з максимальною виразністю для реклами, озвучки відео й аудіокниг; коштує ×1,5 і стане доступною найближчим часом. Порівняння — у розділі <a href="#models">«Моделі»</a>.</p>
+          <summary>Чим відрізняються Neo і Pro?<svg aria-hidden="true"><use href="#i-plus"/></svg></summary>
+          <p>Neo — швидка й природна модель для більшості задач: 1 кредит за символ, 44 мови, діалоги до 15 ролей. Pro — преміальна, з максимальною виразністю для реклами, відео й аудіокниг: тисячі голосів, кожен говорить 94 мовами, емоції задаються тегами прямо в тексті (<code>[whispers]</code>, <code>[laughs]</code>, <code>[sighs]</code>), а стабільність, схожість і темп налаштовуються в боті. Коштує 1,5 кредита за символ і готується довше — близько 45–60 секунд. Порівняння — у розділі <a href="#models">«Моделі»</a>.</p>
         </details>
         <details class="reveal">
           <summary>Чи можна клонувати свій голос?<svg aria-hidden="true"><use href="#i-plus"/></svg></summary>

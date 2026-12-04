@@ -262,6 +262,85 @@
   }
   if (!reduce) $$("[data-count]").forEach(function (el) { setTimeout(function () { countUp(el); }, 450); });
 
+  // ── живі цифри й імена з каталогу: stats і імена голосів беремо з voices/voices.json
+  // (бібліотека росте, тож числа в HTML не вписуємо; там — нейтральний запасний текст).
+  function plural(n, forms) {
+    var f = forms.split("|"), a = n % 10, b = n % 100;
+    return f[a === 1 && b !== 11 ? 0 : a >= 2 && a <= 4 && (b < 12 || b > 14) ? 1 : 2];
+  }
+  if (document.querySelector("[data-stat], [data-vname]")) {
+    fetch("voices/voices.json").then(function (r) { return r.ok ? r.json() : null; }).then(function (d) {
+      if (!d) return;
+      var st = d.stats || {};
+      $$("[data-stat]").forEach(function (el) {
+        var n = +st[el.dataset.stat];
+        if (!n) return;
+        if (el.hasAttribute("data-num")) {
+          el.dataset.count = n;
+          if (reduce || el.getBoundingClientRect().top > window.innerHeight) el.textContent = nf.format(n); else countUp(el);
+        } else el.textContent = nf.format(n) + " " + plural(n, el.dataset.forms);
+      });
+      $$("[data-stat-word]").forEach(function (el) {
+        var n = +st[el.dataset.statWord];
+        if (n) el.textContent = plural(n, el.dataset.forms);
+      });
+      var byCode = {};
+      (d.voices || []).forEach(function (v) { byCode[v.c] = v; });
+      $$("[data-vname]").forEach(function (el) {
+        var v = byCode[el.dataset.vname];
+        if (v && v.n) el.textContent = v.n;
+      });
+      $$("[data-vlabel]").forEach(function (btn) {
+        var v = byCode[btn.dataset.play];
+        if (v && v.n) btn.setAttribute("aria-label", btn.dataset.vlabel + v.n);
+      });
+    }).catch(function () {});
+  }
+
+  // ── каруселі на телефоні: під кожним .swipe — крапки; картки в каруселі показуємо одразу
+  var mqSwipe = window.matchMedia("(max-width: 640px)");
+  $$(".swipe").forEach(function (box) {
+    var dots = document.createElement("div");
+    dots.className = "dots";
+    dots.setAttribute("aria-hidden", "true");
+    box.parentNode.insertBefore(dots, box.nextSibling);
+    var stops = [];
+    function mark() {
+      if (!stops.length) return;
+      var left = box.getBoundingClientRect().left, best = 0, d = Infinity;
+      stops.forEach(function (el, i) {
+        var x = Math.abs(el.getBoundingClientRect().left - left - parseFloat(getComputedStyle(box).paddingLeft));
+        if (x < d) { d = x; best = i; }
+      });
+      if (box.scrollLeft + box.clientWidth >= box.scrollWidth - 4) best = stops.length - 1;
+      Array.prototype.forEach.call(dots.children, function (dt, i) { dt.classList.toggle("on", i === best); });
+    }
+    function build() {
+      dots.textContent = "";
+      stops = [];
+      if (!mqSwipe.matches) return;
+      var seen = {};
+      Array.prototype.forEach.call(box.children, function (el) {
+        if (!el.offsetWidth) return;
+        el.classList.add("in");
+        var x = Math.round(el.getBoundingClientRect().left + box.scrollLeft);
+        if (!seen[x]) { seen[x] = 1; stops.push(el); }
+      });
+      stops.forEach(function (el) {
+        var dt = document.createElement("span");
+        dt.addEventListener("click", function () {
+          box.scrollTo({ left: el.getBoundingClientRect().left - box.getBoundingClientRect().left + box.scrollLeft - parseFloat(getComputedStyle(box).paddingLeft), behavior: "smooth" });
+        });
+        dots.appendChild(dt);
+      });
+      mark();
+    }
+    box.addEventListener("scroll", function () { raf(mark); }, { passive: true });
+    mqSwipe.addEventListener("change", build);
+    window.addEventListener("resize", build);
+    build();
+  });
+
   // ── поява при прокрутці: спільний motion.css (.reveal → .in, стаґер через --i)
   var items = $$(".reveal");
   if (reduce || !("IntersectionObserver" in window)) { items.forEach(function (el) { el.classList.add("in"); }); return; }
