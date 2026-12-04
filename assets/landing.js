@@ -5,13 +5,15 @@
   // ── Єдине місце налаштувань сайту ─────────────────────────────────
   // bot і brand беруться з voices/config.js (генерує build.py з .env); тут — запасні значення.
   var APP = window.APP || {};
+  // сторінки в підпапках (/api/) ставлять <html data-root="../">, щоб шляхи до каталогу й прев'ю працювали
+  var ROOT = document.documentElement.getAttribute("data-root") || "";
   var SITE = {
     bot: APP.bot || "vocara_ai_bot",   // юзернейм бота без @
     brand: APP.brand || "VOCARA",       // назва бренду
     support: APP.support || "",         // юзернейм менеджера без @ (порожньо — підтримка через бота)
     bonus: 3000,                        // вітальний бонус, config.py → WELCOME_BONUS
     charsPerMin: 900,                   // config.py → CHARS_PER_MIN
-    audio: "voices/audio/",             // прев'ю голосів: <код>.mp3
+    audio: ROOT + "voices/audio/",      // прев'ю голосів: <код>.mp3
     // Реквізити продавця для сторінок документів і футера. Порожнє поле не показується.
     legal: {
       name: "",      // «ФОП Прізвище Ім'я По батькові»
@@ -269,7 +271,7 @@
     return f[a === 1 && b !== 11 ? 0 : a >= 2 && a <= 4 && (b < 12 || b > 14) ? 1 : 2];
   }
   if (document.querySelector("[data-stat], [data-vname]")) {
-    fetch("voices/voices.json").then(function (r) { return r.ok ? r.json() : null; }).then(function (d) {
+    fetch(ROOT + "voices/voices.json").then(function (r) { return r.ok ? r.json() : null; }).then(function (d) {
       if (!d) return;
       var st = d.stats || {};
       $$("[data-stat]").forEach(function (el) {

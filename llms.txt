@@ -1,0 +1,29 @@
+# VOCARA
+
+> VOCARA — сервіс озвучки тексту: Telegram-бот @vocara_ai_bot, каталог голосів і REST API для програм та ШІ-агентів. Моделі Neo (1 кредит за символ, сотні голосів, кожен своєю мовою, діалоги до 15 ролей) і Pro (1,5 кредиту за символ, кожен голос говорить 94 мовами, теги емоцій). Баланс і ключ API — у Telegram-боті.
+
+## API (v1, бета)
+
+- Документація: https://oleksandrvaida11-alt.github.io/voice-studio/api/
+- Ключ: у боті @vocara_ai_bot → меню «🔑 API» → «Створити ключ». Бот показує ключ (vk_live_…) і базову адресу API.
+- Авторизація: заголовок `Authorization: Bearer $VOCARA_API_KEY`. База: `$VOCARA_API_BASE/v1`.
+- `GET /v1/me` — баланс і ліміти.
+- `GET /v1/voices?model=neo|pro&lang=uk&gender=m|f&q=…` — каталог; голос задається кодом (`v…` — Neo, `p…` — Pro).
+- `POST /v1/estimate {text, voice}` — ціна до запуску, безкоштовно.
+- `POST /v1/speech {text, voice, speed?, language?, stability?, similarity?, wait?, callback_url?}` — озвучка; з `wait: true` повертає `audio/mpeg`, інакше задачу `202`.
+- `POST /v1/dialogues {script: "Ім'я: репліка\n…", roles: {Ім'я: код}}` — діалог до 15 ролей (лише Neo), пауза `{пауза: 1}`.
+- `GET /v1/jobs/{id}` і `/v1/jobs/{id}/audio` — стан і MP3 задачі.
+- Помилки: `{"error": {"code", "message", "request_id"}}`; 401 invalid_api_key, 402 insufficient_credits, 404 voice_not_found, 413 text_too_long, 429 rate_limited, 503 maintenance.
+- Ліміти: 60 запитів/хв, 3 задачі одночасно, 100 000 символів за запит, файли — 24 год.
+
+## MCP для агентів
+
+- Сервер: `npx -y vocara-mcp`, змінні `VOCARA_API_KEY`, `VOCARA_API_BASE`, необов'язково `VOCARA_OUTPUT_DIR`.
+- Інструменти: `list_voices`, `estimate`, `speak`, `dialogue`, `balance`.
+- Claude Code: `claude mcp add --transport stdio --scope user --env VOCARA_API_KEY=… --env VOCARA_API_BASE=… vocara -- npx -y vocara-mcp`
+
+## Інше
+
+- Каталог голосів: https://oleksandrvaida11-alt.github.io/voice-studio/voices/
+- Умови користування: https://oleksandrvaida11-alt.github.io/voice-studio/terms.html
+- Політика конфіденційності: https://oleksandrvaida11-alt.github.io/voice-studio/privacy.html
