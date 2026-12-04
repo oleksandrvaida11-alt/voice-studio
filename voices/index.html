@@ -16,107 +16,156 @@
   * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
   html, body { margin: 0; background: var(--bg); color: var(--text); font-family: var(--font); }
   body { min-height: 100vh; overflow-x: hidden; }
-  .wrap { position: relative; z-index: 1; max-width: 760px; margin: 0 auto; padding: 18px 16px 120px; }
+  button { font-family: inherit; }
+  .wrap { position: relative; z-index: 1; max-width: 780px; margin: 0 auto; padding: 18px 16px 120px; }
 
-  header { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 4px 0 18px; }
+  header { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 4px 0 16px; }
   .brand { font-family: var(--font-display); font-weight: 800; letter-spacing: .06em; font-size: 15px; text-decoration: none; }
   .stat { font-size: 12px; color: var(--muted); white-space: nowrap; }
-  h1 { font-family: var(--font-display); font-weight: 700; font-size: clamp(26px, 7vw, 40px); line-height: 1.05; margin: 6px 0 6px; letter-spacing: -.01em; }
-  .lead { color: var(--muted); font-size: 14px; margin: 0 0 18px; line-height: 1.5; }
+  .stat b { color: var(--text); font-weight: 700; }
+  h1 { font-family: var(--font-display); font-weight: 700; font-size: clamp(26px, 7vw, 40px); line-height: 1.05; margin: 4px 0 6px; letter-spacing: -.01em; }
+  .lead { color: var(--muted); font-size: 14px; margin: 0 0 16px; line-height: 1.5; }
 
-  .search { position: relative; margin-bottom: 12px; }
-  .search input {
-    width: 100%; height: 48px; border-radius: 14px; border: 1px solid var(--line-2); background: var(--surface);
-    color: var(--text); font: 500 15px var(--font); padding: 0 44px 0 44px; outline: none; transition: border-color .2s;
-  }
+  /* панель керування: липне вгорі під час прокрутки */
+  .panel { position: sticky; top: 0; z-index: 4; margin: 0 -16px; padding: 10px 16px 8px;
+    background: linear-gradient(180deg, rgba(0,0,0,.92) 70%, rgba(0,0,0,0)); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); }
+  .search { position: relative; }
+  .search input { width: 100%; height: 46px; border-radius: 14px; border: 1px solid var(--line-2); background: var(--surface);
+    color: var(--text); font: 500 15px var(--font); padding: 0 44px; outline: none; transition: border-color .25s, box-shadow .35s var(--ease); }
+  .search input:hover { border-color: rgba(255,255,255,.22); }
   .search input:focus { border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-glow); }
-  .search svg { position: absolute; left: 15px; top: 15px; width: 18px; height: 18px; color: var(--dim); }
-  .search button { position: absolute; right: 8px; top: 8px; width: 32px; height: 32px; border: 0; border-radius: 10px;
+  .search svg { position: absolute; left: 15px; top: 14px; width: 18px; height: 18px; color: var(--dim); }
+  .search button { position: absolute; right: 7px; top: 7px; width: 32px; height: 32px; border: 0; border-radius: 10px;
     background: var(--surface-2); color: var(--muted); font-size: 16px; display: none; cursor: pointer; }
   .search.has button { display: block; }
 
-  .seg { display: flex; gap: 4px; padding: 4px; background: var(--surface); border: 1px solid var(--line); border-radius: 14px; margin-bottom: 12px; }
-  .seg button { flex: 1; height: 38px; border: 0; border-radius: 10px; background: transparent; color: var(--muted);
-    font: 600 13px var(--font); cursor: pointer; transition: background .2s, color .2s; }
-  .seg button[aria-pressed="true"] { background: var(--surface-2); color: var(--text); box-shadow: inset 0 0 0 1px var(--line-2); }
+  .row { display: flex; gap: 8px; margin-top: 8px; align-items: stretch; }
+  .seg { position: relative; display: flex; padding: 3px; background: var(--surface); border: 1px solid var(--line); border-radius: 13px; }
+  .seg button { position: relative; z-index: 1; flex: 1; height: 36px; padding: 0 12px; border: 0; border-radius: 10px; background: transparent;
+    color: var(--muted); font: 600 13px var(--font); cursor: pointer; white-space: nowrap; transition: color .25s; }
+  .seg button[aria-pressed="true"] { color: var(--text); }
+  .seg .thumb { position: absolute; top: 3px; bottom: 3px; left: 0; width: 0; border-radius: 10px; background: var(--surface-2);
+    box-shadow: inset 0 0 0 1px var(--line-2), 0 6px 18px -10px var(--accent-glow); transition: transform .4s var(--ease), width .4s var(--ease); }
   .seg small { color: var(--accent-2); font-weight: 700; margin-left: 4px; }
+  #models { flex: 1.3; } #gender { flex: 1; }
 
-  .chips { display: flex; gap: 8px; overflow-x: auto; padding: 2px 0 10px; scrollbar-width: none; scroll-snap-type: x proximity; }
-  .chips::-webkit-scrollbar { display: none; }
-  .chip { flex: none; height: 34px; padding: 0 13px; border-radius: 999px; border: 1px solid var(--line-2); background: var(--surface);
-    color: var(--text); font: 600 13px var(--font); cursor: pointer; white-space: nowrap; scroll-snap-align: start;
-    display: inline-flex; align-items: center; gap: 6px; transition: border-color .25s, background .25s, color .25s, transform .25s var(--ease); }
-  .chip .n { color: var(--dim); font-weight: 600; }
-  .chip[aria-pressed="true"] { background: var(--text); color: #000; border-color: var(--text); }
-  .chip[aria-pressed="true"] .n { color: #555; }
+  .pill { display: inline-flex; align-items: center; gap: 8px; height: 44px; padding: 0 14px; border-radius: 13px; border: 1px solid var(--line-2);
+    background: var(--surface); color: var(--text); font: 600 13.5px var(--font); cursor: pointer; white-space: nowrap; min-width: 0;
+    transition: border-color .25s, background .25s, transform .25s var(--ease); }
+  .pill .lbl { overflow: hidden; text-overflow: ellipsis; }
+  .pill .n { color: var(--dim); font-weight: 600; }
+  .pill svg { width: 14px; height: 14px; color: var(--dim); flex: none; transition: transform .3s var(--ease); }
+  .pill[aria-expanded="true"] { border-color: var(--accent); }
+  .pill[aria-expanded="true"] svg { transform: rotate(180deg); }
+  #langBtn { flex: 1.6; justify-content: space-between; } #sortBtn { flex: 1; justify-content: space-between; }
 
-  .count { font-size: 12px; color: var(--dim); margin: 6px 2px 10px; }
+  .cats { display: flex; gap: 6px; overflow-x: auto; padding: 8px 16px 4px; margin: 0 -16px; scrollbar-width: none; }
+  .cats::-webkit-scrollbar { display: none; }
+  .cat { flex: none; height: 32px; padding: 0 12px; border-radius: 999px; border: 1px solid var(--line); background: transparent;
+    color: var(--muted); font: 600 12.5px var(--font); cursor: pointer; white-space: nowrap; display: inline-flex; align-items: center; gap: 6px;
+    transition: border-color .25s, background .25s, color .25s, transform .25s var(--ease); }
+  .cat .n { color: var(--dim); font-weight: 600; font-size: 11.5px; }
+  .cat[aria-pressed="true"] { background: var(--text); color: #000; border-color: var(--text); }
+  .cat[aria-pressed="true"] .n { color: #666; }
+  .cat[disabled] { opacity: .35; cursor: default; }
+
+  .count { display: flex; justify-content: space-between; font-size: 12px; color: var(--dim); margin: 10px 2px; }
   .list { display: grid; gap: 10px; }
-  .card {
-    display: grid; grid-template-columns: 52px 1fr auto; align-items: center; gap: 12px; padding: 12px;
+  .card { position: relative; overflow: hidden; display: grid; grid-template-columns: 52px 1fr auto; align-items: center; gap: 12px; padding: 12px 12px 14px;
     background: linear-gradient(180deg, var(--surface-2), var(--surface)); border: 1px solid var(--line); border-radius: var(--radius);
-    transition: border-color .3s var(--ease), transform .35s var(--ease), box-shadow .35s var(--ease), opacity .6s var(--ease), filter .6s var(--ease);
-  }
-  @media (hover: hover) {
-    .card:hover { transform: translateY(-3px); border-color: var(--line-2); box-shadow: 0 18px 50px -24px rgba(61,139,255,.45); }
-    .card:hover .play:not(:disabled) { transform: scale(1.06); box-shadow: 0 10px 30px -8px rgba(255,255,255,.45), 0 0 0 6px rgba(255,255,255,.04); }
-    .chip:hover { border-color: rgba(255,255,255,.32); transform: translateY(-1px); }
-    .seg button:hover { color: var(--text); }
-    .pick:hover { background: rgba(61,139,255,.12); box-shadow: 0 0 0 4px rgba(61,139,255,.12); }
-  }
+    transition: border-color .3s var(--ease), transform .35s var(--ease), box-shadow .35s var(--ease); }
   .card.sel { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent), 0 10px 40px -20px var(--accent-glow); }
-  .play {
-    position: relative; width: 52px; height: 52px; border-radius: 50%; border: 0; cursor: pointer; color: #000;
+  .card.playing { border-color: rgba(127,180,255,.55); box-shadow: 0 14px 50px -26px rgba(61,139,255,.8); }
+  /* смуга прогресу відтворення внизу картки */
+  .card .bar-p { position: absolute; left: 0; right: 0; bottom: 0; height: 3px; background: rgba(255,255,255,.05); opacity: 0; transition: opacity .3s; }
+  .card .bar-p i { display: block; height: 100%; width: calc(var(--p, 0) * 100%); border-radius: 0 3px 3px 0;
+    background: linear-gradient(90deg, #7d8794, #fff 40%, var(--accent-2) 75%, var(--accent)); box-shadow: 0 0 12px var(--accent-glow); }
+  .card.playing .bar-p { opacity: 1; }
+  .card.playing::before { content: ""; position: absolute; inset: 0; pointer-events: none;
+    background: linear-gradient(90deg, rgba(61,139,255,.10), transparent calc(var(--p, 0) * 100% + 8%)); }
+
+  .play { position: relative; width: 52px; height: 52px; border-radius: 50%; border: 0; cursor: pointer; color: #000;
     background: var(--chrome); display: grid; place-items: center; box-shadow: 0 6px 20px -8px rgba(255,255,255,.35);
-    transition: transform .35s var(--ease), box-shadow .35s var(--ease);
-  }
+    transition: transform .35s var(--ease), box-shadow .35s var(--ease); }
   .play.on { animation: pulse 1.6s ease-in-out infinite; }
+  .play.load svg { animation: spin 1s linear infinite; }
+  @keyframes spin { to { transform: rotate(360deg); } }
   @keyframes pulse { 0%,100% { box-shadow: 0 0 0 0 rgba(61,139,255,.55), 0 6px 20px -8px rgba(255,255,255,.35); }
                      50% { box-shadow: 0 0 0 10px rgba(61,139,255,0), 0 6px 20px -8px rgba(255,255,255,.35); } }
-  .play:disabled { background: var(--surface-2); color: var(--dim); box-shadow: none; cursor: default; }
   .play svg { width: 20px; height: 20px; }
   .play .ring { position: absolute; inset: 0; border-radius: 50%; pointer-events: none;
-    background: conic-gradient(var(--accent) calc(var(--p, 0) * 1turn), transparent 0); -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 3px), #000 0);
-    mask: radial-gradient(farthest-side, transparent calc(100% - 3px), #000 0); }
+    background: conic-gradient(var(--accent) calc(var(--p, 0) * 1turn), transparent 0);
+    -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 3px), #000 0); mask: radial-gradient(farthest-side, transparent calc(100% - 3px), #000 0); }
+
   .meta { min-width: 0; }
-  .name { font-weight: 700; font-size: 15.5px; display: flex; align-items: center; gap: 6px; }
-  .badge { font: 700 10px var(--font); letter-spacing: .04em; padding: 3px 6px; border-radius: 6px; background: rgba(61,139,255,.14); color: var(--accent-2); }
-  .sub { color: var(--muted); font-size: 12.5px; margin-top: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .name { font-weight: 700; font-size: 15.5px; display: flex; align-items: center; gap: 6px; min-width: 0; }
+  .name span.t { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .badge { flex: none; font: 700 9.5px var(--font); letter-spacing: .06em; padding: 3px 6px; border-radius: 6px; background: rgba(61,139,255,.16); color: var(--accent-2); }
+  .badge.star { background: rgba(255,255,255,.08); color: #e9edf3; }
+  .tag { color: #dfe4ea; font-size: 13px; font-weight: 600; margin-top: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .sub { color: var(--muted); font-size: 12px; margin-top: 3px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .sub b { color: var(--muted); font-weight: 600; }
+  .sub .plus { color: var(--accent-2); font-weight: 600; }
   .desc { color: var(--dim); font-size: 12px; margin-top: 4px; line-height: 1.4; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+  .eq { display: none; align-items: center; gap: 2px; height: 22px; margin-top: 5px; }
+  .eq i { flex: 1; max-width: 4px; min-width: 2px; border-radius: 2px; background: linear-gradient(180deg, #fff, var(--accent-2)); height: 20%;
+    animation: eq 1s ease-in-out infinite; animation-delay: calc(var(--d) * -1s); opacity: .9; }
+  .eq time { margin-left: 8px; font: 600 11px var(--font); color: var(--accent-2); font-variant-numeric: tabular-nums; flex: none; }
+  @keyframes eq { 0%,100% { height: 18%; } 30% { height: calc(30% + var(--h) * 70%); } 60% { height: calc(20% + var(--h) * 35%); } }
+  .card.playing .desc { display: none; } .card.playing .eq { display: flex; }
+  .card.paused .eq i { animation-play-state: paused; }
+
   .pick { height: 38px; padding: 0 14px; border-radius: 12px; border: 1px solid var(--line-2); background: transparent; color: var(--text);
     font: 700 13px var(--font); cursor: pointer; transition: background .25s var(--ease), border-color .25s, box-shadow .25s, transform .25s var(--ease); }
   .card.sel .pick { background: var(--accent); border-color: var(--accent); color: #fff; }
-  .wave { display: inline-flex; gap: 2px; align-items: end; height: 12px; margin-left: 2px; }
-  .wave i { width: 2px; background: var(--accent-2); border-radius: 1px; animation: w 0.9s ease-in-out infinite; }
-  .wave i:nth-child(2) { animation-delay: .15s } .wave i:nth-child(3) { animation-delay: .3s } .wave i:nth-child(4) { animation-delay: .45s }
-  @keyframes w { 0%,100% { height: 3px } 50% { height: 12px } }
+  @media (hover: hover) {
+    .card:hover { transform: translateY(-3px); border-color: var(--line-2); box-shadow: 0 18px 50px -24px rgba(61,139,255,.45); }
+    .card:hover .play { transform: scale(1.06); box-shadow: 0 10px 30px -8px rgba(255,255,255,.45), 0 0 0 6px rgba(255,255,255,.04); }
+    .cat:not([disabled]):hover, .pill:hover { border-color: rgba(255,255,255,.32); transform: translateY(-1px); }
+    .seg button:hover { color: var(--text); }
+    .pick:hover { background: rgba(61,139,255,.12); box-shadow: 0 0 0 4px rgba(61,139,255,.12); }
+    .lang:hover { background: var(--surface-2); }
+  }
   .empty { text-align: center; color: var(--muted); padding: 48px 12px; }
   .more { height: 1px; }
+  .loading { text-align: center; color: var(--dim); font-size: 12px; padding: 14px; }
 
   .bar { position: fixed; left: 0; right: 0; bottom: 0; z-index: 5; padding: 12px 16px calc(12px + env(safe-area-inset-bottom));
     background: linear-gradient(180deg, transparent, #000 40%); display: none; }
-  .bar a { display: flex; align-items: center; justify-content: center; gap: 8px; max-width: 728px; margin: 0 auto; height: 52px;
+  .bar a { display: flex; align-items: center; justify-content: center; gap: 8px; max-width: 748px; margin: 0 auto; height: 52px;
     border-radius: 16px; background: var(--accent); color: #fff; font: 700 15px var(--font); text-decoration: none;
-    box-shadow: 0 12px 40px -12px var(--accent-glow); }
+    box-shadow: 0 12px 40px -12px var(--accent-glow); transition: transform .25s var(--ease), box-shadow .25s; }
+  .bar a:hover { transform: translateY(-2px); box-shadow: 0 18px 50px -12px var(--accent-glow); }
   .bar.on { display: block; animation: up .45s var(--ease); }
   @keyframes up { from { transform: translateY(100%); opacity: 0; } }
-  .bar a { transition: transform .25s var(--ease), box-shadow .25s; }
-  .bar a:hover { transform: translateY(-2px); box-shadow: 0 18px 50px -12px var(--accent-glow); }
-  h1, .lead, .search, .seg, #langs, #filters { animation: rise .7s var(--ease) both; }
-  .lead { animation-delay: .06s } .search { animation-delay: .12s } .seg { animation-delay: .18s } #langs { animation-delay: .24s } #filters { animation-delay: .3s }
+  h1, .lead, .panel { animation: rise .7s var(--ease) both; }
+  .lead { animation-delay: .06s } .panel { animation-delay: .12s }
   @keyframes rise { from { opacity: 0; transform: translateY(12px); filter: blur(4px); } }
-  .search input { transition: border-color .25s, box-shadow .35s var(--ease), background .25s; }
-  .search input:hover { border-color: rgba(255,255,255,.22); }
 
-  .sheet-bg { position: fixed; inset: 0; background: rgba(0,0,0,.6); z-index: 9; display: none; }
-  .sheet { position: fixed; left: 0; right: 0; bottom: 0; z-index: 10; max-height: 75vh; overflow: auto; background: var(--bg-2);
-    border-top: 1px solid var(--line-2); border-radius: 22px 22px 0 0; padding: 18px 16px calc(18px + env(safe-area-inset-bottom));
-    transform: translateY(100%); transition: transform .3s var(--ease); }
-  .sheet.on { transform: none; } .sheet-bg.on { display: block; }
-  .sheet h3 { font: 700 15px var(--font-display); margin: 0 0 12px; }
-  .sheet .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 8px; }
-  .sheet .chip { justify-content: space-between; width: 100%; }
+  /* шторка: мови та сортування */
+  .sheet-bg { position: fixed; inset: 0; background: rgba(0,0,0,.62); backdrop-filter: blur(3px); z-index: 9; opacity: 0; pointer-events: none; transition: opacity .3s; }
+  .sheet-bg.on { opacity: 1; pointer-events: auto; }
+  .sheet { position: fixed; left: 0; right: 0; bottom: 0; z-index: 10; max-height: 82vh; display: flex; flex-direction: column; max-width: 780px; margin: 0 auto;
+    background: var(--bg-2); border: 1px solid var(--line-2); border-bottom: 0; border-radius: 22px 22px 0 0;
+    padding: 10px 16px calc(14px + env(safe-area-inset-bottom)); transform: translateY(105%); transition: transform .4s var(--ease); }
+  .sheet.on { transform: none; }
+  .sheet .grip { width: 38px; height: 4px; border-radius: 2px; background: var(--line-2); margin: 0 auto 12px; }
+  .sheet h3 { font: 700 15px var(--font-display); margin: 0 0 10px; display: flex; justify-content: space-between; align-items: baseline; }
+  .sheet h3 small { font: 500 12px var(--font); color: var(--dim); }
+  .sheet input { width: 100%; height: 42px; border-radius: 12px; border: 1px solid var(--line-2); background: var(--surface); color: var(--text);
+    font: 500 14px var(--font); padding: 0 14px; outline: none; margin-bottom: 10px; }
+  .sheet input:focus { border-color: var(--accent); }
+  .sheet .scroll { overflow: auto; overscroll-behavior: contain; margin: 0 -6px; padding: 0 6px; }
+  .langs { display: grid; grid-template-columns: repeat(auto-fill, minmax(165px, 1fr)); gap: 4px; }
+  .lang { display: flex; align-items: center; gap: 9px; height: 40px; padding: 0 10px; border-radius: 10px; border: 0; background: transparent;
+    color: var(--text); font: 600 13.5px var(--font); cursor: pointer; text-align: left; min-width: 0; transition: background .2s; }
+  .lang .f { font-size: 17px; flex: none; } .lang .nm { flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .lang .n { color: var(--dim); font-weight: 600; font-size: 12px; }
+  .lang[aria-pressed="true"] { background: rgba(61,139,255,.16); box-shadow: inset 0 0 0 1px var(--accent); }
+  .sheet .sec { font: 700 10.5px var(--font); letter-spacing: .1em; text-transform: uppercase; color: var(--dim); margin: 10px 4px 6px; }
   :focus-visible { outline: 2px solid var(--accent-2); outline-offset: 2px; }
+  @media (max-width: 480px) { .seg button { padding: 0 8px; font-size: 12.5px; } .pill { padding: 0 11px; font-size: 13px; } .pick { padding: 0 11px; }
+    .card { grid-template-columns: 46px 1fr auto; gap: 10px; } .play { width: 46px; height: 46px; } .desc { -webkit-line-clamp: 3; } }
   @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
 </style>
 </head>
@@ -130,24 +179,41 @@
   <h1>Обери <span class="chrome-shine">свій голос</span></h1>
   <p class="lead">Послухай прев'ю й натисни «Обрати» — голос одразу з'явиться в боті.</p>
 
-  <div class="search" id="searchBox">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
-    <input id="q" type="search" placeholder="Ім'я, характер або код голосу" autocomplete="off" aria-label="Пошук голосу">
-    <button id="clear" aria-label="Очистити">×</button>
+  <div class="panel">
+    <div class="search" id="searchBox">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <input id="q" type="search" placeholder="Ім'я, характер або код голосу" autocomplete="off" aria-label="Пошук голосу">
+      <button id="clear" aria-label="Очистити">×</button>
+    </div>
+    <div class="row">
+      <div class="seg" id="models" role="group" aria-label="Модель"></div>
+      <div class="seg" id="gender" role="group" aria-label="Стать"></div>
+    </div>
+    <div class="row">
+      <button class="pill press" id="langBtn" aria-haspopup="dialog" aria-expanded="false"></button>
+      <button class="pill press" id="sortBtn" aria-haspopup="dialog" aria-expanded="false"></button>
+    </div>
+    <div class="cats" id="cats" aria-label="Категорії"></div>
   </div>
 
-  <div class="seg" id="models" role="group" aria-label="Модель"></div>
-  <div class="chips" id="langs" aria-label="Мова"></div>
-  <div class="chips" id="filters" aria-label="Фільтри"></div>
-
-  <div class="count" id="count"></div>
+  <div class="count"><span id="count"></span><span id="countR"></span></div>
   <div class="list" id="list"></div>
   <div class="more" id="more"></div>
 </div>
 
 <div class="bar" id="bar"><a id="barBtn" href="#">Обрати</a></div>
 <div class="sheet-bg" id="sheetBg"></div>
-<div class="sheet" id="sheet" role="dialog" aria-label="Усі мови"><h3>Усі мови</h3><div class="grid" id="allLangs"></div></div>
+<div class="sheet" id="langSheet" role="dialog" aria-label="Мова голосу">
+  <div class="grip"></div>
+  <h3>Мова голосу <small id="langHint"></small></h3>
+  <input id="langQ" type="search" placeholder="Знайти мову" autocomplete="off" aria-label="Знайти мову">
+  <div class="scroll"><div id="langList"></div></div>
+</div>
+<div class="sheet" id="sortSheet" role="dialog" aria-label="Сортування">
+  <div class="grip"></div>
+  <h3>Сортування</h3>
+  <div class="langs" id="sortList" style="grid-template-columns:1fr"></div>
+</div>
 
 <script>
 (() => {
@@ -156,11 +222,15 @@
   const $ = (id) => document.getElementById(id);
   const esc = (s) => String(s || "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   const plural = (n, a, b, c) => { n = Math.abs(n) % 100; const d = n % 10; return n > 10 && n < 20 ? c : d === 1 ? a : d >= 2 && d <= 4 ? b : c; };
+  const fmt = (n) => String(n).replace(/\B(?=(\d{3})+(?!\d))/g, " ");
   const GENDER = { f: "♀ жіночий", m: "♂ чоловічий" };
+  if (matchMedia("(max-width: 480px)").matches) { GENDER.f = "♀ жін."; GENDER.m = "♂ чол."; }
+  const SORTS = [["pop", "★ Спершу популярні"], ["az", "За іменем · А → Я"], ["za", "За іменем · Я → А"]];
   const PER = 30;
+  const CHEV = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>';
 
-  let DATA, view = [], shown = 0, sel = null;
-  const st = { q: "", model: "all", lang: "uk", g: "all", style: "" };
+  let DATA, ALL = [], view = [], shown = 0, sel = null;
+  const st = { q: "", model: "all", lang: "uk", g: "all", cat: "", sort: "pop" };
 
   if (tg) {
     tg.ready(); tg.expand();
@@ -169,37 +239,60 @@
   $("brand").textContent = APP.brand;
   document.title = `Голоси · ${APP.brand}`;
 
-  const audio = new Audio(); audio.preload = "none";
-  let playing = null;
-  audio.addEventListener("timeupdate", () => { const b = document.querySelector(`[data-play="${playing}"]`); if (b && audio.duration) b.style.setProperty("--p", audio.currentTime / audio.duration); });
-  audio.addEventListener("ended", () => stop());
-  function stop() {
-    const b = document.querySelector(`[data-play="${playing}"]`);
-    if (b) { b.innerHTML = ICON.play + '<span class="ring"></span>'; b.classList.remove("on"); b.style.setProperty("--p", 0); b.closest(".card").querySelector(".wave")?.remove(); }
-    playing = null; audio.pause();
-  }
+  // ── відтворення ──────────────────────────────────────────────────────────
   const ICON = {
     play: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.4-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z"/></svg>',
     pause: '<svg viewBox="0 0 24 24" fill="currentColor"><rect x="6.5" y="5" width="4" height="14" rx="1.2"/><rect x="13.5" y="5" width="4" height="14" rx="1.2"/></svg>',
-    mute: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="m22 9-6 6m0-6 6 6"/></svg>',
+    load: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M12 3a9 9 0 1 0 9 9"/></svg>',
   };
-
+  const audio = new Audio(); audio.preload = "none";
+  let playing = null, raf = 0;
+  const cardOf = (code) => document.querySelector(`[data-card="${code}"]`);
+  const mmss = (s) => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, "0")}`;
+  function tick() {
+    const c = cardOf(playing);
+    if (c && audio.duration) {
+      c.style.setProperty("--p", Math.min(audio.currentTime / audio.duration, 1));
+      const t = c.querySelector(".eq time"); if (t) t.textContent = `${mmss(audio.currentTime)} / ${mmss(audio.duration)}`;
+    }
+    if (playing) raf = requestAnimationFrame(tick);
+  }
+  function setBtn(code, kind) {
+    const b = document.querySelector(`[data-play="${code}"]`); if (!b) return;
+    b.innerHTML = ICON[kind] + '<span class="ring"></span>';
+    b.classList.toggle("on", kind === "pause"); b.classList.toggle("load", kind === "load");
+  }
+  function stop() {
+    cancelAnimationFrame(raf);
+    const c = cardOf(playing);
+    if (c) { c.classList.remove("playing", "paused"); c.style.setProperty("--p", 0); }
+    if (playing) setBtn(playing, "play");
+    playing = null; audio.pause();
+  }
+  audio.addEventListener("ended", stop);
+  audio.addEventListener("playing", () => { if (playing) { setBtn(playing, "pause"); cardOf(playing)?.classList.add("playing"); cancelAnimationFrame(raf); tick(); } });
+  audio.addEventListener("error", () => { if (playing) stop(); });
+  function src(v) {
+    if (v.e === "pro") { const b = DATA.audio.pro; return b[parseInt(v.c[1], 16) % b.length] + v.c + ".mp3"; }
+    return DATA.audio.neo + v.c + ".mp3";
+  }
   function togglePlay(code) {
     if (playing === code) return stop();
     stop();
-    audio.src = `audio/${code}.mp3`; audio.play().catch(() => {});
-    playing = code;
-    const b = document.querySelector(`[data-play="${code}"]`);
-    if (b) { b.classList.add("on"); b.innerHTML = ICON.pause + '<span class="ring"></span>'; b.closest(".card").querySelector(".name").insertAdjacentHTML("beforeend", '<span class="wave"><i></i><i></i><i></i><i></i></span>'); }
+    const v = ALL.find((x) => x.c === code); if (!v) return;
+    playing = code; setBtn(code, "load");
+    audio.src = src(v); audio.play().catch(() => stop());
     tg?.HapticFeedback?.impactOccurred("light");
   }
 
+  // ── вибір ────────────────────────────────────────────────────────────────
   function link(code) { return `https://t.me/${APP.bot}?start=${code}`; }
   function choose(code) {
-    const v = DATA.voices.find((x) => x.c === code);
+    const v = ALL.find((x) => x.c === code);
     sel = code;
     document.querySelectorAll(".card.sel").forEach((c) => c.classList.remove("sel"));
-    document.querySelector(`[data-card="${code}"]`)?.classList.add("sel");
+    cardOf(code)?.classList.add("sel");
+    document.querySelectorAll("[data-pick]").forEach((b) => b.textContent = b.dataset.pick === sel ? "✓ Обрано" : "Обрати");
     const label = `Обрати ${v.n}`;
     if (tg) {
       tg.HapticFeedback?.selectionChanged();
@@ -208,42 +301,57 @@
       $("barBtn").textContent = `${label} в Telegram`; $("barBtn").href = link(code); $("bar").classList.add("on");
     }
   }
-  function confirmPick() {
-    if (!sel) return;
-    stop();
-    tg.HapticFeedback?.notificationOccurred("success");
-    tg.openTelegramLink(link(sel));
-    setTimeout(() => tg.close(), 150);
+  if (tg) tg.MainButton.onClick(() => { if (!sel) return; stop(); tg.HapticFeedback?.notificationOccurred("success"); tg.openTelegramLink(link(sel)); setTimeout(() => tg.close(), 150); });
+
+  // ── дані й фільтри ───────────────────────────────────────────────────────
+  const L = (l) => DATA.langs[l] || ["🌐", l];
+  const rate = (v) => DATA.models[v.e]?.rate || 1;
+  const base = (skip) => { const q = st.q.trim().toLowerCase(); return ALL.filter((v) =>
+      (skip === "model" || st.model === "all" || v.e === st.model) &&
+      (skip === "lang" || q || st.lang === "all" || v.l === st.lang) &&
+      (skip === "g" || st.g === "all" || v.g === st.g) &&
+      (skip === "cat" || !st.cat || (st.cat === "pop" ? v.P : v.k.includes(+st.cat))) &&
+      (!q || v.c === q || v.n.toLowerCase().includes(q) || v.t.toLowerCase().includes(q) || v.d.toLowerCase().includes(q))); };
+
+  function compute() {
+    const v = base();
+    const byName = (a, b) => a.n.localeCompare(b.n, "uk");
+    if (st.sort === "az") v.sort(byName);
+    else if (st.sort === "za") v.sort((a, b) => byName(b, a));
+    else v.sort((a, b) => (b.P - a.P) || (b.p - a.p) || byName(a, b));
+    return v;
   }
-  if (tg) tg.MainButton.onClick(confirmPick);
-
-  function langName(l) { const x = DATA.langs[l] || ["🌐", l]; return `${x[0]} ${x[1]}`; }
-  function rate(v) { return DATA.models[v.e]?.rate || 1; }
-
-  function filter() {
-    const q = st.q.trim().toLowerCase();
-    view = DATA.voices.filter((v) =>
-      (st.model === "all" || v.e === st.model) &&
-      (q ? true : st.lang === "all" || v.l === st.lang) &&
-      (st.g === "all" || v.g === st.g) &&
-      (!st.style || (st.style === "pop" ? v.pop > 0 : v.s.includes(st.style))) &&
-      (!q || v.c === q || v.n.toLowerCase().includes(q) || v.t.toLowerCase().includes(q) || v.d.toLowerCase().includes(q)));
-    if (st.style === "pop") view.sort((a, b) => b.pop - a.pop);
+  function filter(soft) {
+    const nv = compute();
+    // «м'яке» оновлення (довантажились дані): якщо вже показані картки не змінились — список не перемальовуємо
+    if (soft && shown && nv.slice(0, Math.min(shown, view.length)).every((x, i) => view[i] && x.c === view[i].c) && nv.length >= Math.min(shown, view.length)) {
+      view = nv;
+      $("count").textContent = `${fmt(view.length)} ${plural(view.length, "голос", "голоси", "голосів")}`;
+      return;
+    }
+    view = nv;
     shown = 0; $("list").innerHTML = ""; more();
-    $("count").textContent = view.length ? `${view.length} ${plural(view.length, "голос", "голоси", "голосів")}` + (q ? ` за запитом «${st.q.trim()}»` : "") : "";
-    if (!view.length) $("list").innerHTML = '<div class="empty">Нічого не знайдено. Спробуй іншу мову або слово.</div>';
+    const q = st.q.trim();
+    $("count").textContent = view.length ? `${fmt(view.length)} ${plural(view.length, "голос", "голоси", "голосів")}` + (q ? ` за запитом «${q}»` : "") : "";
+    if (!view.length) $("list").innerHTML = '<div class="empty">Нічого не знайдено. Спробуй іншу мову, категорію або слово.</div>';
+    window.scrollTo({ top: Math.min(window.scrollY, $("list").offsetTop - 220), behavior: "auto" });
   }
 
+  const EQ = Array.from({ length: 26 }, (_, i) => `<i style="--h:${(0.35 + 0.65 * Math.abs(Math.sin(i * 1.7))).toFixed(2)};--d:${((i * 0.137) % 1).toFixed(2)}"></i>`).join("");
   function card(v, i) {
-    const r = rate(v);
+    const r = rate(v), l = L(v.l);
+    const extra = v.e === "pro" ? ` · <span class="plus" title="Говорить ${DATA.pro_langs} мовами">+${DATA.pro_langs - 1} мови</span>` : "";
     return `<div class="card glow reveal${v.c === sel ? " sel" : ""}" data-card="${v.c}" style="--i:${i % PER}">
-      <button class="play sheen press" data-play="${v.c}" ${v.p ? "" : "disabled"} aria-label="${v.p ? "Послухати " + esc(v.n) : "Прев'ю скоро"}">${v.p ? ICON.play : ICON.mute}<span class="ring"></span></button>
+      <button class="play sheen press" data-play="${v.c}" aria-label="Послухати ${esc(v.n)}">${ICON.play}<span class="ring"></span></button>
       <div class="meta">
-        <div class="name">${esc(v.n)}${r > 1 ? ` <span class="badge">PRO ×${r}</span>` : ""}</div>
-        <div class="sub">${langName(v.l)} · ${GENDER[v.g] || ""}${v.t ? " · " + esc(v.t) : ""}</div>
-        ${v.d ? `<div class="desc">${esc(v.d)}</div>` : ""}
+        <div class="name"><span class="t">${esc(v.n)}</span>${r > 1 ? ' <span class="badge">PRO</span>' : ""}${v.P ? ' <span class="badge star">★</span>' : ""}</div>
+        <div class="tag">${esc(v.t)}</div>
+        <div class="sub"><b>${l[0]} ${esc(l[1])}</b> · ${GENDER[v.g] || "голос"}${extra}</div>
+        <div class="desc">${esc(v.d)}</div>
+        <div class="eq" aria-hidden="true">${EQ}<time>0:00</time></div>
       </div>
       <button class="pick press" data-pick="${v.c}">${v.c === sel ? "✓ Обрано" : "Обрати"}</button>
+      <div class="bar-p"><i></i></div>
     </div>`;
   }
   function more() {
@@ -251,63 +359,105 @@
     $("list").insertAdjacentHTML("beforeend", view.slice(shown, shown + PER).map((v, i) => card(v, i)).join(""));
     shown += PER;
     document.querySelectorAll(".reveal:not(.in):not(.obs)").forEach((el) => { el.classList.add("obs"); io.observe(el); });
+    if (playing && cardOf(playing)) { cardOf(playing).classList.add("playing"); setBtn(playing, "pause"); }
   }
-  const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }), { rootMargin: "0px 0px -6% 0px" });
-  new IntersectionObserver((e) => e[0].isIntersecting && more(), { rootMargin: "600px" }).observe($("more"));
-  // світло рамки за курсором
+  const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }), { rootMargin: "0px 0px -4% 0px" });
+  new IntersectionObserver((e) => e[0].isIntersecting && more(), { rootMargin: "700px" }).observe($("more"));
   $("list").addEventListener("pointermove", (e) => {
     const c = e.target.closest(".glow"); if (!c) return;
     const r = c.getBoundingClientRect(); c.style.setProperty("--mx", `${e.clientX - r.left}px`); c.style.setProperty("--my", `${e.clientY - r.top}px`);
   });
-
   $("list").addEventListener("click", (e) => {
-    const p = e.target.closest("[data-play]"); if (p && !p.disabled) return togglePlay(p.dataset.play);
-    const k = e.target.closest("[data-pick]"); if (k) { choose(k.dataset.pick); document.querySelectorAll("[data-pick]").forEach((b) => b.textContent = b.dataset.pick === sel ? "✓ Обрано" : "Обрати"); }
+    const p = e.target.closest("[data-play]"); if (p) return togglePlay(p.dataset.play);
+    const k = e.target.closest("[data-pick]"); if (k) choose(k.dataset.pick);
   });
 
-  function chips(el, items, key) {
-    el.innerHTML = items.map(([val, label, n]) => `<button class="chip press" data-k="${key}" data-v="${val}" aria-pressed="${st[key] === val}">${label}${n != null ? ` <span class="n">${n}</span>` : ""}</button>`).join("");
+  // ── панель ───────────────────────────────────────────────────────────────
+  function seg(el, items, cur, attr) {
+    el.innerHTML = '<span class="thumb"></span>' + items.map(([k, l, x]) => `<button data-${attr}="${k}" aria-pressed="${cur === k}">${l}${x ? `<small>${x}</small>` : ""}</button>`).join("");
+    requestAnimationFrame(() => { const b = el.querySelector('[aria-pressed="true"]'), t = el.querySelector(".thumb"); if (b) { t.style.width = b.offsetWidth + "px"; t.style.transform = `translateX(${b.offsetLeft}px)`; } });
   }
   function renderControls() {
-    const cnt = {}; DATA.voices.forEach((v) => (st.model === "all" || v.e === st.model) && (cnt[v.l] = (cnt[v.l] || 0) + 1));
-    const langs = Object.keys(cnt).sort((a, b) => (DATA.first.indexOf(a) + 1 || 99) - (DATA.first.indexOf(b) + 1 || 99) || cnt[b] - cnt[a]);
-    const top = langs.slice(0, 8);
-    if (!top.includes(st.lang) && st.lang !== "all") top.unshift(st.lang);
-    chips($("langs"), [...top.map((l) => [l, langName(l), cnt[l] || 0]), ["more", "Усі мови ›", null]], "lang");
-    chips($("allLangs"), [["all", "🌐 Усі", Object.values(cnt).reduce((a, b) => a + b, 0)], ...langs.map((l) => [l, langName(l), cnt[l]])], "lang");
-    const styles = [["", "Усі стилі"], ["pop", "★ Популярні"], ...[...new Set(DATA.voices.flatMap((v) => v.s))].filter((s) => s !== "Популярний").map((s) => [s, s])];
-    $("filters").innerHTML = [["all", "Усі"], ["f", "♀ Жіночі"], ["m", "♂ Чоловічі"]].map(([v, l]) => `<button class="chip press" data-k="g" data-v="${v}" aria-pressed="${st.g === v}">${l}</button>`).join("") +
-      styles.map(([v, l]) => `<button class="chip press" data-k="style" data-v="${v}" aria-pressed="${st.style === v}">${l}</button>`).join("");
-    const m = DATA.models, nAll = DATA.voices.length, nByE = (e) => DATA.voices.filter((v) => v.e === e).length;
-    $("models").innerHTML = [["all", "Усі", ""], ["neo", m.neo.name.split(" ").pop(), ""], ["pro", m.pro.name.split(" ").pop(), `×${m.pro.rate}`]]
-      .map(([k, l, x]) => `<button data-model="${k}" aria-pressed="${st.model === k}" ${k !== "all" && !nByE(k) ? 'title="Скоро"' : ""}>${l}${x ? `<small>${x}</small>` : ""}${k !== "all" && !nByE(k) ? ' <small style="color:var(--dim)">скоро</small>' : ""}</button>`).join("");
-    $("stat").textContent = `${nAll} ${plural(nAll, "голос", "голоси", "голосів")} · ${Object.keys(DATA.langs).filter((l) => l !== "multi").length} ${plural(Object.keys(DATA.langs).filter((l) => l !== "multi").length, "мова", "мови", "мов")}`;
+    const m = DATA.models;
+    seg($("models"), [["all", "Усі", ""], ["neo", m.neo.name.split(" ").pop(), ""], ["pro", m.pro.name.split(" ").pop(), `×${m.pro.rate}`]], st.model, "model");
+    seg($("gender"), [["all", "Усі", ""], ["f", "♀", ""], ["m", "♂", ""]], st.g, "g");
+    const cl = {}; base("lang").forEach((v) => cl[v.l] = (cl[v.l] || 0) + 1);
+    const allN = Object.values(cl).reduce((a, b) => a + b, 0);
+    const cur = st.lang === "all" ? ["🌐", "Усі мови"] : L(st.lang);
+    $("langBtn").innerHTML = `<span class="lbl">${cur[0]} ${esc(cur[1])} <span class="n">${fmt(st.lang === "all" ? allN : cl[st.lang] || 0)}</span></span>${CHEV}`;
+    $("sortBtn").innerHTML = `<span class="lbl">${{ pop: "★ Популярні", az: "А → Я", za: "Я → А" }[st.sort]}</span>${CHEV}`;
+    const cc = {}; let pop = 0; const pool = base("cat");
+    pool.forEach((v) => { if (v.P) pop++; v.k.forEach((k) => cc[k] = (cc[k] || 0) + 1); });
+    $("cats").innerHTML = [["", "Усі", pool.length], ["pop", "★ Популярні", pop], ...DATA.cats.map((c, i) => [String(i), c, cc[i] || 0])]
+      .filter(([k, , n]) => k === "" || n > 0 || st.cat === k)
+      .map(([k, l, n]) => `<button class="cat press" data-cat="${k}" aria-pressed="${st.cat === k}">${l}<span class="n">${fmt(n)}</span></button>`).join("");
+    const s = DATA.stats;
+    $("stat").innerHTML = `<b>${fmt(ALL.length)}</b> ${plural(ALL.length, "голос", "голоси", "голосів")} · <b>${s.langs}</b> ${plural(s.langs, "мова", "мови", "мов")}`;
+    renderLangs(cl, allN);
   }
+  let langCounts = {}, langAll = 0;
+  function renderLangs(cl, allN) {
+    if (cl) { langCounts = cl; langAll = allN; }
+    const q = $("langQ").value.trim().toLowerCase();
+    const codes = Object.keys(langCounts).filter((l) => !q || L(l)[1].toLowerCase().includes(q) || l === q);
+    const order = (a, b) => (DATA.first.indexOf(a) + 1 || 99) - (DATA.first.indexOf(b) + 1 || 99) || langCounts[b] - langCounts[a];
+    const btn = (l, f, nm, n) => `<button class="lang" data-lang="${l}" aria-pressed="${st.lang === l}"><span class="f">${f}</span><span class="nm">${esc(nm)}</span><span class="n">${fmt(n)}</span></button>`;
+    const top = codes.filter((l) => DATA.first.includes(l)).sort(order), rest = codes.filter((l) => !DATA.first.includes(l)).sort((a, b) => langCounts[b] - langCounts[a]);
+    $("langList").innerHTML = (q ? "" : `<div class="langs">${btn("all", "🌐", "Усі мови", langAll)}</div>`) +
+      (top.length ? `<div class="sec">Популярні</div><div class="langs">${top.map((l) => btn(l, ...L(l), langCounts[l])).join("")}</div>` : "") +
+      (rest.length ? `<div class="sec">Інші мови</div><div class="langs">${rest.map((l) => btn(l, ...L(l), langCounts[l])).join("")}</div>` : "") +
+      (!codes.length ? '<div class="empty">Такої мови немає</div>' : "");
+    $("langHint").textContent = `${Object.keys(langCounts).length} ${plural(Object.keys(langCounts).length, "мова", "мови", "мов")} голосів`;
+    $("sortList").innerHTML = SORTS.map(([k, l]) => `<button class="lang" data-sort="${k}" aria-pressed="${st.sort === k}"><span class="nm">${l}</span></button>`).join("");
+  }
+  function sheet(id, on) {
+    ["langSheet", "sortSheet"].forEach((s) => $(s).classList.toggle("on", on && s === id));
+    $("sheetBg").classList.toggle("on", !!on);
+    $("langBtn").setAttribute("aria-expanded", on && id === "langSheet"); $("sortBtn").setAttribute("aria-expanded", on && id === "sortSheet");
+    if (on && id === "langSheet" && !("ontouchstart" in window)) setTimeout(() => $("langQ").focus(), 250);
+  }
+  function apply() { stop(); renderControls(); filter(); tg?.HapticFeedback?.selectionChanged(); }
 
+  $("langBtn").onclick = () => { $("langQ").value = ""; renderLangs(); sheet("langSheet", true); };
+  $("sortBtn").onclick = () => sheet("sortSheet", true);
+  $("sheetBg").onclick = () => sheet(null, false);
+  $("langQ").addEventListener("input", () => renderLangs());
+  document.addEventListener("keydown", (e) => e.key === "Escape" && sheet(null, false));
   document.addEventListener("click", (e) => {
-    const c = e.target.closest(".chip");
-    if (c) {
-      const k = c.dataset.k, v = c.dataset.v;
-      if (k === "lang" && v === "more") { $("sheet").classList.add("on"); $("sheetBg").classList.add("on"); return; }
-      st[k] = v; $("sheet").classList.remove("on"); $("sheetBg").classList.remove("on");
-      if (k === "lang" && st.q) { st.q = ""; $("q").value = ""; $("searchBox").classList.remove("has"); }
-      stop(); renderControls(); filter(); tg?.HapticFeedback?.selectionChanged(); return;
-    }
-    const m = e.target.closest("[data-model]");
-    if (m) { st.model = m.dataset.model; if (st.model !== "all") st.lang = "all"; stop(); renderControls(); filter(); }
+    const t = e.target.closest("[data-model],[data-g],[data-cat],[data-lang],[data-sort]"); if (!t) return;
+    const d = t.dataset;
+    if (d.model != null) { st.model = d.model; if (!base().length) st.lang = "all"; }
+    else if (d.g != null) st.g = d.g;
+    else if (d.cat != null) st.cat = st.cat === d.cat ? "" : d.cat;
+    else if (d.lang != null) { st.lang = d.lang; if (st.q) { st.q = ""; $("q").value = ""; $("searchBox").classList.remove("has"); } sheet(null, false); }
+    else if (d.sort != null) { st.sort = d.sort; sheet(null, false); }
+    if (st.cat && !base().length) st.cat = "";
+    apply();
   });
-  $("sheetBg").onclick = () => { $("sheet").classList.remove("on"); $("sheetBg").classList.remove("on"); };
-  let t; $("q").addEventListener("input", (e) => { st.q = e.target.value; $("searchBox").classList.toggle("has", !!st.q); clearTimeout(t); t = setTimeout(filter, 150); });
-  $("clear").onclick = () => { st.q = ""; $("q").value = ""; $("searchBox").classList.remove("has"); filter(); };
+  let t; $("q").addEventListener("input", (e) => { st.q = e.target.value; $("searchBox").classList.toggle("has", !!st.q); clearTimeout(t); t = setTimeout(() => { renderControls(); filter(); }, 160); });
+  $("clear").onclick = () => { st.q = ""; $("q").value = ""; $("searchBox").classList.remove("has"); renderControls(); filter(); };
+  window.addEventListener("resize", () => DATA && renderControls());
 
   // ?v=<код> — підсвітити поточний голос; ?lang=xx — стартова мова
   const P = new URLSearchParams(location.search);
   fetch("voices.json").then((r) => r.json()).then((d) => {
-    DATA = d;
-    const cur = P.get("v") && d.voices.find((x) => x.c === P.get("v"));
-    if (P.get("lang")) st.lang = P.get("lang"); else if (cur) st.lang = cur.l;
-    if (cur) sel = cur.c;
+    DATA = d; ALL = d.voices;
+    const cur = P.get("v") && ALL.find((x) => x.c === P.get("v"));
+    if (P.get("lang") && d.langs[P.get("lang")]) st.lang = P.get("lang"); else if (cur) st.lang = cur.l;
+    if (cur) { sel = cur.c; st.model = "all"; }
+    if (!ALL.some((v) => v.l === st.lang)) st.lang = "all";
     renderControls(); filter();
+    if (d.more) {
+      $("countR").textContent = "довантажую решту голосів…";
+      fetch(d.more).then((r) => r.json()).then((m) => {
+        const K = m.keys;
+        ALL = ALL.concat(m.rows.map((row) => { const o = { e: "pro" }; K.forEach((k, i) => o[k] = row[i]); return o; }));
+        $("countR").textContent = "";
+        const y = window.scrollY, keep = shown; renderControls(); filter(true);
+        while (shown < Math.min(keep, view.length)) more(); window.scrollTo(0, y);
+        if (P.get("v") && !sel) { const c2 = ALL.find((x) => x.c === P.get("v")); if (c2) sel = c2.c; }
+      }).catch(() => { $("countR").textContent = ""; });
+    }
   });
 })();
 </script>
