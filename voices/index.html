@@ -118,6 +118,16 @@
   .pick { height: 38px; padding: 0 14px; border-radius: 12px; border: 1px solid var(--line-2); background: transparent; color: var(--text);
     font: 700 13px var(--font); cursor: pointer; transition: background .25s var(--ease), border-color .25s, box-shadow .25s, transform .25s var(--ease); }
   .card.sel .pick { background: var(--accent); border-color: var(--accent); color: #fff; }
+  .id { display: inline-flex; align-items: center; gap: 5px; margin-top: 6px; height: 24px; padding: 0 8px; border-radius: 7px; border: 1px dashed var(--line-2);
+    background: transparent; color: var(--muted); font: 600 11.5px ui-monospace, SFMono-Regular, Menlo, monospace; letter-spacing: .02em; cursor: pointer;
+    transition: color .2s, border-color .2s, background .2s, transform .25s var(--ease); }
+  .id svg { width: 12px; height: 12px; }
+  .id.ok { color: var(--ok); border-color: var(--ok); border-style: solid; }
+  @media (hover: hover) { .id:hover { color: var(--text); border-color: var(--accent-2); background: rgba(61,139,255,.08); } }
+  .toast { position: fixed; left: 50%; bottom: calc(84px + env(safe-area-inset-bottom)); z-index: 20; transform: translate(-50%, 16px); opacity: 0; pointer-events: none;
+    max-width: calc(100vw - 32px); padding: 11px 16px; border-radius: 12px; background: #fff; color: #000; font: 700 13px var(--font); white-space: nowrap;
+    overflow: hidden; text-overflow: ellipsis; box-shadow: 0 16px 50px -12px rgba(0,0,0,.8), 0 0 0 1px rgba(255,255,255,.2); transition: opacity .25s, transform .35s var(--ease); }
+  .toast.on { opacity: 1; transform: translate(-50%, 0); }
   @media (hover: hover) {
     .card:hover { transform: translateY(-3px); border-color: var(--line-2); box-shadow: 0 18px 50px -24px rgba(61,139,255,.45); }
     .card:hover .play { transform: scale(1.06); box-shadow: 0 10px 30px -8px rgba(255,255,255,.45), 0 0 0 6px rgba(255,255,255,.04); }
@@ -177,7 +187,7 @@
     <span class="stat" id="stat"></span>
   </header>
   <h1>Обери <span class="chrome-shine">свій голос</span></h1>
-  <p class="lead">Послухай прев'ю й натисни «Обрати» — голос одразу з'явиться в боті.</p>
+  <p class="lead">Послухай прев'ю й натисни «Озвучити» — відкриється бот з уже обраним голосом. Або скопіюй ID голосу й надішли його боту.</p>
 
   <div class="panel">
     <div class="search" id="searchBox">
@@ -201,7 +211,8 @@
   <div class="more" id="more"></div>
 </div>
 
-<div class="bar" id="bar"><a id="barBtn" href="#">Обрати</a></div>
+<div class="bar" id="bar"><a id="barBtn" href="#" target="_blank" rel="noopener">Відкрити бота</a></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
 <div class="sheet-bg" id="sheetBg"></div>
 <div class="sheet" id="langSheet" role="dialog" aria-label="Мова голосу">
   <div class="grip"></div>
@@ -227,6 +238,7 @@
   if (matchMedia("(max-width: 480px)").matches) { GENDER.f = "♀ жін."; GENDER.m = "♂ чол."; }
   const SORTS = [["pop", "★ Спершу популярні"], ["az", "За іменем · А → Я"], ["za", "За іменем · Я → А"]];
   const PER = 30;
+  const COPY = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2.5"/><path d="M5 15V6.5A2.5 2.5 0 0 1 7.5 4H15"/></svg>';
   const CHEV = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>';
 
   let DATA, ALL = [], view = [], shown = 0, sel = null;
@@ -287,21 +299,33 @@
 
   // ── вибір ────────────────────────────────────────────────────────────────
   function link(code) { return `https://t.me/${APP.bot}?start=${code}`; }
+  // «Озвучити»: одразу відкриває бота з уже обраним голосом (у Telegram — закриває каталог, у браузері — нова вкладка)
   function choose(code) {
-    const v = ALL.find((x) => x.c === code);
-    sel = code;
+    const v = ALL.find((x) => x.c === code); if (!v) return;
+    sel = code; stop();
     document.querySelectorAll(".card.sel").forEach((c) => c.classList.remove("sel"));
     cardOf(code)?.classList.add("sel");
-    document.querySelectorAll("[data-pick]").forEach((b) => b.textContent = b.dataset.pick === sel ? "✓ Обрано" : "Обрати");
-    const label = `Обрати ${v.n}`;
     if (tg) {
-      tg.HapticFeedback?.selectionChanged();
-      tg.MainButton.setParams({ text: label, color: "#3d8bff", text_color: "#ffffff", is_visible: true, is_active: true });
+      tg.HapticFeedback?.notificationOccurred("success");
+      tg.openTelegramLink(link(code)); setTimeout(() => tg.close(), 150);
     } else {
-      $("barBtn").textContent = `${label} в Telegram`; $("barBtn").href = link(code); $("bar").classList.add("on");
+      $("barBtn").textContent = `Відкрити бота з голосом ${v.n}`; $("barBtn").href = link(code); $("bar").classList.add("on");
+      window.open(link(code), "_blank", "noopener");
     }
   }
-  if (tg) tg.MainButton.onClick(() => { if (!sel) return; stop(); tg.HapticFeedback?.notificationOccurred("success"); tg.openTelegramLink(link(sel)); setTimeout(() => tg.close(), 150); });
+  // копіювання ID голосу: його можна просто надіслати боту повідомленням
+  let toastT;
+  function toast(msg) { const t = $("toast"); t.textContent = msg; t.classList.add("on"); clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove("on"), 2200); }
+  async function copyId(code, el) {
+    let ok = false;
+    try { await navigator.clipboard.writeText(code); ok = true; } catch (e) {
+      const ta = document.createElement("textarea"); ta.value = code; ta.style.cssText = "position:fixed;opacity:0"; document.body.appendChild(ta); ta.select();
+      try { ok = document.execCommand("copy"); } catch (e2) {} ta.remove();
+    }
+    tg?.HapticFeedback?.impactOccurred("light");
+    toast(ok ? `ID ${code} скопійовано — надішли його боту` : `ID голосу: ${code}`);
+    if (ok && el) { el.classList.add("ok"); setTimeout(() => el.classList.remove("ok"), 1500); }
+  }
 
   // ── дані й фільтри ───────────────────────────────────────────────────────
   const L = (l) => DATA.langs[l] || ["🌐", l];
@@ -347,10 +371,11 @@
         <div class="name"><span class="t">${esc(v.n)}</span>${r > 1 ? ' <span class="badge">PRO</span>' : ""}${v.P ? ' <span class="badge star">★</span>' : ""}</div>
         <div class="tag">${esc(v.t)}</div>
         <div class="sub"><b>${l[0]} ${esc(l[1])}</b> · ${GENDER[v.g] || "голос"}${extra}</div>
+        <button class="id press" data-copy="${v.c}" title="Скопіювати ID голосу" aria-label="Скопіювати ID голосу ${v.c}">${COPY}<span>${v.c}</span></button>
         <div class="desc">${esc(v.d)}</div>
         <div class="eq" aria-hidden="true">${EQ}<time>0:00</time></div>
       </div>
-      <button class="pick press" data-pick="${v.c}">${v.c === sel ? "✓ Обрано" : "Обрати"}</button>
+      <button class="pick press" data-pick="${v.c}">Озвучити</button>
       <div class="bar-p"><i></i></div>
     </div>`;
   }
@@ -369,6 +394,7 @@
   });
   $("list").addEventListener("click", (e) => {
     const p = e.target.closest("[data-play]"); if (p) return togglePlay(p.dataset.play);
+    const c = e.target.closest("[data-copy]"); if (c) return copyId(c.dataset.copy, c);
     const k = e.target.closest("[data-pick]"); if (k) choose(k.dataset.pick);
   });
 
@@ -392,7 +418,8 @@
       .filter(([k, , n]) => k === "" || n > 0 || st.cat === k)
       .map(([k, l, n]) => `<button class="cat press" data-cat="${k}" aria-pressed="${st.cat === k}">${l}<span class="n">${fmt(n)}</span></button>`).join("");
     const s = DATA.stats;
-    $("stat").innerHTML = `<b>${fmt(ALL.length)}</b> ${plural(ALL.length, "голос", "голоси", "голосів")} · <b>${s.langs}</b> ${plural(s.langs, "мова", "мови", "мов")}`;
+    const nv = s.bot_voices || ALL.length;       // те саме число, що в боті й на лендингу
+    $("stat").innerHTML = `<b>${fmt(nv)}</b> ${plural(nv, "голос", "голоси", "голосів")} · <b>${s.langs}</b> ${plural(s.langs, "мова", "мови", "мов")}`;
     renderLangs(cl, allN);
   }
   let langCounts = {}, langAll = 0;
