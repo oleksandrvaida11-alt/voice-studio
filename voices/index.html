@@ -239,7 +239,7 @@
     return `<div class="card glow reveal${v.c === sel ? " sel" : ""}" data-card="${v.c}" style="--i:${i % PER}">
       <button class="play sheen press" data-play="${v.c}" ${v.p ? "" : "disabled"} aria-label="${v.p ? "Послухати " + esc(v.n) : "Прев'ю скоро"}">${v.p ? ICON.play : ICON.mute}<span class="ring"></span></button>
       <div class="meta">
-        <div class="name">${esc(v.n)}${r > 1 ? ` <span class="badge">STUDIO ×${r}</span>` : ""}</div>
+        <div class="name">${esc(v.n)}${r > 1 ? ` <span class="badge">PRO ×${r}</span>` : ""}</div>
         <div class="sub">${langName(v.l)} · ${GENDER[v.g] || ""}${v.t ? " · " + esc(v.t) : ""}</div>
         ${v.d ? `<div class="desc">${esc(v.d)}</div>` : ""}
       </div>
@@ -279,9 +279,9 @@
     $("filters").innerHTML = [["all", "Усі"], ["f", "♀ Жіночі"], ["m", "♂ Чоловічі"]].map(([v, l]) => `<button class="chip press" data-k="g" data-v="${v}" aria-pressed="${st.g === v}">${l}</button>`).join("") +
       styles.map(([v, l]) => `<button class="chip press" data-k="style" data-v="${v}" aria-pressed="${st.style === v}">${l}</button>`).join("");
     const m = DATA.models, nAll = DATA.voices.length, nByE = (e) => DATA.voices.filter((v) => v.e === e).length;
-    $("models").innerHTML = [["all", "Усі", ""], ["neo", m.neo.name.split(" ").pop(), ""], ["studio", m.studio.name.split(" ").pop(), `×${m.studio.rate}`]]
+    $("models").innerHTML = [["all", "Усі", ""], ["neo", m.neo.name.split(" ").pop(), ""], ["pro", m.pro.name.split(" ").pop(), `×${m.pro.rate}`]]
       .map(([k, l, x]) => `<button data-model="${k}" aria-pressed="${st.model === k}" ${k !== "all" && !nByE(k) ? 'title="Скоро"' : ""}>${l}${x ? `<small>${x}</small>` : ""}${k !== "all" && !nByE(k) ? ' <small style="color:var(--dim)">скоро</small>' : ""}</button>`).join("");
-    $("stat").textContent = `${nAll} ${plural(nAll, "голос", "голоси", "голосів")} · ${Object.keys(DATA.langs).length} ${plural(Object.keys(DATA.langs).length, "мова", "мови", "мов")}`;
+    $("stat").textContent = `${nAll} ${plural(nAll, "голос", "голоси", "голосів")} · ${Object.keys(DATA.langs).filter((l) => l !== "multi").length} ${plural(Object.keys(DATA.langs).filter((l) => l !== "multi").length, "мова", "мови", "мов")}`;
   }
 
   document.addEventListener("click", (e) => {
