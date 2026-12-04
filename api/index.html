@@ -16,15 +16,15 @@
   <link rel="alternate" type="text/plain" href="../llms.txt" title="llms.txt">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="../assets/tokens.css?v=12050400">
+  <link rel="stylesheet" href="../assets/tokens.css?v=12050700">
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&display=swap">
-  <link rel="stylesheet" href="../assets/motion.css?v=12050400">
-  <link rel="stylesheet" href="../assets/landing.css?v=12050400">
-  <link rel="stylesheet" href="../assets/api.css?v=12050400">
+  <link rel="stylesheet" href="../assets/motion.css?v=12050700">
+  <link rel="stylesheet" href="../assets/landing.css?v=12050700">
+  <link rel="stylesheet" href="../assets/api.css?v=12050700">
   <!-- Згенеровано з index.html (спрайт, шапка, підвал) + тіла сторінки; бренд і бот — voices/config.js, налаштування — assets/landing.js → SITE. Контракт API — bot/06_API.md. -->
   <script src="../voices/config.js"></script>
-  <script src="../assets/landing.js?v=12050400" defer></script>
-  <script src="../assets/api.js?v=12050400" defer></script>
+  <script src="../assets/landing.js?v=12050700" defer></script>
+  <script src="../assets/api.js?v=12050700" defer></script>
   <!--i18n-->
   <link rel="alternate" hreflang="uk" href="https://oleksandrvaida11-alt.github.io/voice-studio/api/">
   <link rel="alternate" hreflang="en" href="https://oleksandrvaida11-alt.github.io/voice-studio/en/api/">
@@ -81,7 +81,7 @@
   <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2.500 12S6 5.500 12 5.500 21.500 12 21.500 12 18 18.500 12 18.500 2.500 12 2.500 12Z" fill="none" stroke="currentColor" stroke-width="1.800" stroke-linejoin="round"/><circle cx="12" cy="12" r="2.800" fill="none" stroke="currentColor" stroke-width="1.800"/></symbol>
   <symbol id="i-folder" viewBox="0 0 24 24"><path d="M3.500 7A2.500 2.500 0 0 1 6 4.500h3.200a2 2 0 0 1 1.500.7l1 1.100a2 2 0 0 0 1.500.7H18A2.500 2.500 0 0 1 20.500 9.500V17A2.500 2.500 0 0 1 18 19.500H6A2.500 2.500 0 0 1 3.500 17V7Z" fill="none" stroke="currentColor" stroke-width="1.800" stroke-linejoin="round"/></symbol>
   <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3 4.500 6v5.500c0 4.500 3 8 7.500 9.500 4.500-1.500 7.500-5 7.500-9.500V6L12 3Z" fill="none" stroke="currentColor" stroke-width="1.800" stroke-linejoin="round"/><path d="m8.800 12 2.300 2.300 4.200-4.500" fill="none" stroke="currentColor" stroke-width="1.800" stroke-linecap="round" stroke-linejoin="round"/></symbol>
-  <symbol id="i-inf" viewBox="0 0 24 24"><path d="M7.500 8.500c-2 0-3.500 1.600-3.500 3.500s1.500 3.500 3.500 3.500c3.500 0 5.500-7 9-7 2 0 3.500 1.600 3.500 3.500s-1.500 3.500-3.500 3.500c-3.500 0-5.500-7-9-7Z" fill="none" stroke="currentColor" stroke-width="1.800" stroke-linejoin="round"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="1.800"/><path d="M12 7.500V12l3 2" fill="none" stroke="currentColor" stroke-width="1.800" stroke-linecap="round" stroke-linejoin="round"/></symbol>
   <symbol id="i-mic" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3" fill="none" stroke="currentColor" stroke-width="1.800"/><path d="M5.500 11.500a6.500 6.500 0 0 0 13 0M12 18v3" fill="none" stroke="currentColor" stroke-width="1.800" stroke-linecap="round"/></symbol>
   <symbol id="i-back" viewBox="0 0 24 24"><path d="m14.500 5-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round"/></symbol>
   <symbol id="i-dots" viewBox="0 0 24 24"><circle cx="12" cy="5.500" r="1.700" fill="currentColor"/><circle cx="12" cy="12" r="1.700" fill="currentColor"/><circle cx="12" cy="18.500" r="1.700" fill="currentColor"/></symbol>
@@ -155,7 +155,7 @@
   -H "Content-Type: application/json" \
   -d '{
     "text": "Привіт! Це VOCARA.",
-    "voice": "v42b516",
+    "voice": "pb1e93316",
     "wait": true
   }' -o speech.mp3</code></pre>
 <pre data-pane="py" data-lang="py" hidden><code>import os, requests
@@ -163,7 +163,7 @@
 r = requests.post(
     f"{os.environ['VOCARA_API_BASE']}/v1/speech",
     headers={"Authorization": f"Bearer {os.environ['VOCARA_API_KEY']}"},
-    json={"text": "Привіт! Це VOCARA.", "voice": "v42b516", "wait": True},
+    json={"text": "Привіт! Це VOCARA.", "voice": "pb1e93316", "wait": True},
 )
 open("speech.mp3", "wb").write(r.content)  # готовий MP3</code></pre>
 <pre data-pane="js" data-lang="js" hidden><code>import { writeFile } from "node:fs/promises";
@@ -174,14 +174,14 @@ const r = await fetch(`${process.env.VOCARA_API_BASE}/v1/speech`, {
     Authorization: `Bearer ${process.env.VOCARA_API_KEY}`,
     "Content-Type": "application/json",
   },
-  body: JSON.stringify({ text: "Привіт! Це VOCARA.", voice: "v42b516", wait: true }),
+  body: JSON.stringify({ text: "Привіт! Це VOCARA.", voice: "pb1e93316", wait: true }),
 });
 await writeFile("speech.mp3", Buffer.from(await r.arrayBuffer()));</code></pre>
         <div class="term__out">
-          <button class="play press" type="button" data-play="v42b516" data-vlabel="Прослухати голос " aria-label="Прослухати голос Зеновій">
+          <button class="play press" type="button" data-play="pb1e93316" data-vlabel="Прослухати голос " aria-label="Прослухати голос Антон">
             <svg class="i-play" aria-hidden="true"><use href="#i-play"/></svg><svg class="i-pause" aria-hidden="true"><use href="#i-pause"/></svg>
           </button>
-          <div><b>speech.mp3</b><small>200 OK · <span data-vname="v42b516">Зеновій</span> · 18 символів = 18 кредитів</small></div>
+          <div><b>speech.mp3</b><small>200 OK · <span data-vname="pb1e93316">Антон</span> · 18 символів = 27 кредитів</small></div>
           <span class="bars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
         </div>
       </div>
@@ -554,7 +554,7 @@ def is_valid(body: bytes, header: str, api_key: str) -> bool:
       <div class="faq">
         <details class="reveal">
           <summary>Скільки коштує API?<svg aria-hidden="true"><use href="#i-plus"/></svg></summary>
-          <p>Стільки ж, скільки озвучка в боті: Neo — 1 кредит за символ, Pro — 1,5. Окремої підписки чи плати за запити немає, кредити не згорають.</p>
+          <p>Стільки ж, скільки озвучка в боті: Neo — 1 кредит за символ, Pro — 1,5. Окремої підписки чи плати за запити немає; кредити діють 30 днів від зарахування, як і в боті.</p>
         </details>
         <details class="reveal">
           <summary>Чи можна спробувати безкоштовно?<svg aria-hidden="true"><use href="#i-plus"/></svg></summary>

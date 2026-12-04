@@ -13,13 +13,13 @@
   <link rel="icon" href="../assets/img/icon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="../assets/tokens.css?v=12050400">
+  <link rel="stylesheet" href="../assets/tokens.css?v=12050700">
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&display=swap">
-  <link rel="stylesheet" href="../assets/motion.css?v=12050400">
-  <link rel="stylesheet" href="../assets/landing.css?v=12050400">
+  <link rel="stylesheet" href="../assets/motion.css?v=12050700">
+  <link rel="stylesheet" href="../assets/landing.css?v=12050700">
   <!-- Сторінку зібрано з одного шаблону разом з terms.html, privacy.html і refund.html. Бренд, бот і реквізити — у assets/landing.js → SITE. -->
   <script src="../voices/config.js"></script>
-  <script src="../assets/landing.js?v=12050400" defer></script>
+  <script src="../assets/landing.js?v=12050700" defer></script>
   <!--i18n-->
   <link rel="alternate" hreflang="uk" href="https://oleksandrvaida11-alt.github.io/voice-studio/terms.html">
   <link rel="alternate" hreflang="en" href="https://oleksandrvaida11-alt.github.io/voice-studio/en/terms.html">
@@ -71,7 +71,7 @@
       <span class="logo__name" data-brand>VOCARA</span>
     </a>
     <nav class="nav" id="nav" aria-label="Главное меню">
-      <a href="../voices/">Голоса</a> <a href="index.html#features">Возможности</a> <a href="index.html#models">Модели</a> <a href="index.html#pricing">Цены</a> <a href="api/">API</a> <a href="index.html#faq">FAQ</a>
+      <a href="voices/">Голоса</a> <a href="index.html#features">Возможности</a> <a href="index.html#models">Модели</a> <a href="index.html#pricing">Цены</a> <a href="api/">API</a> <a href="index.html#faq">FAQ</a>
       <!--i18n--><div class="lsw" data-lsw><button class="lsw__btn" type="button" aria-expanded="false" aria-haspopup="true" aria-label="Язык: Русский"><i class="fl fl--ru"></i><span>RU</span><svg aria-hidden="true" viewBox="0 0 12 12"><path d="m3 4.5 3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button><ul class="lsw__menu" role="list"><li><a href="../terms.html" hreflang="uk" lang="uk" data-lang="uk"><i class="fl" style="--f:0"></i>Українська</a></li><li><a href="../en/terms.html" hreflang="en" lang="en" data-lang="en"><i class="fl" style="--f:1"></i>English</a></li><li><a href="terms.html" hreflang="ru" lang="ru" data-lang="ru" aria-current="true"><i class="fl fl--ru"></i>Русский</a></li><li><a href="../es/terms.html" hreflang="es" lang="es" data-lang="es"><i class="fl" style="--f:2"></i>Español</a></li><li><a href="../pt/terms.html" hreflang="pt" lang="pt" data-lang="pt"><i class="fl" style="--f:7"></i>Português</a></li><li><a href="../tr/terms.html" hreflang="tr" lang="tr" data-lang="tr"><i class="fl" style="--f:12"></i>Türkçe</a></li><li><a href="../vi/terms.html" hreflang="vi" lang="vi" data-lang="vi"><i class="fl" style="--f:32"></i>Tiếng Việt</a></li></ul></div><!--/i18n-->
       <a class="btn btn--chrome btn--sm nav__cta sheen" data-tg href="https://t.me/vocara_ai_bot" target="_blank" rel="noopener">
         <svg class="btn__tg" aria-hidden="true"><use href="#b-tg"/></svg>Открыть в Telegram
@@ -99,14 +99,14 @@
     <article class="doc__body">
       <p class="doc__note">Перевод для удобства: юридическую силу имеет украинская версия документа.</p>
       <h1>Условия использования</h1>
-      <p class="doc__meta">Публичная оферта · редакция от 4 декабря 2026 года</p>
+      <p class="doc__meta">Публичная оферта · редакция от 5 декабря 2026 года</p>
 
       <div class="doc__sum">
         <b>Коротко</b>
         <ul>
           <li>Сервис работает как бот в Telegram и превращает присланный текст в аудио.</li>
           <li>Озвучка оплачивается кредитами. Стоимость видна до запуска, списание — только после подтверждения.</li>
-          <li>Кредиты покупаются пакетами, без подписки и автосписаний, и не имеют срока действия.</li>
+          <li>Кредиты покупаются пакетами, без подписки и автосписаний, и действуют 30 дней с момента зачисления.</li>
           <li>Нельзя выдавать синтезированный голос за голос реального человека и нарушать закон или чужие права.</li>
           <li>В функции «Клонирование голоса» можно клонировать только свой голос или чужой — с явного согласия его владельца.</li>
           <li>Ключ API выдаётся в боте; за его сохранность и запросы с ним отвечает Пользователь.</li>
@@ -126,7 +126,9 @@
       <ul>
         <li>После первого запуска бота Пользователь получает приветственные <span data-bonus>3 000</span> кредитов. Они предназначены для ознакомления и не подлежат обмену на деньги.</li>
         <li>В модели <span data-brand>VOCARA</span> Neo один символ текста стоит один кредит, в модели <span data-brand>VOCARA</span> Pro — полтора кредита. Команды пауз в фигурных скобках не озвучиваются и не тарифицируются.</li>
-        <li>Купленные кредиты не имеют срока действия и не сгорают.</li>
+        <li>Каждое зачисление кредитов (пакет, приветственный бонус, бонус за приглашённого друга) действует 30 дней с момента зачисления. Сначала списываются кредиты, срок которых истекает раньше. Кредиты, не использованные в течение 30 дней, сгорают; бот показывает, сколько кредитов и когда сгорит.</li>
+        <li>Кредиты, возвращённые за сбой озвучки, действуют 30 дней с момента возврата.</li>
+        <li>Кредиты, зачисленные до 5 декабря 2026 года, действуют без ограничения срока.</li>
         <li>Кредиты не являются электронными деньгами или платёжным средством, их нельзя передать другому лицу или вывести.</li>
       </ul>
 
@@ -228,7 +230,7 @@
       </div>
       <nav class="ftr__col" aria-label="Продукт">
         <h3>Продукт</h3>
-        <a href="../voices/">Каталог голосов</a> <a href="index.html#features">Возможности</a> <a href="index.html#models">Модели</a> <a href="index.html#next">Фото и видео</a> <a href="index.html#pricing">Цены</a> <a href="api/">API для разработчиков</a>
+        <a href="voices/">Каталог голосов</a> <a href="index.html#features">Возможности</a> <a href="index.html#models">Модели</a> <a href="index.html#next">Фото и видео</a> <a href="index.html#pricing">Цены</a> <a href="api/">API для разработчиков</a>
       </nav>
       <nav class="ftr__col" aria-label="Помощь">
         <h3>Помощь</h3>

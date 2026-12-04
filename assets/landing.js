@@ -13,7 +13,9 @@
     support: APP.support || "",         // юзернейм менеджера без @ (порожньо — підтримка через бота)
     bonus: 3000,                        // вітальний бонус, config.py → WELCOME_BONUS
     charsPerMin: 900,                   // config.py → CHARS_PER_MIN
-    audio: ROOT + "voices/audio/",      // прев'ю голосів: <код>.mp3
+    audio: ROOT + "voices/audio/",      // прев'ю голосів Neo: <код>.mp3
+    // прев'ю Pro (код на «p») лежать в окремих сховищах; яке саме — за другим символом коду, як у каталозі voices/
+    proAudio: ["https://oleksandrvaida11-alt.github.io/voice-studio-a0/", "https://oleksandrvaida11-alt.github.io/voice-studio-a1/"],
     // Реквізити продавця для сторінок документів і футера. Порожнє поле не показується.
     legal: {
       name: "",      // «ФОП Прізвище Ім'я По батькові»
@@ -131,6 +133,10 @@
     });
   }
   function stop() { if (current) { mark(current, false); current = null; } }
+  function srcOf(code) {
+    if (code.charAt(0) === "p") { var b = SITE.proAudio; return b[parseInt(code.charAt(1), 16) % b.length] + code + ".mp3"; }
+    return SITE.audio + code + ".mp3";
+  }
   audio.addEventListener("ended", stop);
   audio.addEventListener("pause", stop);
   audio.addEventListener("error", function () {
@@ -145,7 +151,7 @@
       var same = current && current.dataset.play === btn.dataset.play;
       if (same && !audio.paused) { audio.pause(); return; }
       if (current) { audio.pause(); }
-      var src = SITE.audio + btn.dataset.play + ".mp3";
+      var src = srcOf(btn.dataset.play);
       if (!same) audio.src = src;
       current = btn;
       mark(btn, true);
@@ -316,6 +322,7 @@
   if (document.querySelector("[data-stat], [data-vname]")) {
     fetch(ROOT + "voices/voices.json").then(function (r) { return r.ok ? r.json() : null; }).then(function (d) {
       if (!d) return;
+      if (d.audio && d.audio.pro && d.audio.pro.length) SITE.proAudio = d.audio.pro;
       var st = d.stats || {};
       $$("[data-stat]").forEach(function (el) {
         var n = +st[el.dataset.stat];

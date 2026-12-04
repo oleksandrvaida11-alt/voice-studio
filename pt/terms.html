@@ -13,13 +13,13 @@
   <link rel="icon" href="../assets/img/icon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="../assets/tokens.css?v=12050400">
+  <link rel="stylesheet" href="../assets/tokens.css?v=12050700">
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&display=swap">
-  <link rel="stylesheet" href="../assets/motion.css?v=12050400">
-  <link rel="stylesheet" href="../assets/landing.css?v=12050400">
+  <link rel="stylesheet" href="../assets/motion.css?v=12050700">
+  <link rel="stylesheet" href="../assets/landing.css?v=12050700">
   <!-- Сторінку зібрано з одного шаблону разом з terms.html, privacy.html і refund.html. Бренд, бот і реквізити — у assets/landing.js → SITE. -->
   <script src="../voices/config.js"></script>
-  <script src="../assets/landing.js?v=12050400" defer></script>
+  <script src="../assets/landing.js?v=12050700" defer></script>
   <!--i18n-->
   <link rel="alternate" hreflang="uk" href="https://oleksandrvaida11-alt.github.io/voice-studio/terms.html">
   <link rel="alternate" hreflang="en" href="https://oleksandrvaida11-alt.github.io/voice-studio/en/terms.html">
@@ -71,7 +71,7 @@
       <span class="logo__name" data-brand>VOCARA</span>
     </a>
     <nav class="nav" id="nav" aria-label="Menu principal">
-      <a href="../voices/">Vozes</a> <a href="index.html#features">Recursos</a> <a href="index.html#models">Modelos</a> <a href="index.html#pricing">Preços</a> <a href="api/">API</a> <a href="index.html#faq">Dúvidas</a>
+      <a href="voices/">Vozes</a> <a href="index.html#features">Recursos</a> <a href="index.html#models">Modelos</a> <a href="index.html#pricing">Preços</a> <a href="api/">API</a> <a href="index.html#faq">Dúvidas</a>
       <!--i18n--><div class="lsw" data-lsw><button class="lsw__btn" type="button" aria-expanded="false" aria-haspopup="true" aria-label="Idioma: Português"><i class="fl" style="--f:7"></i><span>PT</span><svg aria-hidden="true" viewBox="0 0 12 12"><path d="m3 4.5 3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button><ul class="lsw__menu" role="list"><li><a href="../terms.html" hreflang="uk" lang="uk" data-lang="uk"><i class="fl" style="--f:0"></i>Українська</a></li><li><a href="../en/terms.html" hreflang="en" lang="en" data-lang="en"><i class="fl" style="--f:1"></i>English</a></li><li><a href="../ru/terms.html" hreflang="ru" lang="ru" data-lang="ru"><i class="fl fl--ru"></i>Русский</a></li><li><a href="../es/terms.html" hreflang="es" lang="es" data-lang="es"><i class="fl" style="--f:2"></i>Español</a></li><li><a href="terms.html" hreflang="pt" lang="pt" data-lang="pt" aria-current="true"><i class="fl" style="--f:7"></i>Português</a></li><li><a href="../tr/terms.html" hreflang="tr" lang="tr" data-lang="tr"><i class="fl" style="--f:12"></i>Türkçe</a></li><li><a href="../vi/terms.html" hreflang="vi" lang="vi" data-lang="vi"><i class="fl" style="--f:32"></i>Tiếng Việt</a></li></ul></div><!--/i18n-->
       <a class="btn btn--chrome btn--sm nav__cta sheen" data-tg href="https://t.me/vocara_ai_bot" target="_blank" rel="noopener">
         <svg class="btn__tg" aria-hidden="true"><use href="#b-tg"/></svg>Abrir no Telegram
@@ -99,14 +99,14 @@
     <article class="doc__body">
       <p class="doc__note">Esta tradução é fornecida apenas para conveniência; a versão em ucraniano do documento é a juridicamente vinculante.</p>
       <h1>Termos de uso</h1>
-      <p class="doc__meta">Oferta pública · versão de 4 de dezembro de 2026</p>
+      <p class="doc__meta">Oferta pública · versão de 5 de dezembro de 2026</p>
 
       <div class="doc__sum">
         <b>Em resumo</b>
         <ul>
           <li>O Serviço funciona como um bot no Telegram e transforma o texto que você envia em áudio.</li>
           <li>As narrações são pagas com créditos. O custo é mostrado antes de começar, e os créditos só são descontados depois que você confirma.</li>
-          <li>Os créditos são comprados em pacotes, sem assinatura nem cobranças automáticas, e não expiram.</li>
+          <li>Os créditos são comprados em pacotes, sem assinatura nem cobranças automáticas, e valem por 30 dias a partir do crédito na conta.</li>
           <li>Você não pode fazer uma voz sintetizada passar pela voz de uma pessoa real nem violar a lei ou os direitos de outras pessoas.</li>
           <li>Com o recurso “Clonagem de voz”, você só pode clonar a sua própria voz, ou a de outra pessoa com o consentimento explícito dela.</li>
           <li>A chave de API é emitida no bot; o Usuário é responsável por mantê-la segura e pelas requisições feitas com ela.</li>
@@ -126,7 +126,9 @@
       <ul>
         <li>Depois de iniciar o bot pela primeira vez, o Usuário recebe <span data-bonus>3.000</span> créditos de boas-vindas. Eles se destinam a experimentar o Serviço e não podem ser trocados por dinheiro.</li>
         <li>No modelo <span data-brand>VOCARA</span> Neo, um caractere de texto custa um crédito; no modelo <span data-brand>VOCARA</span> Pro, um crédito e meio. Os comandos de pausa entre chaves não são narrados nem cobrados.</li>
-        <li>Os créditos comprados não têm prazo de validade e não expiram.</li>
+        <li>Cada crédito na conta (um pacote, o bônus de boas-vindas, o bônus por indicar um amigo) vale por 30 dias a partir do momento em que é creditado. Os créditos cujo prazo vence primeiro são usados primeiro. Os créditos não usados em 30 dias expiram; o bot mostra quantos créditos vão expirar e quando.</li>
+        <li>Os créditos devolvidos por falha na narração valem por 30 dias a partir do momento da devolução.</li>
+        <li>Os créditos creditados antes de 5 de dezembro de 2026 não têm prazo de validade.</li>
         <li>Os créditos não são moeda eletrônica nem meio de pagamento; não podem ser transferidos a outra pessoa nem sacados.</li>
       </ul>
 
@@ -228,7 +230,7 @@
       </div>
       <nav class="ftr__col" aria-label="Produto">
         <h3>Produto</h3>
-        <a href="../voices/">Catálogo de vozes</a> <a href="index.html#features">Recursos</a> <a href="index.html#models">Modelos</a> <a href="index.html#next">Imagens e vídeo</a> <a href="index.html#pricing">Preços</a> <a href="api/">API para desenvolvedores</a>
+        <a href="voices/">Catálogo de vozes</a> <a href="index.html#features">Recursos</a> <a href="index.html#models">Modelos</a> <a href="index.html#next">Imagens e vídeo</a> <a href="index.html#pricing">Preços</a> <a href="api/">API para desenvolvedores</a>
       </nav>
       <nav class="ftr__col" aria-label="Ajuda">
         <h3>Ajuda</h3>
