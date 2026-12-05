@@ -4,7 +4,7 @@
 
 ## API (v1, бета)
 
-- Документація: https://oleksandrvaida11-alt.github.io/voice-studio/api/
+- Документація: https://vocarapro.com/api/
 - Ключ: у боті @vocara_ai_bot → меню «🔑 API» → «Створити ключ». Бот показує ключ (vk_live_…) і базову адресу API.
 - Авторизація: заголовок `Authorization: Bearer $VOCARA_API_KEY`. База: `$VOCARA_API_BASE/v1`.
 - `GET /v1/me` — баланс, тарифи, ліміти й назва ключа.
@@ -27,6 +27,6 @@
 
 ## Інше
 
-- Каталог голосів: https://oleksandrvaida11-alt.github.io/voice-studio/voices/
-- Умови користування: https://oleksandrvaida11-alt.github.io/voice-studio/terms.html
-- Політика конфіденційності: https://oleksandrvaida11-alt.github.io/voice-studio/privacy.html
+- Каталог голосів: https://vocarapro.com/voices/
+- Умови користування: https://vocarapro.com/terms.html
+- Політика конфіденційності: https://vocarapro.com/privacy.html
