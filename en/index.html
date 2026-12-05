@@ -16,13 +16,14 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="preload" as="image" href="../assets/img/buddy-hello.webp" type="image/webp">
-  <link rel="stylesheet" href="../assets/tokens.css?v=12050700">
+  <link rel="preload" as="image" href="../assets/img/buddy-studio.webp" type="image/webp">
+  <link rel="stylesheet" href="../assets/tokens.css?v=12050800">
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&display=swap">
-  <link rel="stylesheet" href="../assets/motion.css?v=12050700">
-  <link rel="stylesheet" href="../assets/landing.css?v=12050700">
+  <link rel="stylesheet" href="../assets/motion.css?v=12050800">
+  <link rel="stylesheet" href="../assets/landing.css?v=12050800">
   <!-- Бренд і юзернейм бота — одне джерело: voices/config.js (його пише build.py з .env). Запасні значення й реквізити — у assets/landing.js → SITE. -->
   <script src="../voices/config.js"></script>
-  <script src="../assets/landing.js?v=12050700" defer></script>
+  <script src="../assets/landing.js?v=12050800" defer></script>
   <!--i18n-->
   <link rel="alternate" hreflang="uk" href="https://oleksandrvaida11-alt.github.io/voice-studio/">
   <link rel="alternate" hreflang="en" href="https://oleksandrvaida11-alt.github.io/voice-studio/en/">
@@ -125,9 +126,10 @@
         <p class="hero__note rise"><svg aria-hidden="true"><use href="#i-check"/></svg><span><b data-bonus>3,000</b> free credits to start · no card needed</span></p>
       </div>
 
-      <div class="stage rise" data-parallax>
+      <div class="stage stage--duo rise" data-parallax>
         <img class="stage__wave" src="../assets/img/hero-wave-900.webp" srcset="../assets/img/hero-wave-900.webp 900w, ../assets/img/hero-wave.webp 1400w" sizes="(max-width: 900px) 120vw, 760px" width="1400" height="500" alt="" decoding="async">
         <span class="stage__floor" aria-hidden="true"></span>
+        <img class="stage__buddy stage__buddy--hv" src="../assets/img/buddy-studio.webp" width="680" height="680" alt="Wavy, a graphite fluffy friend with a microphone, presents Bubble" fetchpriority="high" decoding="async">
         <img class="stage__buddy" src="../assets/img/buddy-hello.webp" width="720" height="720" alt="Bubble, the service's fluffy mascot, waving hello" fetchpriority="high" decoding="async">
         <div class="fchip fchip--voice" aria-hidden="true">
           <span class="fchip__play"><svg><use href="#i-play"/></svg></span>
@@ -294,7 +296,7 @@
   <section class="cta cta--mid" aria-labelledby="cta-cat-h">
     <div class="wrap"><div class="cta__in cta__in--r reveal glow">
       <img class="cta__wave" src="../assets/img/wave.webp" width="1200" height="675" alt="" loading="lazy" decoding="async">
-      <img class="cta__buddy" src="../assets/img/buddy-explain.webp" width="720" height="720" alt="Bubble pointing at the voice catalog" loading="lazy" decoding="async">
+      <img class="cta__buddy cta__buddy--hv cta__buddy--flip" src="../assets/img/buddy-studio.webp" width="680" height="680" alt="Wavy with a microphone inviting you to the voice catalog" loading="lazy" decoding="async">
       <div class="cta__txt">
         <h2 id="cta-cat-h"><span data-stat="bot_voices" data-forms="voice|voices">Thousands of voices</span> —<br><span class="chrome-text chrome-shine">find yours</span></h2>
         <p>Listen to previews in the catalog and choose by language and character.</p>
@@ -614,7 +616,10 @@
   <section class="cta" aria-labelledby="cta-h">
     <div class="wrap"><div class="cta__in reveal glow">
       <img class="cta__wave" src="../assets/img/wave.webp" width="1200" height="675" alt="" loading="lazy" decoding="async">
-      <img class="cta__buddy" src="../assets/img/buddy-invite.webp" width="720" height="720" alt="Bubble inviting you to the bot" loading="lazy" decoding="async">
+      <div class="cta__duo">
+        <img class="cta__buddy" src="../assets/img/buddy-invite.webp" width="720" height="720" alt="Bubble inviting you to the bot" loading="lazy" decoding="async">
+        <img class="cta__buddy cta__buddy--hv cta__buddy--r cta__buddy--flip" src="../assets/img/buddy-studio.webp" width="680" height="680" alt="Wavy with a microphone also inviting you to the bot" loading="lazy" decoding="async">
+      </div>
       <div class="cta__txt">
         <h2 id="cta-h">Send your first text —<br><span class="chrome-text chrome-shine">hear the difference</span></h2>
         <p><b data-bonus>3,000</b> credits to start. No card, no sign-up.</p>

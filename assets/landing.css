@@ -843,6 +843,37 @@ code { font-family: var(--mono); }
   .req div { grid-template-columns: 1fr; gap: 2px; }
 }
 
+/* ── два герої: Бульбашка (біла) і Хвилька (графітова, з мікрофоном) поруч ── */
+.stage--duo .stage__floor { left: 6%; right: 6%; }
+.stage--duo .stage__buddy { left: 33%; top: 24%; width: 66%; z-index: 1; }
+.stage--duo .stage__buddy--hv { left: -7%; top: 5%; width: 68%; z-index: 0; animation-delay: -3s; filter: drop-shadow(0 30px 36px rgba(0, 0, 0, .7)) drop-shadow(0 0 26px rgba(61, 139, 255, .22)); }
+.stage--duo .fchip { z-index: 2; }
+.stage--duo .fchip--voice { left: -6%; bottom: 3%; }
+.stage--duo .fchip--langs { right: -4%; top: 8%; }
+.stage--duo .fchip--bonus { right: -2%; bottom: 3%; }
+.cta__buddy--hv { filter: drop-shadow(0 24px 30px rgba(0, 0, 0, .7)) drop-shadow(0 0 22px rgba(61, 139, 255, .25)); animation-delay: -3s; }
+.cta__buddy--flip { scale: -1 1; }
+.cta__duo { display: contents; }
+.cta__buddy--r { left: auto; right: clamp(0px, 3vw, 56px); }
+@media (min-width: 1081px) {
+  .cta:not(.cta--mid) .cta__buddy { width: clamp(170px, 18vw, 240px); }
+  .cta .cta__in .cta__buddy--hv { width: clamp(210px, 22vw, 290px); bottom: -7%; }
+}
+@media (max-width: 1080px) {
+  .cta__duo { display: flex; justify-content: center; align-items: flex-end; gap: 4px; margin: -18px 0 4px; }
+  .cta__duo .cta__buddy { margin: 0; width: 140px; }
+  .cta__buddy--hv { width: 170px; }
+  .cta__duo .cta__buddy--hv { width: 165px; }
+  .cta__buddy--r { right: auto; }
+}
+@media (max-width: 960px) {
+  .stage--duo .fchip--voice { left: 0; } .stage--duo .fchip--langs { right: 0; }
+}
+@media (max-width: 640px) {
+  .cta__duo .cta__buddy { width: 118px; }
+  .cta__duo .cta__buddy--hv { width: 140px; }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .swash path { stroke-dashoffset: 0; }
   .stage__wave, .stage__buddy { translate: none; }
