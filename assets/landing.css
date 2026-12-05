@@ -736,7 +736,10 @@ code { font-family: var(--mono); }
 .ftr__col h3 { font: 500 12px var(--mono); letter-spacing: .14em; text-transform: uppercase; color: var(--muted); margin-bottom: 12px; }
 .ftr__col a { padding: 6px 0; color: #c4c9d1; font-weight: 600; font-size: 15px; transition: color .2s, transform .35s var(--ease); }
 .ftr__col a:hover { color: #fff; transform: translateX(4px); }
-.ftr__bot { margin-top: 44px; padding-top: 24px; border-top: 1px solid var(--line); display: flex; align-items: center; justify-content: space-between; gap: 16px 24px; flex-wrap: wrap; }
+.ftr__dirs { margin: 36px 0 0; font-size: 13px; color: var(--muted); }
+.ftr__dirs a { color: #c4c9d1; font-weight: 600; transition: color .2s; }
+.ftr__dirs a:hover { color: #fff; }
+.ftr__bot { margin-top: 20px; padding-top: 24px; border-top: 1px solid var(--line); display: flex; align-items: center; justify-content: space-between; gap: 16px 24px; flex-wrap: wrap; }
 .ftr__copy { padding: 0; border: 0; }
 .ftr__pay { list-style: none; margin: 0; padding: 0; display: flex; gap: 8px; }
 .ftr__pay svg { width: 26px; height: 26px; opacity: .8; transition: opacity .2s, transform .35s var(--spring); }
