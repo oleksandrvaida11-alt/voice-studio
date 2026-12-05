@@ -11,7 +11,7 @@
     bot: APP.bot || "vocara_ai_bot",   // юзернейм бота без @
     brand: APP.brand || "VOCARA",       // назва бренду
     support: APP.support || "",         // юзернейм менеджера без @ (порожньо — підтримка через бота)
-    bonus: 3000,                        // вітальний бонус, config.py → WELCOME_BONUS
+    bonus: 5000,                        // вітальний бонус, config.py → WELCOME_BONUS
     charsPerMin: 900,                   // config.py → CHARS_PER_MIN
     audio: ROOT + "voices/audio/",      // прев'ю голосів Neo: <код>.mp3
     // прев'ю Pro (код на «p») лежать в окремих сховищах; яке саме — за другим символом коду, як у каталозі voices/

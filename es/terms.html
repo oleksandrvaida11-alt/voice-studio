@@ -15,13 +15,13 @@
   <link rel="icon" href="../assets/img/icon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="../assets/tokens.css?v=12051700">
+  <link rel="stylesheet" href="../assets/tokens.css?v=12052000">
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&display=swap">
-  <link rel="stylesheet" href="../assets/motion.css?v=12051700">
-  <link rel="stylesheet" href="../assets/landing.css?v=12051700">
+  <link rel="stylesheet" href="../assets/motion.css?v=12052000">
+  <link rel="stylesheet" href="../assets/landing.css?v=12052000">
   <!-- Сторінку зібрано з одного шаблону разом з terms.html, privacy.html і refund.html. Бренд, бот і реквізити — у assets/landing.js → SITE. -->
   <script src="../voices/config.js"></script>
-  <script src="../assets/landing.js?v=12051700" defer></script>
+  <script src="../assets/landing.js?v=12052000" defer></script>
   <!--i18n-->
   <link rel="alternate" hreflang="uk" href="https://vocarapro.com/terms.html">
   <link rel="alternate" hreflang="en" href="https://vocarapro.com/en/terms.html">
@@ -76,7 +76,7 @@
       <span class="logo__name" data-brand>VOCARA</span>
     </a>
     <nav class="nav" id="nav" aria-label="Menú principal">
-      <a href="voices/">Voces</a> <a href="./#features">Funciones</a> <a href="./#models">Modelos</a> <a href="./#pricing">Precios</a> <a href="api/">API</a> <a href="./#faq">FAQ</a>
+      <a href="voices/">Voces</a> <a href="./#features">Funciones</a> <a href="./#models">Modelos</a> <a href="./#pricing">Precios</a> <a href="api/">API</a> <a href="blog/">Blog</a> <a href="./#faq">FAQ</a>
       <!--i18n--><div class="lsw" data-lsw><button class="lsw__btn" type="button" aria-expanded="false" aria-haspopup="true" aria-label="Idioma: Español"><i class="fl" style="--f:2"></i><span>ES</span><svg aria-hidden="true" viewBox="0 0 12 12"><path d="m3 4.5 3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button><ul class="lsw__menu" role="list"><li><a href="../terms.html" hreflang="uk" lang="uk" data-lang="uk"><i class="fl" style="--f:0"></i>Українська</a></li><li><a href="../en/terms.html" hreflang="en" lang="en" data-lang="en"><i class="fl" style="--f:1"></i>English</a></li><li><a href="../ru/terms.html" hreflang="ru" lang="ru" data-lang="ru"><i class="fl fl--ru"></i>Русский</a></li><li><a href="terms.html" hreflang="es" lang="es" data-lang="es" aria-current="true"><i class="fl" style="--f:2"></i>Español</a></li><li><a href="../pt/terms.html" hreflang="pt" lang="pt" data-lang="pt"><i class="fl" style="--f:7"></i>Português</a></li><li><a href="../tr/terms.html" hreflang="tr" lang="tr" data-lang="tr"><i class="fl" style="--f:12"></i>Türkçe</a></li><li><a href="../vi/terms.html" hreflang="vi" lang="vi" data-lang="vi"><i class="fl" style="--f:32"></i>Tiếng Việt</a></li></ul></div><!--/i18n-->
       <a class="btn btn--chrome btn--sm nav__cta sheen" data-tg href="https://t.me/vocara_ai_bot" target="_blank" rel="noopener">
         <svg class="btn__tg" aria-hidden="true"><use href="#b-tg"/></svg>Abrir en Telegram
@@ -111,7 +111,7 @@
         <ul>
           <li>El Servicio funciona como un bot de Telegram y convierte en audio el texto que envías.</li>
           <li>Las locuciones se pagan con créditos. El coste se muestra antes de empezar y los créditos se descuentan solo después de que confirmes.</li>
-          <li>Los créditos se compran en paquetes, sin suscripción ni cobros automáticos, y son válidos durante 30 días desde su abono.</li>
+          <li>Los créditos se compran en paquetes, sin suscripción ni cobros automáticos. Los créditos comprados no caducan; los de bonificación son válidos durante 30 días.</li>
           <li>No puedes hacer pasar una voz sintetizada por la voz de una persona real ni infringir la ley o los derechos de otras personas.</li>
           <li>Con la función «Clonación de voz» solo puedes clonar tu propia voz o la de otra persona con su consentimiento expreso.</li>
           <li>La clave de API se emite en el bot; el Usuario es responsable de custodiarla y de las peticiones realizadas con ella.</li>
@@ -129,10 +129,10 @@
 
       <h2 id="s4"><span>4</span>Créditos y paquetes</h2>
       <ul>
-        <li>Tras iniciar el bot por primera vez, el Usuario recibe <span data-bonus>3000</span> créditos de bienvenida. Están destinados a probar el Servicio y no pueden canjearse por dinero.</li>
+        <li>Tras iniciar el bot por primera vez, el Usuario recibe <span data-bonus>5000</span> créditos de bienvenida. Están destinados a probar el Servicio y no pueden canjearse por dinero.</li>
         <li>En el modelo <span data-brand>VOCARA</span> Neo, un carácter de texto cuesta un crédito; en el modelo <span data-brand>VOCARA</span> Pro, un crédito y medio. Los comandos de pausa entre llaves no se locutan ni se cobran.</li>
-        <li>Cada abono de créditos (un paquete, el bono de bienvenida, el bono por invitar a un amigo) es válido durante 30 días desde el momento del abono. Primero se gastan los créditos cuyo plazo vence antes. Los créditos no utilizados en 30 días caducan; el bot muestra cuántos créditos caducarán y cuándo.</li>
-        <li>Los créditos devueltos por un fallo de locución son válidos durante 30 días desde el momento de la devolución.</li>
+        <li>Los créditos de un paquete comprado no tienen fecha de caducidad. El bono de bienvenida y el bono por invitar a un amigo son válidos durante 30 días desde el momento del abono; los créditos de bonificación no utilizados en ese plazo caducan, y el bot muestra cuántos créditos caducarán y cuándo. Primero se gastan los créditos cuyo plazo vence antes.</li>
+        <li>Los créditos cobrados por una locución que falló por culpa del Servicio se devuelven al saldo con el mismo plazo de validez que tenían antes del cobro.</li>
         <li>Los créditos no son dinero electrónico ni un medio de pago; no pueden transferirse a otra persona ni retirarse.</li>
       </ul>
 
@@ -238,7 +238,7 @@
       </nav>
       <nav class="ftr__col" aria-label="Ayuda">
         <h3>Ayuda</h3>
-        <a href="./#how">Cómo funciona</a> <a href="./#faq">Preguntas frecuentes</a> <a data-support href="https://t.me/vocara_ai_bot" target="_blank" rel="noopener">Soporte</a> <a data-tg href="https://t.me/vocara_ai_bot" target="_blank" rel="noopener">Bot de Telegram</a>
+        <a href="./#how">Cómo funciona</a> <a href="./#faq">Preguntas frecuentes</a> <a href="blog/">Blog</a> <a data-support href="https://t.me/vocara_ai_bot" target="_blank" rel="noopener">Soporte</a> <a data-tg href="https://t.me/vocara_ai_bot" target="_blank" rel="noopener">Bot de Telegram</a>
       </nav>
       <nav class="ftr__col" aria-label="Documentos">
         <h3>Documentos</h3>
