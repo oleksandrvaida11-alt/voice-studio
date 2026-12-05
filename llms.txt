@@ -1,5 +1,20 @@
 # VOCARA
 
+> VOCARA is a text to speech service: the Telegram bot @vocara_ai_bot (send text, get an MP3 in seconds), a catalog of 18,000+ AI voices in 95 languages and a REST API + MCP server for apps and AI agents. Neo model: 1 credit per character, each voice speaks its own language, dialogues with up to 15 roles. Pro model: 1.5 credits per character, every voice speaks 94 languages, emotion tags. 3,000 free credits on start, credits are valid for 30 days, one-time packs from $4, no subscription. Balance and API key live in the Telegram bot.
+
+The site is available in Ukrainian (root), English, Russian, Spanish, Portuguese (Brazil), Turkish and Vietnamese. The API reference below is in Ukrainian; the same page in English: https://vocarapro.com/en/api/
+
+## Pages
+
+- Home: https://vocarapro.com/en/ (uk: https://vocarapro.com/, ru: /ru/, es: /es/, pt: /pt/, tr: /tr/, vi: /vi/)
+- Text to speech Telegram bot: https://vocarapro.com/en/telegram-bot/
+- AI voiceover for video (YouTube, Shorts, TikTok, Reels; .srt subtitles): https://vocarapro.com/en/video/
+- Voice catalog with previews: https://vocarapro.com/en/voices/ ; voices by language: https://vocarapro.com/en/voices/english/ , /spanish/ , /portuguese/ , /turkish/ , /vietnamese/ , /ukrainian/ , /russian/ , /hindi/ , /german/ , /french/ , /japanese/ , /korean/ , /arabic/
+- API and MCP: https://vocarapro.com/en/api/
+- Sitemap: https://vocarapro.com/sitemap.xml
+
+---
+
 > VOCARA — сервіс озвучки тексту: Telegram-бот @vocara_ai_bot, каталог голосів і REST API для програм та ШІ-агентів. Моделі Neo (1 кредит за символ, сотні голосів, кожен своєю мовою, діалоги до 15 ролей) і Pro (1,5 кредиту за символ, кожен голос говорить 94 мовами, теги емоцій). Баланс і ключ API — у Telegram-боті.
 
 ## API (v1, бета)
@@ -27,6 +42,9 @@
 
 ## Інше
 
-- Каталог голосів: https://vocarapro.com/voices/
+- Каталог голосів: https://vocarapro.com/voices/ (мовні сторінки: /voices/ukrainian/, /voices/english/ …)
+- Telegram-бот озвучки: https://vocarapro.com/telegram-bot/
+- Озвучка для відео: https://vocarapro.com/video/
 - Умови користування: https://vocarapro.com/terms.html
 - Політика конфіденційності: https://vocarapro.com/privacy.html
+- Оплата і повернення: https://vocarapro.com/refund.html

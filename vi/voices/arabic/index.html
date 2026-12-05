@@ -1,0 +1,749 @@
+<!doctype html>
+<html lang="vi" data-root="../../../" data-vlang="ar">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#000000">
+<title>Giọng đọc AI tiếng Ả Rập: 362 giọng — VOCARA</title>
+<meta name="description" content="362 giọng đọc AI tiếng Ả Rập chuyển văn bản thành giọng nói: nữ và nam, Neo và Pro. Nghe thử và tạo âm thanh ngay trên Telegram — tặng 3000 tín dụng.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Giọng đọc AI tiếng Ả Rập: 362 giọng — VOCARA">
+<meta property="og:description" content="362 giọng đọc AI tiếng Ả Rập chuyển văn bản thành giọng nói: nữ và nam, Neo và Pro. Nghe thử và tạo âm thanh ngay trên Telegram — tặng 3000 tín dụng.">
+<meta property="og:image" content="https://vocarapro.com/assets/img/og-vi.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="../../../assets/tokens.css?v=12051700">
+<link rel="stylesheet" href="../../../assets/motion.css?v=12051700">
+<link rel="stylesheet" href="../../../assets/site-nav.css?v=12051700">
+<script>
+  // у Telegram (міні-ап) шапки сайту немає — лише компактний заголовок
+  if (window.Telegram === undefined && /tgWebApp/.test(location.hash)) document.documentElement.classList.add("tg");
+</script>
+<script>
+  // SDK Telegram потрібен лише всередині міні-апу: на звичайному сайті його не вантажимо (128 КБ, блокує показ сторінки)
+  if (/tgWebApp/.test(location.hash) || window.TelegramWebviewProxy || /Telegram/i.test(navigator.userAgent)) document.write('<script src="https://telegram.org/js/telegram-web-app.js"><\/script>');
+</script>
+<script src="../../../voices/config.js"></script>
+<style>
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body { margin: 0; background: var(--bg); color: var(--text); font-family: var(--font); }
+  body { min-height: 100vh; overflow-x: hidden; }
+  button { font-family: inherit; }
+  .wrap { position: relative; z-index: 1; max-width: 1180px; margin: 0 auto; padding: calc(var(--hdr-h) + 28px) clamp(16px, 4vw, 40px) 120px; }
+  html.tg .wrap { padding-top: 18px; }
+  html.tg .hdr { display: none; }
+
+  .mini { display: none; align-items: center; justify-content: space-between; gap: 12px; padding: 4px 0 16px; }
+  html.tg .mini { display: flex; }
+  .brand { font-family: var(--font-display); font-weight: 800; letter-spacing: .06em; font-size: 15px; text-decoration: none; color: inherit; }
+  .stat { font-size: 13px; color: var(--muted); white-space: nowrap; }
+  .stat b { color: var(--text); font-weight: 700; }
+  .top { display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; margin-bottom: 22px; }
+  .top .stat { padding: 8px 14px; border-radius: 999px; border: 1px solid var(--line); background: rgba(255,255,255,.03); }
+  html.tg .top .stat { display: none; }
+  h1 { font-family: var(--font-display); font-weight: 700; font-size: clamp(28px, 5.4vw, 56px); line-height: 1.04; margin: 0 0 10px; letter-spacing: -.02em; }
+  .lead { color: var(--muted); font-size: 15px; margin: 0; line-height: 1.55; max-width: 640px; }
+  .lead2 { margin-top: 8px; }
+  /* «Голоси за мовою»: звичайні посилання на мовні сторінки каталогу (для людей і пошуковиків) */
+  .vlinks { display: flex; flex-wrap: wrap; gap: 4px 12px; margin: 14px 0 0; max-width: 760px; font-size: 13px; line-height: 1.6; color: var(--muted); }
+  .vlinks a { color: var(--text); text-decoration: none; border-bottom: 1px solid var(--line); }
+  .vlinks a:hover { border-color: currentColor; }
+  .vlinks a[aria-current] { color: var(--muted); border-color: transparent; }
+  html.tg .vlinks, html.tg .lead2 { display: none; }
+
+  /* панель керування: липне під шапкою під час прокрутки */
+  .panel { position: sticky; top: var(--hdr-h); z-index: 4; margin: 0 -16px; padding: 12px 16px 10px;
+    background: linear-gradient(180deg, rgba(0,0,0,.94) 72%, rgba(0,0,0,0)); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); }
+  html.tg .panel { top: 0; }
+
+  /* рядок пошуку: пошук · мова · сортування — одна капсула */
+  .qbar { display: flex; align-items: center; height: 56px; padding: 0 6px 0 0; border-radius: 999px; border: 1px solid var(--line-2);
+    background: linear-gradient(180deg, rgba(255,255,255,.045), rgba(255,255,255,.015)); box-shadow: inset 0 1px 0 rgba(255,255,255,.06), 0 18px 50px -30px rgba(61,139,255,.5);
+    transition: border-color .25s, box-shadow .35s var(--ease); }
+  .qbar:focus-within { border-color: rgba(127,180,255,.6); box-shadow: inset 0 1px 0 rgba(255,255,255,.06), 0 0 0 4px rgba(61,139,255,.14); }
+  .search { position: relative; flex: 1; min-width: 0; height: 100%; }
+  .search input { width: 100%; height: 100%; border: 0; background: transparent; color: var(--text); font: 500 15px var(--font); padding: 0 40px 0 50px; outline: none; }
+  .search input::placeholder { color: var(--dim); }
+  .search input::-webkit-search-cancel-button { display: none; }
+  .search svg { position: absolute; left: 20px; top: 50%; width: 18px; height: 18px; margin-top: -9px; color: var(--muted); }
+  .search button { position: absolute; right: 6px; top: 50%; width: 30px; height: 30px; margin-top: -15px; border: 0; border-radius: 50%;
+    background: var(--surface-2); color: var(--muted); font-size: 16px; display: none; cursor: pointer; }
+  .search.has button { display: block; }
+  .qbar .sep { flex: none; width: 1px; height: 26px; background: var(--line-2); }
+  .pill { display: inline-flex; align-items: center; gap: 10px; height: 44px; padding: 0 16px; border-radius: 999px; border: 0;
+    background: transparent; color: var(--text); font: 600 14px var(--font); cursor: pointer; white-space: nowrap; min-width: 0;
+    transition: background .25s, color .25s; }
+  .pill .lbl { overflow: hidden; text-overflow: ellipsis; display: inline-flex; align-items: center; gap: 8px; }
+  .pill .n { color: var(--dim); font-weight: 600; }
+  .pill .k { color: var(--dim); font-weight: 600; font-size: 12px; text-transform: uppercase; letter-spacing: .08em; }
+  .pill svg { width: 14px; height: 14px; color: var(--dim); flex: none; transition: transform .3s var(--ease); }
+  .pill[aria-expanded="true"] { background: rgba(61,139,255,.12); }
+  .pill[aria-expanded="true"] svg { transform: rotate(180deg); }
+  #langBtn { max-width: 300px; }
+  .fl { width: 20px; height: 15px; }
+
+  /* другий рядок: модель і стать — капсули-перемикачі; праворуч — категорії */
+  .row { display: flex; gap: 10px; margin-top: 12px; align-items: center; }
+  .seg { position: relative; display: inline-flex; flex: none; padding: 4px; background: rgba(255,255,255,.03); border: 1px solid var(--line); border-radius: 999px; }
+  .seg button { position: relative; z-index: 1; height: 36px; padding: 0 16px; border: 0; border-radius: 999px; background: transparent;
+    color: var(--muted); font: 600 13.5px var(--font); cursor: pointer; white-space: nowrap; transition: color .25s; display: inline-flex; align-items: center; gap: 6px; }
+  .seg button[aria-pressed="true"] { color: #05070b; }
+  .seg .thumb { position: absolute; top: 4px; bottom: 4px; left: 0; width: 0; border-radius: 999px;
+    background: linear-gradient(180deg, #fff 0%, #dfe4ea 48%, #b9c1cb 52%, #f1f4f7 100%); box-shadow: inset 0 1px 0 #fff, 0 6px 18px -8px var(--accent-glow);
+    transition: transform .4s var(--ease), width .4s var(--ease); }
+  .seg small { color: var(--accent); font-weight: 700; font-size: 11.5px; }
+  .seg button[aria-pressed="true"] small { color: #1d5fd1; }
+  .seg .ic { font-size: 14px; line-height: 1; }
+
+  .cats { display: flex; gap: 6px; overflow-x: auto; min-width: 0; flex: 1; padding: 2px 0; scrollbar-width: none;
+    -webkit-mask: linear-gradient(90deg, #000 calc(100% - 40px), transparent); mask: linear-gradient(90deg, #000 calc(100% - 40px), transparent); }
+  .cats::-webkit-scrollbar { display: none; }
+  .cat { flex: none; height: 36px; padding: 0 14px; border-radius: 999px; border: 1px solid var(--line); background: transparent;
+    color: var(--muted); font: 600 13px var(--font); cursor: pointer; white-space: nowrap; display: inline-flex; align-items: center; gap: 6px;
+    transition: border-color .25s, background .25s, color .25s, transform .25s var(--ease); }
+  .cat .n { color: var(--dim); font-weight: 600; font-size: 11.5px; }
+  .cat[aria-pressed="true"] { background: rgba(61,139,255,.14); color: #fff; border-color: rgba(127,180,255,.6); }
+  .cat[aria-pressed="true"] .n { color: var(--accent-2); }
+
+  .count { display: flex; justify-content: space-between; font-size: 12.5px; color: var(--dim); margin: 12px 4px; }
+  .list { display: grid; gap: 12px; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .card { position: relative; overflow: hidden; display: grid; grid-template-columns: 52px 1fr auto; align-items: center; gap: 14px; padding: 14px 14px 16px;
+    background: linear-gradient(180deg, var(--surface-2), var(--surface)); border: 1px solid var(--line); border-radius: 20px;
+    transition: border-color .3s var(--ease), transform .35s var(--ease), box-shadow .35s var(--ease); }
+  .card.sel { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent), 0 10px 40px -20px var(--accent-glow); }
+  .card.playing { border-color: rgba(127,180,255,.55); box-shadow: 0 14px 50px -26px rgba(61,139,255,.8); }
+  /* смуга прогресу відтворення внизу картки */
+  .card .bar-p { position: absolute; left: 0; right: 0; bottom: 0; height: 3px; background: rgba(255,255,255,.05); opacity: 0; transition: opacity .3s; }
+  .card .bar-p i { display: block; height: 100%; width: calc(var(--p, 0) * 100%); border-radius: 0 3px 3px 0;
+    background: linear-gradient(90deg, #7d8794, #fff 40%, var(--accent-2) 75%, var(--accent)); box-shadow: 0 0 12px var(--accent-glow); }
+  .card.playing .bar-p { opacity: 1; }
+  .card.playing::before { content: ""; position: absolute; inset: 0; pointer-events: none;
+    background: linear-gradient(90deg, rgba(61,139,255,.10), transparent calc(var(--p, 0) * 100% + 8%)); }
+
+  .play { position: relative; width: 52px; height: 52px; border-radius: 50%; border: 0; cursor: pointer; color: #000;
+    background: var(--chrome); display: grid; place-items: center; box-shadow: 0 6px 20px -8px rgba(255,255,255,.35);
+    transition: transform .35s var(--ease), box-shadow .35s var(--ease); }
+  .play.on { animation: pulse 1.6s ease-in-out infinite; }
+  .play.load svg { animation: spin 1s linear infinite; }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  @keyframes pulse { 0%,100% { box-shadow: 0 0 0 0 rgba(61,139,255,.55), 0 6px 20px -8px rgba(255,255,255,.35); }
+                     50% { box-shadow: 0 0 0 10px rgba(61,139,255,0), 0 6px 20px -8px rgba(255,255,255,.35); } }
+  .play svg { width: 20px; height: 20px; }
+  .play .ring { position: absolute; inset: 0; border-radius: 50%; pointer-events: none;
+    background: conic-gradient(var(--accent) calc(var(--p, 0) * 1turn), transparent 0);
+    -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 3px), #000 0); mask: radial-gradient(farthest-side, transparent calc(100% - 3px), #000 0); }
+
+  .meta { min-width: 0; }
+  .name { font-weight: 700; font-size: 16px; display: flex; align-items: center; gap: 6px; min-width: 0; }
+  .name span.t { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .badge { flex: none; font: 700 9.5px var(--font); letter-spacing: .06em; padding: 3px 7px; border-radius: 999px; background: rgba(61,139,255,.16); color: var(--accent-2); }
+  .badge.star { background: rgba(255,255,255,.08); color: #e9edf3; }
+  .tag { color: #dfe4ea; font-size: 13.5px; font-weight: 600; margin-top: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .sub { color: var(--muted); font-size: 12.5px; margin-top: 3px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .sub b { color: var(--muted); font-weight: 600; }
+  .sub .plus { color: var(--accent-2); font-weight: 600; }
+  .desc { color: var(--dim); font-size: 12.5px; margin-top: 4px; line-height: 1.45; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+  .eq { display: none; align-items: center; gap: 2px; height: 22px; margin-top: 5px; }
+  .eq i { flex: 1; max-width: 4px; min-width: 2px; border-radius: 2px; background: linear-gradient(180deg, #fff, var(--accent-2)); height: 20%;
+    animation: eq 1s ease-in-out infinite; animation-delay: calc(var(--d) * -1s); opacity: .9; }
+  .eq time { margin-left: 8px; font: 600 11px var(--font); color: var(--accent-2); font-variant-numeric: tabular-nums; flex: none; }
+  @keyframes eq { 0%,100% { height: 18%; } 30% { height: calc(30% + var(--h) * 70%); } 60% { height: calc(20% + var(--h) * 35%); } }
+  .card.playing .desc { display: none; } .card.playing .eq { display: flex; }
+  .card.paused .eq i { animation-play-state: paused; }
+
+  .pick { align-self: start; margin-top: 4px; height: 38px; padding: 0 16px; border-radius: 999px; border: 1px solid var(--line-2); background: rgba(255,255,255,.03); color: var(--text);
+    font: 700 13px var(--font); cursor: pointer; transition: background .25s var(--ease), border-color .25s, box-shadow .25s, transform .25s var(--ease), color .25s; }
+  .card.sel .pick { background: var(--accent); border-color: var(--accent); color: #fff; }
+  .id { display: inline-flex; align-items: center; gap: 5px; margin-top: 7px; height: 24px; padding: 0 9px; border-radius: 999px; border: 1px dashed var(--line-2);
+    background: transparent; color: var(--muted); font: 600 11.5px ui-monospace, SFMono-Regular, Menlo, monospace; letter-spacing: .02em; cursor: pointer;
+    transition: color .2s, border-color .2s, background .2s, transform .25s var(--ease); }
+  .id svg { width: 12px; height: 12px; }
+  .id.ok { color: var(--ok); border-color: var(--ok); border-style: solid; }
+  @media (hover: hover) { .id:hover { color: var(--text); border-color: var(--accent-2); background: rgba(61,139,255,.08); } }
+  .toast { position: fixed; left: 50%; bottom: calc(84px + env(safe-area-inset-bottom)); z-index: 20; transform: translate(-50%, 16px); opacity: 0; pointer-events: none;
+    max-width: calc(100vw - 32px); padding: 11px 16px; border-radius: 12px; background: #fff; color: #000; font: 700 13px var(--font); white-space: nowrap;
+    overflow: hidden; text-overflow: ellipsis; box-shadow: 0 16px 50px -12px rgba(0,0,0,.8), 0 0 0 1px rgba(255,255,255,.2); transition: opacity .25s, transform .35s var(--ease); }
+  .toast.on { opacity: 1; transform: translate(-50%, 0); }
+  @media (hover: hover) {
+    .card:hover { transform: translateY(-3px); border-color: var(--line-2); box-shadow: 0 18px 50px -24px rgba(61,139,255,.45); }
+    .card:hover .play { transform: scale(1.06); box-shadow: 0 10px 30px -8px rgba(255,255,255,.45), 0 0 0 6px rgba(255,255,255,.04); }
+    .cat:hover { border-color: rgba(255,255,255,.32); color: var(--text); }
+    .pill:hover { background: rgba(255,255,255,.05); }
+    .seg button:hover:not([aria-pressed="true"]) { color: var(--text); }
+    .pick:hover { background: rgba(61,139,255,.14); border-color: rgba(127,180,255,.6); box-shadow: 0 0 0 4px rgba(61,139,255,.12); }
+    .lang:hover { background: var(--surface-2); }
+  }
+  .empty { grid-column: 1 / -1; text-align: center; color: var(--muted); padding: 48px 12px; }
+  .more { height: 1px; }
+
+  .bar { position: fixed; left: 0; right: 0; bottom: 0; z-index: 5; padding: 12px 16px calc(12px + env(safe-area-inset-bottom));
+    background: linear-gradient(180deg, transparent, #000 40%); display: none; }
+  .bar a { display: flex; align-items: center; justify-content: center; gap: 8px; max-width: 560px; margin: 0 auto; height: 52px;
+    border-radius: 999px; background: var(--accent); color: #fff; font: 700 15px var(--font); text-decoration: none;
+    box-shadow: 0 12px 40px -12px var(--accent-glow); transition: transform .25s var(--ease), box-shadow .25s; }
+  .bar a:hover { transform: translateY(-2px); box-shadow: 0 18px 50px -12px var(--accent-glow); }
+  .bar.on { display: block; animation: up .45s var(--ease); }
+  @keyframes up { from { transform: translateY(100%); opacity: 0; } }
+  h1, .lead, .panel { animation: rise .7s var(--ease) both; }
+  .lead { animation-delay: .06s } .panel { animation-delay: .12s }
+  @keyframes rise { from { opacity: 0; transform: translateY(12px); filter: blur(4px); } }
+
+  /* шторка: мови та сортування */
+  .sheet-bg { position: fixed; inset: 0; background: rgba(0,0,0,.62); backdrop-filter: blur(3px); z-index: 60; opacity: 0; pointer-events: none; transition: opacity .3s; }
+  .sheet-bg.on { opacity: 1; pointer-events: auto; }
+  .sheet { position: fixed; left: 0; right: 0; bottom: 0; z-index: 61; max-height: 82vh; display: flex; flex-direction: column; max-width: 780px; margin: 0 auto;
+    background: var(--bg-2); border: 1px solid var(--line-2); border-bottom: 0; border-radius: 24px 24px 0 0;
+    padding: 10px 16px calc(14px + env(safe-area-inset-bottom)); transform: translateY(105%); transition: transform .4s var(--ease); }
+  .sheet.on { transform: none; }
+  .sheet .grip { width: 38px; height: 4px; border-radius: 2px; background: var(--line-2); margin: 0 auto 12px; }
+  .sheet h3 { font: 700 15px var(--font-display); margin: 0 0 10px; display: flex; justify-content: space-between; align-items: baseline; }
+  .sheet h3 small { font: 500 12px var(--font); color: var(--dim); }
+  .sheet input { flex: none; width: 100%; height: 44px; border-radius: 999px; border: 1px solid var(--line-2); background: var(--surface); color: var(--text);
+    font: 500 14px var(--font); padding: 0 18px; outline: none; margin-bottom: 10px; }
+  .sheet input:focus { border-color: var(--accent); }
+  .sheet .scroll { overflow: auto; overscroll-behavior: contain; margin: 0 -6px; padding: 0 6px; }
+  .langs { display: grid; grid-template-columns: repeat(auto-fill, minmax(165px, 1fr)); gap: 4px; }
+  .lang { display: flex; align-items: center; gap: 9px; height: 42px; padding: 0 12px; border-radius: 12px; border: 0; background: transparent;
+    color: var(--text); font: 600 13.5px var(--font); cursor: pointer; text-align: left; min-width: 0; transition: background .2s; }
+  .lang .f { font-size: 17px; flex: none; } .lang .nm { flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .lang .n { color: var(--dim); font-weight: 600; font-size: 12px; }
+  .lang[aria-pressed="true"] { background: rgba(61,139,255,.16); box-shadow: inset 0 0 0 1px var(--accent); }
+  .sheet .sec { font: 700 10.5px var(--font); letter-spacing: .1em; text-transform: uppercase; color: var(--dim); margin: 10px 4px 6px; }
+  :focus-visible { outline: 2px solid var(--accent-2); outline-offset: 2px; }
+
+  @media (max-width: 900px) {
+    .list { grid-template-columns: 1fr; }
+    .row { flex-wrap: wrap; }
+    .cats { flex-basis: 100%; margin: 0 -16px; padding: 2px 16px; -webkit-mask: none; mask: none; }
+  }
+  @media (max-width: 640px) {
+    .wrap { padding-top: calc(var(--hdr-h) + 18px); }
+    .top { display: block; margin-bottom: 16px; }
+    .top .stat { display: inline-block; margin-top: 12px; }
+    /* на телефоні капсула розпадається: пошук окремо, мова й сортування — дві кнопки */
+    .qbar { display: grid; grid-template-columns: 1fr auto; gap: 8px; height: auto; padding: 0; border: 0; background: none; box-shadow: none; }
+    .qbar:focus-within { box-shadow: none; }
+    .search { grid-column: 1 / -1; height: 50px; border-radius: 999px; border: 1px solid var(--line-2); background: var(--surface); }
+    .search:focus-within { border-color: rgba(127,180,255,.6); }
+    .qbar .sep { display: none; }
+    .pill { height: 44px; border: 1px solid var(--line-2); background: var(--surface); justify-content: space-between; }
+    #langBtn { max-width: none; }
+    .pill .k { display: none; }
+    .row { gap: 8px; }
+    .seg { flex: 1; }
+    .seg button { flex: 1; padding: 0 10px; justify-content: center; font-size: 13px; }
+    .seg .tx { display: none; }
+    .card { grid-template-columns: 46px 1fr auto; gap: 10px; padding: 12px 12px 14px; } .play { width: 46px; height: 46px; } .desc { -webkit-line-clamp: 3; }
+    .pick { padding: 0 13px; }
+    .sub .plus .w { display: none; }
+  }
+  @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
+</style>
+  <!--i18n-->
+  <link rel="alternate" hreflang="uk" href="https://vocarapro.com/voices/arabic/">
+  <link rel="alternate" hreflang="en" href="https://vocarapro.com/en/voices/arabic/">
+  <link rel="alternate" hreflang="ru" href="https://vocarapro.com/ru/voices/arabic/">
+  <link rel="alternate" hreflang="es" href="https://vocarapro.com/es/voices/arabic/">
+  <link rel="alternate" hreflang="pt" href="https://vocarapro.com/pt/voices/arabic/">
+  <link rel="alternate" hreflang="tr" href="https://vocarapro.com/tr/voices/arabic/">
+  <link rel="alternate" hreflang="vi" href="https://vocarapro.com/vi/voices/arabic/">
+  <link rel="alternate" hreflang="x-default" href="https://vocarapro.com/en/voices/arabic/">
+  <link rel="canonical" href="https://vocarapro.com/vi/voices/arabic/">
+  <meta property="og:site_name" content="VOCARA">
+  <meta property="og:locale" content="vi_VN">
+  <meta property="og:locale:alternate" content="uk_UA">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta property="og:locale:alternate" content="ru_RU">
+  <meta property="og:locale:alternate" content="es_ES">
+  <meta property="og:locale:alternate" content="pt_BR">
+  <meta property="og:locale:alternate" content="tr_TR">
+  <meta property="og:url" content="https://vocarapro.com/vi/voices/arabic/">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "CollectionPage", "@id": "https://vocarapro.com/vi/voices/arabic/#page", "url": "https://vocarapro.com/vi/voices/arabic/", "name": "Giọng đọc AI tiếng Ả Rập: 362 giọng", "description": "362 giọng đọc AI tiếng Ả Rập chuyển văn bản thành giọng nói: nữ và nam, Neo và Pro. Nghe thử và tạo âm thanh ngay trên Telegram — tặng 3000 tín dụng.", "inLanguage": "vi", "isPartOf": {"@id": "https://vocarapro.com/vi/#site"}, "breadcrumb": {"@id": "https://vocarapro.com/vi/voices/arabic/#crumbs"}}, {"@type": "BreadcrumbList", "@id": "https://vocarapro.com/vi/voices/arabic/#crumbs", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "VOCARA", "item": "https://vocarapro.com/vi/"}, {"@type": "ListItem", "position": 2, "name": "Giọng nói", "item": "https://vocarapro.com/vi/voices/"}, {"@type": "ListItem", "position": 3, "name": "Giọng đọc AI tiếng Ả Rập: 362 giọng", "item": "https://vocarapro.com/vi/voices/arabic/"}]}]}</script>
+  <!--/i18n-->
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <linearGradient id="g-chrome" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fff"/><stop offset=".45" stop-color="#c9d0d9"/><stop offset=".6" stop-color="#7d8794"/><stop offset="1" stop-color="#eef2f6"/>
+    </linearGradient>
+    <linearGradient id="g-tg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#37bbfe"/><stop offset="1" stop-color="#007dbb"/></linearGradient>
+  </defs>
+  <symbol id="i-mark" viewBox="0 0 32 32"><path d="M2 17c3 0 3.5-3 5.5-3s2 6 4.5 6 2.5-15 5-15 2.5 21 5 21 2.3-9 4.5-9S29 17 30 17" fill="none" stroke="url(#g-chrome)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="b-tg" viewBox="0 0 32 32"><circle cx="16" cy="16" r="16" fill="url(#g-tg)"/><path d="M23.6 9.3 7.5 15.5c-.9.35-.9 1.4.1 1.7l4 1.25 1.5 4.8c.2.6 1 .8 1.4.35l2.25-2.1 4.2 3.1c.5.4 1.2.1 1.4-.5l2.75-13.2c.2-.95-.65-1.65-1.5-1.3Zm-10.3 8.8 7.4-5.9-5.9 7-.25 2.6-1.25-3.7Z" fill="#fff"/></symbol>
+</svg>
+<div class="aura"></div><div class="noise"></div>
+
+<header class="hdr" id="top">
+  <div class="hdr__in">
+    <a class="logo" href="../../" aria-label="Về trang chủ">
+      <svg class="logo__mark" aria-hidden="true"><use href="#i-mark"/></svg>
+      <span class="logo__name" data-brand>VOCARA</span>
+    </a>
+    <nav class="nav" id="nav" aria-label="Menu chính">
+      <a href=".././" aria-current="page">Giọng nói</a> <a href="../../#features">Tính năng</a> <a href="../../#models">Mô hình</a> <a href="../../#pricing">Bảng giá</a> <a href="../../api/">API</a> <a href="../../#faq">FAQ</a>
+      <!--i18n--><div class="lsw" data-lsw><button class="lsw__btn" type="button" aria-expanded="false" aria-haspopup="true" aria-label="Ngôn ngữ: Tiếng Việt"><i class="fl" style="--f:32"></i><span>VI</span><svg aria-hidden="true" viewBox="0 0 12 12"><path d="m3 4.5 3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button><ul class="lsw__menu" role="list"><li><a href="../../../voices/arabic/" hreflang="uk" lang="uk" data-lang="uk"><i class="fl" style="--f:0"></i>Українська</a></li><li><a href="../../../en/voices/arabic/" hreflang="en" lang="en" data-lang="en"><i class="fl" style="--f:1"></i>English</a></li><li><a href="../../../ru/voices/arabic/" hreflang="ru" lang="ru" data-lang="ru"><i class="fl fl--ru"></i>Русский</a></li><li><a href="../../../es/voices/arabic/" hreflang="es" lang="es" data-lang="es"><i class="fl" style="--f:2"></i>Español</a></li><li><a href="../../../pt/voices/arabic/" hreflang="pt" lang="pt" data-lang="pt"><i class="fl" style="--f:7"></i>Português</a></li><li><a href="../../../tr/voices/arabic/" hreflang="tr" lang="tr" data-lang="tr"><i class="fl" style="--f:12"></i>Türkçe</a></li><li><a href="./" hreflang="vi" lang="vi" data-lang="vi" aria-current="true"><i class="fl" style="--f:32"></i>Tiếng Việt</a></li></ul></div><!--/i18n-->
+      <a class="btn btn--chrome btn--sm nav__cta sheen" data-tg href="https://t.me/vocara_ai_bot" target="_blank" rel="noopener">
+        <svg class="btn__tg" aria-hidden="true"><use href="#b-tg"/></svg>Mở trong Telegram
+      </a>
+    </nav>
+    <button class="burger" type="button" aria-controls="nav" aria-expanded="false" aria-label="Mở menu">
+      <span></span><span></span>
+    </button>
+  </div>
+</header>
+
+<div class="wrap">
+  <div class="mini">
+    <a class="brand chrome-shine" id="brand" href="../../">VOCARA</a>
+    <span class="stat" data-statline></span>
+  </div>
+  <div class="top">
+    <div>
+      <h1>Giọng đọc AI <span class="chrome-shine">tiếng Ả Rập</span></h1>
+      <p class="lead">362 giọng có ngôn ngữ mẹ đẻ là tiếng Ả Rập. Nữ: 87, nam: 274. Nghe thử và nhấn «Lồng tiếng» — bot sẽ mở với giọng đã chọn.</p>
+      <p class="lead lead2">Danh mục phổ biến: Kể chuyện, Trò chuyện, Giáo dục. Giọng Pro còn nói được các ngôn ngữ khác — tổng cộng 94.</p>
+      <!--gen:vlinks--><nav class="vlinks" aria-label="Giọng theo ngôn ngữ"><span>Giọng theo ngôn ngữ:</span> <a href="../ukrainian/">Tiếng Ukraina</a> <a href="../english/">Tiếng Anh</a> <a href="../russian/">Tiếng Nga</a> <a href="../spanish/">Tiếng Tây Ban Nha</a> <a href="../portuguese/">Tiếng Bồ Đào Nha</a> <a href="../turkish/">Tiếng Thổ Nhĩ Kỳ</a> <a href="../vietnamese/">Tiếng Việt</a> <a href="../hindi/">Tiếng Hindi</a> <a href="../german/">Tiếng Đức</a> <a href="../french/">Tiếng Pháp</a> <a href="../japanese/">Tiếng Nhật</a> <a href="../korean/">Tiếng Hàn</a> <a href="../arabic/" aria-current="page">Tiếng Ả Rập</a></nav><!--/gen-->
+    </div>
+    <span class="stat" data-statline></span>
+  </div>
+
+  <div class="panel">
+    <div class="qbar">
+      <div class="search" id="searchBox">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <input id="q" type="search" placeholder="Tên, phong cách hoặc mã giọng" autocomplete="off" aria-label="Tìm giọng">
+        <button id="clear" aria-label="Xóa">×</button>
+      </div>
+      <span class="sep"></span>
+      <button class="pill press" id="langBtn" aria-haspopup="dialog" aria-expanded="false"></button>
+      <span class="sep"></span>
+      <button class="pill press" id="sortBtn" aria-haspopup="dialog" aria-expanded="false"></button>
+    </div>
+    <div class="row">
+      <div class="seg" id="models" role="group" aria-label="Mô hình"></div>
+      <div class="seg" id="gender" role="group" aria-label="Giới tính"></div>
+      <div class="cats" id="cats" aria-label="Danh mục"></div>
+    </div>
+  </div>
+
+  <div class="count"><span id="count"></span><span id="countR"></span></div>
+  <div class="list" id="list"><!--gen:list--><div class="card glow" data-card="pc94347a7"><button class="play sheen press" data-play="pc94347a7" aria-label="Nghe Nabil"></button><div class="meta"><div class="name"><span class="t">Nabil</span> <span class="badge">PRO</span> <span class="badge star">★</span></div><div class="tag">Người dẫn chuyện điềm tĩnh</div><div class="sub"><b>🇸🇦 Tiếng Ả Rập</b> · ♂ nam</div><button class="id press" data-copy="pc94347a7" title="Sao chép ID giọng" aria-label="Sao chép ID giọng pc94347a7"><span>pc94347a7</span></button><div class="desc">Ấm áp và tự tin, chất giọng trầm. Phù hợp cho: kể chuyện và sách nói · quảng cáo và tiếp thị · tin tức và podcast.</div></div><button class="pick press" data-pick="pc94347a7">Lồng tiếng</button></div><div class="card glow" data-card="pc0db32ee"><button class="play sheen press" data-play="pc0db32ee" aria-label="Nghe Karim"></button><div class="meta"><div class="name"><span class="t">Karim</span> <span class="badge">PRO</span> <span class="badge star">★</span></div><div class="tag">Diễn viên thân thiện</div><div class="sub"><b>🇸🇦 Tiếng Ả Rập</b> · ♂ nam</div><button class="id press" data-copy="pc0db32ee" title="Sao chép ID giọng" aria-label="Sao chép ID giọng pc0db32ee"><span>pc0db32ee</span></button><div class="desc">Trẻ trung. Phù hợp cho: nhân vật và giải trí · tin tức và podcast.</div></div><button class="pick press" data-pick="pc0db32ee">Lồng tiếng</button></div><div class="card glow" data-card="p0d8c5790"><button class="play sheen press" data-play="p0d8c5790" aria-label="Nghe Tariq"></button><div class="meta"><div class="name"><span class="t">Tariq</span> <span class="badge">PRO</span> <span class="badge star">★</span></div><div class="tag">Người dẫn chuyện ấm áp</div><div class="sub"><b>🇸🇦 Tiếng Ả Rập</b> · ♂ nam</div><button class="id press" data-copy="p0d8c5790" title="Sao chép ID giọng" aria-label="Sao chép ID giọng p0d8c5790"><span>p0d8c5790</span></button><div class="desc">Chân thành và tự tin, phát âm rõ ràng. Phù hợp cho: kể chuyện và sách nói · video giáo dục · quảng cáo và tiếp thị.</div></div><button class="pick press" data-pick="p0d8c5790">Lồng tiếng</button></div><div class="card glow" data-card="p2a9db70b"><button class="play sheen press" data-play="p2a9db70b" aria-label="Nghe Hana"></button><div class="meta"><div class="name"><span class="t">Hana</span> <span class="badge">PRO</span> <span class="badge star">★</span></div><div class="tag">Người trò chuyện điềm tĩnh</div><div class="sub"><b>🇸🇦 Tiếng Ả Rập</b> · ♀ nữ</div><button class="id press" data-copy="p2a9db70b" title="Sao chép ID giọng" aria-label="Sao chép ID giọng p2a9db70b"><span>p2a9db70b</span></button><div class="desc">Ấm áp và chân thành, phát âm rõ ràng. Phù hợp cho: trợ lý giọng nói · kể chuyện và sách nói · video giáo dục.</div></div><button class="pick press" data-pick="p2a9db70b">Lồng tiếng</button></div><div class="card glow" data-card="p55ce1aba"><button class="play sheen press" data-play="p55ce1aba" aria-label="Nghe Zaid"></button><div class="meta"><div class="name"><span class="t">Zaid</span> <span class="badge">PRO</span> <span class="badge star">★</span></div><div class="tag">Người trò chuyện ấm áp</div><div class="sub"><b>🇸🇦 Tiếng Ả Rập</b> · ♂ nam</div><button class="id press" data-copy="p55ce1aba" title="Sao chép ID giọng" aria-label="Sao chép ID giọng p55ce1aba"><span>p55ce1aba</span></button><div class="desc">Năng động và tự nhiên, phát âm rõ ràng. Phù hợp cho: trợ lý giọng nói · kể chuyện và sách nói.</div></div><button class="pick press" data-pick="p55ce1aba">Lồng tiếng</button></div><div class="card glow" data-card="p805d2ba5"><button class="play sheen press" data-play="p805d2ba5" aria-label="Nghe Faris"></button><div class="meta"><div class="name"><span class="t">Faris</span> <span class="badge">PRO</span> <span class="badge star">★</span></div><div class="tag">Diễn viên năng động</div><div class="sub"><b>🇸🇦 Tiếng Ả Rập</b> · ♂ nam</div><button class="id press" data-copy="p805d2ba5" title="Sao chép ID giọng" aria-label="Sao chép ID giọng p805d2ba5"><span>p805d2ba5</span></button><div class="desc">Trưởng thành và tự nhiên. Phù hợp cho: nhân vật và giải trí.</div></div><button class="pick press" data-pick="p805d2ba5">Lồng tiếng</button></div><div class="card glow" data-card="pcf4b3976"><button class="play sheen press" data-play="pcf4b3976" aria-label="Nghe Idris T."></button><div class="meta"><div class="name"><span class="t">Idris T.</span> <span class="badge">PRO</span> <span class="badge star">★</span></div><div class="tag">Người cố vấn điềm đạm</div><div class="sub"><b>🇸🇦 Tiếng Ả Rập</b> · ♂ nam</div><button class="id press" data-copy="pcf4b3976" title="Sao chép ID giọng" aria-label="Sao chép ID giọng pcf4b3976"><span>pcf4b3976</span></button><div class="desc">Ấm áp và tự tin, phát âm rõ ràng. Phù hợp cho: video giáo dục · quảng cáo và tiếp thị.</div></div><button class="pick press" data-pick="pcf4b3976">Lồng tiếng</button></div><div class="card glow" data-card="p32c35474"><button class="play sheen press" data-play="p32c35474" aria-label="Nghe Hadi O."></button><div class="meta"><div class="name"><span class="t">Hadi O.</span> <span class="badge">PRO</span> <span class="badge star">★</span></div><div class="tag">Người trò chuyện dịu dàng</div><div class="sub"><b>🇸🇦 Tiếng Ả Rập</b> · ♂ nam</div><button class="id press" data-copy="p32c35474" title="Sao chép ID giọng" aria-label="Sao chép ID giọng p32c35474"><span>p32c35474</span></button><div class="desc">Tự nhiên và lôi cuốn. Phù hợp cho: trợ lý giọng nói · kể chuyện và sách nói.</div></div><button class="pick press" data-pick="p32c35474">Lồng tiếng</button></div><div class="card glow" data-card="pef4ec91e"><button class="play sheen press" data-play="pef4ec91e" aria-label="Nghe Maha"></button><div class="meta"><div class="name"><span class="t">Maha</span> <span class="badge">PRO</span> <span class="badge star">★</span></div><div class="tag">Người trò chuyện điềm tĩnh</div><div class="sub"><b>🇸🇦 Tiếng Ả Rập</b> · ♀ nữ</div><button class="id press" data-copy="pef4ec91e" title="Sao chép ID giọng" aria-label="Sao chép ID giọng pef4ec91e"><span>pef4ec91e</span></button><div class="desc">Điềm đạm và ấm áp, phát âm rõ ràng. Phù hợp cho: trợ lý giọng nói · kể chuyện và sách nói · video giáo dục.</div></div><button class="pick press" data-pick="pef4ec91e">Lồng tiếng</button></div><div class="card glow" data-card="p0a2c0124"><button class="play sheen press" data-play="p0a2c0124" aria-label="Nghe Zaid E."></button><div class="meta"><div class="name"><span class="t">Zaid E.</span> <span class="badge">PRO</span> <span class="badge star">★</span></div><div class="tag">Người dẫn chuyện trưởng thành</div><div class="sub"><b>🇸🇦 Tiếng Ả Rập</b> · ♂ nam</div><button class="id press" data-copy="p0a2c0124" title="Sao chép ID giọng" aria-label="Sao chép ID giọng p0a2c0124"><span>p0a2c0124</span></button><div class="desc">Phù hợp cho: kể chuyện và sách nói.</div></div><button class="pick press" data-pick="p0a2c0124">Lồng tiếng</button></div><div class="card glow" data-card="p7c304c39"><button class="play sheen press" data-play="p7c304c39" aria-label="Nghe Rania"></button><div class="meta"><div class="name"><span class="t">Rania</span> <span class="badge">PRO</span> <span class="badge star">★</span></div><div class="tag">Người dẫn chuyện điềm tĩnh</div><div class="sub"><b>🇸🇦 Tiếng Ả Rập</b> · ♀ nữ</div><button class="id press" data-copy="p7c304c39" title="Sao chép ID giọng" aria-label="Sao chép ID giọng p7c304c39"><span>p7c304c39</span></button><div class="desc">Điềm đạm và chuyên nghiệp, phát âm rõ ràng. Phù hợp cho: kể chuyện và sách nói · video giáo dục · mạng xã hội và video ngắn.</div></div><button class="pick press" data-pick="p7c304c39">Lồng tiếng</button></div><div class="card glow" data-card="p9ab54b91"><button class="play sheen press" data-play="p9ab54b91" aria-label="Nghe Nabil L."></button><div class="meta"><div class="name"><span class="t">Nabil L.</span> <span class="badge">PRO</span> <span class="badge star">★</span></div><div class="tag">Trợ lý chân thành</div><div class="sub"><b>🇸🇦 Tiếng Ả Rập</b> · ♂ nam</div><button class="id press" data-copy="p9ab54b91" title="Sao chép ID giọng" aria-label="Sao chép ID giọng p9ab54b91"><span>p9ab54b91</span></button><div class="desc">Chuyên nghiệp và biểu cảm, phát âm rõ ràng. Phù hợp cho: chăm sóc khách hàng · kể chuyện và sách nói · video giáo dục.</div></div><button class="pick press" data-pick="p9ab54b91">Lồng tiếng</button></div><div class="card glow" data-card="p128f7a06"><button class="play sheen press" data-play="p128f7a06" aria-label="Nghe Dina"></button><div class="meta"><div class="name"><span class="t">Dina</span> <span class="badge">PRO</span> <span class="badge star">★</span></div><div class="tag">Người dẫn chuyện ấm áp</div><div class="sub"><b>🇸🇦 Tiếng Ả Rập</b> · ♀ nữ</div><button class="id press" data-copy="p128f7a06" title="Sao chép ID giọng" aria-label="Sao chép ID giọng p128f7a06"><span>p128f7a06</span></button><div class="desc">Chân thành và chuyên nghiệp. Phù hợp cho: kể chuyện và sách nói · quảng cáo và tiếp thị.</div></div><button class="pick press" data-pick="p128f7a06">Lồng tiếng</button></div><div class="card glow" data-card="pbf9b988a"><button class="play sheen press" data-play="pbf9b988a" aria-label="Nghe Ghada"></button><div class="meta"><div class="name"><span class="t">Ghada</span> <span class="badge">PRO</span> <span class="badge star">★</span></div><div class="tag">Người trò chuyện ấm áp</div><div class="sub"><b>🇸🇦 Tiếng Ả Rập</b> · ♀ nữ</div><button class="id press" data-copy="pbf9b988a" title="Sao chép ID giọng" aria-label="Sao chép ID giọng pbf9b988a"><span>pbf9b988a</span></button><div class="desc">Chân thành và biểu cảm, phát âm rõ ràng. Phù hợp cho: trợ lý giọng nói · kể chuyện và sách nói · video giáo dục.</div></div><button class="pick press" data-pick="pbf9b988a">Lồng tiếng</button></div><div class="card glow" data-card="p184f5824"><button class="play sheen press" data-play="p184f5824" aria-label="Nghe Tariq N."></button><div class="meta"><div class="name"><span class="t">Tariq N.</span> <span class="badge">PRO</span> <span class="badge star">★</span></div><div class="tag">Blogger trưởng thành</div><div class="sub"><b>🇸🇦 Tiếng Ả Rập</b> · ♂ nam</div><button class="id press" data-copy="p184f5824" title="Sao chép ID giọng" aria-label="Sao chép ID giọng p184f5824"><span>p184f5824</span></button><div class="desc">Phù hợp cho: mạng xã hội và video ngắn.</div></div><button class="pick press" data-pick="p184f5824">Lồng tiếng</button></div><div class="card glow" data-card="p2cc384d3"><button class="play sheen press" data-play="p2cc384d3" aria-label="Nghe Hiba"></button><div class="meta"><div class="name"><span class="t">Hiba</span> <span class="badge">PRO</span> <span class="badge star">★</span></div><div class="tag">Người trò chuyện thân thiện</div><div class="sub"><b>🇸🇦 Tiếng Ả Rập</b> · ♀ nữ</div><button class="id press" data-copy="p2cc384d3" title="Sao chép ID giọng" aria-label="Sao chép ID giọng p2cc384d3"><span>p2cc384d3</span></button><div class="desc">Trẻ trung và tự nhiên. Phù hợp cho: trợ lý giọng nói · kể chuyện và sách nói · quảng cáo và tiếp thị.</div></div><button class="pick press" data-pick="p2cc384d3">Lồng tiếng</button></div><div class="card glow" data-card="p4eb59bd6"><button class="play sheen press" data-play="p4eb59bd6" aria-label="Nghe Idris R."></button><div class="meta"><div class="name"><span class="t">Idris R.</span> <span class="badge">PRO</span> <span class="badge star">★</span></div><div class="tag">Người dẫn chuyện điềm tĩnh</div><div class="sub"><b>🇸🇦 Tiếng Ả Rập</b> · ♂ nam</div><button class="id press" data-copy="p4eb59bd6" title="Sao chép ID giọng" aria-label="Sao chép ID giọng p4eb59bd6"><span>p4eb59bd6</span></button><div class="desc">Ấm áp và chân thành, phát âm rõ ràng. Phù hợp cho: kể chuyện và sách nói.</div></div><button class="pick press" data-pick="p4eb59bd6">Lồng tiếng</button></div><div class="card glow" data-card="p0067e896"><button class="play sheen press" data-play="p0067e896" aria-label="Nghe Walid G."></button><div class="meta"><div class="name"><span class="t">Walid G.</span> <span class="badge">PRO</span> <span class="badge star">★</span></div><div class="tag">Người trò chuyện điềm đạm</div><div class="sub"><b>🇸🇦 Tiếng Ả Rập</b> · ♂ nam</div><button class="id press" data-copy="p0067e896" title="Sao chép ID giọng" aria-label="Sao chép ID giọng p0067e896"><span>p0067e896</span></button><div class="desc">Trưởng thành và tự nhiên. Phù hợp cho: trợ lý giọng nói · kể chuyện và sách nói · quảng cáo và tiếp thị.</div></div><button class="pick press" data-pick="p0067e896">Lồng tiếng</button></div><div class="card glow" data-card="pd99b1fec"><button class="play sheen press" data-play="pd99b1fec" aria-label="Nghe Iman"></button><div class="meta"><div class="name"><span class="t">Iman</span> <span class="badge">PRO</span> <span class="badge star">★</span></div><div class="tag">Người dẫn chuyện trưởng thành</div><div class="sub"><b>🇸🇦 Tiếng Ả Rập</b> · ♀ nữ</div><button class="id press" data-copy="pd99b1fec" title="Sao chép ID giọng" aria-label="Sao chép ID giọng pd99b1fec"><span>pd99b1fec</span></button><div class="desc">Phát âm rõ ràng. Phù hợp cho: kể chuyện và sách nói · quảng cáo và tiếp thị · tin tức và podcast.</div></div><button class="pick press" data-pick="pd99b1fec">Lồng tiếng</button></div><div class="card glow" data-card="pb391171b"><button class="play sheen press" data-play="pb391171b" aria-label="Nghe Bilal A."></button><div class="meta"><div class="name"><span class="t">Bilal A.</span> <span class="badge">PRO</span> <span class="badge star">★</span></div><div class="tag">Người dẫn chuyện ấm áp</div><div class="sub"><b>🇸🇦 Tiếng Ả Rập</b> · ♂ nam</div><button class="id press" data-copy="pb391171b" title="Sao chép ID giọng" aria-label="Sao chép ID giọng pb391171b"><span>pb391171b</span></button><div class="desc">Trưởng thành. Phù hợp cho: kể chuyện và sách nói · tin tức và podcast.</div></div><button class="pick press" data-pick="pb391171b">Lồng tiếng</button></div><div class="card glow" data-card="pfefacf5b"><button class="play sheen press" data-play="pfefacf5b" aria-label="Nghe Jamal J."></button><div class="meta"><div class="name"><span class="t">Jamal J.</span> <span class="badge">PRO</span> <span class="badge star">★</span></div><div class="tag">Người dẫn chuyện điềm tĩnh</div><div class="sub"><b>🇸🇦 Tiếng Ả Rập</b> · ♂ nam</div><button class="id press" data-copy="pfefacf5b" title="Sao chép ID giọng" aria-label="Sao chép ID giọng pfefacf5b"><span>pfefacf5b</span></button><div class="desc">Ấm áp và tự tin. Phù hợp cho: kể chuyện và sách nói · tin tức và podcast.</div></div><button class="pick press" data-pick="pfefacf5b">Lồng tiếng</button></div><div class="card glow" data-card="pdd47db91"><button class="play sheen press" data-play="pdd47db91" aria-label="Nghe Reem"></button><div class="meta"><div class="name"><span class="t">Reem</span> <span class="badge">PRO</span> <span class="badge star">★</span></div><div class="tag">Người dẫn chuyện điềm tĩnh</div><div class="sub"><b>🇸🇦 Tiếng Ả Rập</b> · ♀ nữ</div><button class="id press" data-copy="pdd47db91" title="Sao chép ID giọng" aria-label="Sao chép ID giọng pdd47db91"><span>pdd47db91</span></button><div class="desc">Dịu dàng và năng động. Phù hợp cho: kể chuyện và sách nói · tin tức và podcast.</div></div><button class="pick press" data-pick="pdd47db91">Lồng tiếng</button></div><div class="card glow" data-card="p9cb57400"><button class="play sheen press" data-play="p9cb57400" aria-label="Nghe Samir D."></button><div class="meta"><div class="name"><span class="t">Samir D.</span> <span class="badge">PRO</span> <span class="badge star">★</span></div><div class="tag">Người dẫn chuyện điềm tĩnh</div><div class="sub"><b>🇸🇦 Tiếng Ả Rập</b> · ♂ nam</div><button class="id press" data-copy="p9cb57400" title="Sao chép ID giọng" aria-label="Sao chép ID giọng p9cb57400"><span>p9cb57400</span></button><div class="desc">Ấm áp và biểu cảm. Phù hợp cho: kể chuyện và sách nói · video giáo dục · mạng xã hội và video ngắn.</div></div><button class="pick press" data-pick="p9cb57400">Lồng tiếng</button></div><div class="card glow" data-card="p615fc3ff"><button class="play sheen press" data-play="p615fc3ff" aria-label="Nghe Omar L."></button><div class="meta"><div class="name"><span class="t">Omar L.</span> <span class="badge">PRO</span> <span class="badge star">★</span></div><div class="tag">Trợ lý điềm tĩnh</div><div class="sub"><b>🇸🇦 Tiếng Ả Rập</b> · ♂ nam</div><button class="id press" data-copy="p615fc3ff" title="Sao chép ID giọng" aria-label="Sao chép ID giọng p615fc3ff"><span>p615fc3ff</span></button><div class="desc">Ấm áp và chân thành, chất giọng trầm. Phù hợp cho: chăm sóc khách hàng · kể chuyện và sách nói · quảng cáo và tiếp thị.</div></div><button class="pick press" data-pick="p615fc3ff">Lồng tiếng</button></div><div class="card glow" data-card="p2a809e88"><button class="play sheen press" data-play="p2a809e88" aria-label="Nghe Layla"></button><div class="meta"><div class="name"><span class="t">Layla</span> <span class="badge">PRO</span> <span class="badge star">★</span></div><div class="tag">Người trò chuyện điềm đạm</div><div class="sub"><b>🇸🇦 Tiếng Ả Rập</b> · ♀ nữ</div><button class="id press" data-copy="p2a809e88" title="Sao chép ID giọng" aria-label="Sao chép ID giọng p2a809e88"><span>p2a809e88</span></button><div class="desc">Dịu dàng và tự nhiên. Phù hợp cho: trợ lý giọng nói · kể chuyện và sách nói · video giáo dục.</div></div><button class="pick press" data-pick="p2a809e88">Lồng tiếng</button></div><div class="card glow" data-card="p1e633780"><button class="play sheen press" data-play="p1e633780" aria-label="Nghe Samir F."></button><div class="meta"><div class="name"><span class="t">Samir F.</span> <span class="badge">PRO</span> <span class="badge star">★</span></div><div class="tag">Trợ lý chuyên nghiệp</div><div class="sub"><b>🇸🇦 Tiếng Ả Rập</b> · ♂ nam</div><button class="id press" data-copy="p1e633780" title="Sao chép ID giọng" aria-label="Sao chép ID giọng p1e633780"><span>p1e633780</span></button><div class="desc">Đĩnh đạc. Phù hợp cho: chăm sóc khách hàng · kể chuyện và sách nói.</div></div><button class="pick press" data-pick="p1e633780">Lồng tiếng</button></div><div class="card glow" data-card="p991015e2"><button class="play sheen press" data-play="p991015e2" aria-label="Nghe Idris G."></button><div class="meta"><div class="name"><span class="t">Idris G.</span> <span class="badge">PRO</span> <span class="badge star">★</span></div><div class="tag">Người dẫn chuyện điềm đạm</div><div class="sub"><b>🇸🇦 Tiếng Ả Rập</b> · ♂ nam</div><button class="id press" data-copy="p991015e2" title="Sao chép ID giọng" aria-label="Sao chép ID giọng p991015e2"><span>p991015e2</span></button><div class="desc">Ấm áp và chân thành. Phù hợp cho: kể chuyện và sách nói · video giáo dục · mạng xã hội và video ngắn.</div></div><button class="pick press" data-pick="p991015e2">Lồng tiếng</button></div><div class="card glow" data-card="p549c6198"><button class="play sheen press" data-play="p549c6198" aria-label="Nghe Karim N."></button><div class="meta"><div class="name"><span class="t">Karim N.</span> <span class="badge">PRO</span> <span class="badge star">★</span></div><div class="tag">Người dẫn chuyện tự tin</div><div class="sub"><b>🇸🇦 Tiếng Ả Rập</b> · ♂ nam</div><button class="id press" data-copy="p549c6198" title="Sao chép ID giọng" aria-label="Sao chép ID giọng p549c6198"><span>p549c6198</span></button><div class="desc">Trưởng thành. Phù hợp cho: kể chuyện và sách nói · mạng xã hội và video ngắn · thuyết trình.</div></div><button class="pick press" data-pick="p549c6198">Lồng tiếng</button></div><div class="card glow" data-card="p033346eb"><button class="play sheen press" data-play="p033346eb" aria-label="Nghe Bilal E."></button><div class="meta"><div class="name"><span class="t">Bilal E.</span> <span class="badge">PRO</span> <span class="badge star">★</span></div><div class="tag">Người dẫn chuyện chân thành</div><div class="sub"><b>🇸🇦 Tiếng Ả Rập</b> · ♂ nam</div><button class="id press" data-copy="p033346eb" title="Sao chép ID giọng" aria-label="Sao chép ID giọng p033346eb"><span>p033346eb</span></button><div class="desc">Chuyên nghiệp và lôi cuốn, phát âm rõ ràng. Phù hợp cho: kể chuyện và sách nói · tin tức và podcast.</div></div><button class="pick press" data-pick="p033346eb">Lồng tiếng</button></div><div class="card glow" data-card="p9e16044d"><button class="play sheen press" data-play="p9e16044d" aria-label="Nghe Adnan P."></button><div class="meta"><div class="name"><span class="t">Adnan P.</span> <span class="badge">PRO</span> <span class="badge star">★</span></div><div class="tag">Người dẫn chuyện điềm tĩnh</div><div class="sub"><b>🇸🇦 Tiếng Ả Rập</b> · ♂ nam</div><button class="id press" data-copy="p9e16044d" title="Sao chép ID giọng" aria-label="Sao chép ID giọng p9e16044d"><span>p9e16044d</span></button><div class="desc">Điềm đạm và chân thành, phát âm rõ ràng. Phù hợp cho: kể chuyện và sách nói · nhân vật và giải trí.</div></div><button class="pick press" data-pick="p9e16044d">Lồng tiếng</button></div><!--/gen--></div>
+  <div class="more" id="more"></div>
+</div>
+
+<div class="bar" id="bar"><a id="barBtn" href="#" target="_blank" rel="noopener">Mở bot</a></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<div class="sheet-bg" id="sheetBg"></div>
+<div class="sheet" id="langSheet" role="dialog" aria-label="Ngôn ngữ giọng">
+  <div class="grip"></div>
+  <h3>Ngôn ngữ giọng <small id="langHint"></small></h3>
+  <input id="langQ" type="search" placeholder="Tìm ngôn ngữ" autocomplete="off" aria-label="Tìm ngôn ngữ">
+  <div class="scroll"><div id="langList"></div></div>
+</div>
+<div class="sheet" id="sortSheet" role="dialog" aria-label="Sắp xếp">
+  <div class="grip"></div>
+  <h3>Sắp xếp</h3>
+  <div class="langs" id="sortList" style="grid-template-columns:1fr"></div>
+</div>
+
+<script>
+(() => {
+  const tg = window.Telegram && Telegram.WebApp && Telegram.WebApp.initData ? Telegram.WebApp : null;
+  if (tg) document.documentElement.classList.add("tg");
+  const APP = window.APP || { bot: "", brand: "VOCARA" };
+  const ROOT = document.documentElement.dataset.root || "../";
+  const LANG = (document.documentElement.lang || "uk").slice(0, 2);
+  const VL = document.documentElement.dataset.vlang || "";   // мовна сторінка каталогу (/voices/<мова>/): мова голосів задана
+  // у Telegram українська сторінка відкривається мовою користувача (та сама відповідність, що в боті)
+  if (tg && LANG === "uk") {
+    const c = String((tg.initDataUnsafe && tg.initDataUnsafe.user && tg.initDataUnsafe.user.language_code) || "uk").toLowerCase().split("-")[0];
+    const to = c === "uk" ? "" : ["ru", "be", "kk"].includes(c) ? "ru" : ["es", "pt", "tr", "vi"].includes(c) ? c : "en";
+    const sub = location.pathname.split("/voices/")[1] || "";
+    if (to) { location.replace(`${ROOT}${to}/voices/${sub}${location.search}${location.hash}`); return; }
+  }
+  const $ = (id) => document.getElementById(id);
+  const esc = (s) => String(s || "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+
+  // ── тексти інтерфейсу, які малює скрипт (тексти в HTML перекладає i18n/translate.py) ──
+  const T = {
+    uk: { loc: "uk-UA", pl: "slavic", title: "Голоси", all: "Усі", allLangs: "Усі мови", f: "Жіночі", m: "Чоловічі", gf: "♀ жіночий", gm: "♂ чоловічий", gfs: "♀ жін.", gms: "♂ чол.",
+          voice: ["голос", "голоси", "голосів"], lang: ["мова", "мови", "мов"], langK: "Мова", sortK: "Порядок",
+          sorts: ["★ Спершу популярні", "За іменем · А → Я", "За іменем · Я → А"], sortS: ["★ Популярні", "А → Я", "Я → А"], pop: "★ Популярні",
+          top: "Популярні", rest: "Інші мови", noLang: "Такої мови немає", hint: (n, w) => `${n} ${w} голосів`, query: (q) => ` за запитом «${q}»`,
+          empty: "Нічого не знайдено. Спробуй іншу мову, категорію або слово.", loading: "довантажую решту голосів…",
+          listen: "Послухати", speaks: (n) => `Говорить ${n} мовами`, more: ["мова", "мови", "мов"], copyT: "Скопіювати ID голосу", pick: "Озвучити",
+          openWith: (n) => `Відкрити бота з голосом ${n}`, copied: (c) => `ID ${c} скопійовано — надішли його боту`, idIs: (c) => `ID голосу: ${c}`,
+          open: "Відкрити меню", close: "Закрити меню" },
+    en: { loc: "en-US", pl: "one", title: "Voices", all: "All", allLangs: "All languages", f: "Female", m: "Male", gf: "♀ female", gm: "♂ male", gfs: "♀ fem.", gms: "♂ male",
+          voice: ["voice", "voices"], lang: ["language", "languages"], langK: "Language", sortK: "Order",
+          sorts: ["★ Popular first", "By name · A → Z", "By name · Z → A"], sortS: ["★ Popular", "A → Z", "Z → A"], pop: "★ Popular",
+          top: "Popular", rest: "Other languages", noLang: "No such language", hint: (n, w) => `${n} voice ${w}`, query: (q) => ` for “${q}”`,
+          empty: "Nothing found. Try another language, category or word.", loading: "loading the rest of the voices…",
+          listen: "Play", speaks: (n) => `Speaks ${n} languages`, more: ["language", "languages"], copyT: "Copy voice ID", pick: "Use voice",
+          openWith: (n) => `Open the bot with ${n}`, copied: (c) => `ID ${c} copied — send it to the bot`, idIs: (c) => `Voice ID: ${c}`,
+          open: "Open menu", close: "Close menu" },
+    ru: { loc: "ru-RU", pl: "slavic", title: "Голоса", all: "Все", allLangs: "Все языки", f: "Женские", m: "Мужские", gf: "♀ женский", gm: "♂ мужской", gfs: "♀ жен.", gms: "♂ муж.",
+          voice: ["голос", "голоса", "голосов"], lang: ["язык", "языка", "языков"], langK: "Язык", sortK: "Порядок",
+          sorts: ["★ Сначала популярные", "По имени · А → Я", "По имени · Я → А"], sortS: ["★ Популярные", "А → Я", "Я → А"], pop: "★ Популярные",
+          top: "Популярные", rest: "Другие языки", noLang: "Такого языка нет", hint: (n, w) => `${n} ${w} голосов`, query: (q) => ` по запросу «${q}»`,
+          empty: "Ничего не найдено. Попробуй другой язык, категорию или слово.", loading: "догружаю остальные голоса…",
+          listen: "Прослушать", speaks: (n) => `Говорит на ${n} языках`, more: ["язык", "языка", "языков"], copyT: "Скопировать ID голоса", pick: "Озвучить",
+          openWith: (n) => `Открыть бота с голосом ${n}`, copied: (c) => `ID ${c} скопирован — отправь его боту`, idIs: (c) => `ID голоса: ${c}`,
+          open: "Открыть меню", close: "Закрыть меню" },
+    es: { loc: "es-ES", pl: "one", title: "Voces", all: "Todas", allLangs: "Todos los idiomas", f: "Femeninas", m: "Masculinas", gf: "♀ femenina", gm: "♂ masculina", gfs: "♀ fem.", gms: "♂ masc.",
+          voice: ["voz", "voces"], lang: ["idioma", "idiomas"], langK: "Idioma", sortK: "Orden",
+          sorts: ["★ Populares primero", "Por nombre · A → Z", "Por nombre · Z → A"], sortS: ["★ Populares", "A → Z", "Z → A"], pop: "★ Populares",
+          top: "Populares", rest: "Otros idiomas", noLang: "No existe ese idioma", hint: (n, w) => `${n} ${w} de voces`, query: (q) => ` para «${q}»`,
+          empty: "No se encontró nada. Prueba otro idioma, categoría o palabra.", loading: "cargando el resto de las voces…",
+          listen: "Escuchar", speaks: (n) => `Habla ${n} idiomas`, more: ["idioma", "idiomas"], copyT: "Copiar el ID de la voz", pick: "Usar voz",
+          openWith: (n) => `Abrir el bot con la voz ${n}`, copied: (c) => `ID ${c} copiado: envíaselo al bot`, idIs: (c) => `ID de la voz: ${c}`,
+          open: "Abrir menú", close: "Cerrar menú" },
+    pt: { loc: "pt-BR", pl: "one", title: "Vozes", all: "Todas", allLangs: "Todos os idiomas", f: "Femininas", m: "Masculinas", gf: "♀ feminina", gm: "♂ masculina", gfs: "♀ fem.", gms: "♂ masc.",
+          voice: ["voz", "vozes"], lang: ["idioma", "idiomas"], langK: "Idioma", sortK: "Ordem",
+          sorts: ["★ Populares primeiro", "Por nome · A → Z", "Por nome · Z → A"], sortS: ["★ Populares", "A → Z", "Z → A"], pop: "★ Populares",
+          top: "Populares", rest: "Outros idiomas", noLang: "Esse idioma não existe", hint: (n, w) => `${n} ${w} de vozes`, query: (q) => ` para “${q}”`,
+          empty: "Nada encontrado. Tente outro idioma, categoria ou palavra.", loading: "carregando o restante das vozes…",
+          listen: "Ouvir", speaks: (n) => `Fala ${n} idiomas`, more: ["idioma", "idiomas"], copyT: "Copiar o ID da voz", pick: "Usar voz",
+          openWith: (n) => `Abrir o bot com a voz ${n}`, copied: (c) => `ID ${c} copiado — envie para o bot`, idIs: (c) => `ID da voz: ${c}`,
+          open: "Abrir menu", close: "Fechar menu" },
+    tr: { loc: "tr-TR", pl: "none", title: "Sesler", all: "Tümü", allLangs: "Tüm diller", f: "Kadın", m: "Erkek", gf: "♀ kadın", gm: "♂ erkek", gfs: "♀ kadın", gms: "♂ erkek",
+          voice: ["ses"], lang: ["dil"], langK: "Dil", sortK: "Sıralama",
+          sorts: ["★ Önce popüler", "Ada göre · A → Z", "Ada göre · Z → A"], sortS: ["★ Popüler", "A → Z", "Z → A"], pop: "★ Popüler",
+          top: "Popüler", rest: "Diğer diller", noLang: "Böyle bir dil yok", hint: (n, w) => `${n} ses ${w}`, query: (q) => ` · “${q}”`,
+          empty: "Hiçbir şey bulunamadı. Başka bir dil, kategori veya kelime dene.", loading: "kalan sesler yükleniyor…",
+          listen: "Dinle", speaks: (n) => `${n} dil konuşur`, more: ["dil"], copyT: "Ses kimliğini kopyala", pick: "Seslendir",
+          openWith: (n) => `Botu ${n} sesiyle aç`, copied: (c) => `${c} kimliği kopyalandı — bota gönder`, idIs: (c) => `Ses kimliği: ${c}`,
+          open: "Menüyü aç", close: "Menüyü kapat" },
+    vi: { loc: "vi-VN", pl: "none", title: "Giọng nói", all: "Tất cả", allLangs: "Mọi ngôn ngữ", f: "Nữ", m: "Nam", gf: "♀ nữ", gm: "♂ nam", gfs: "♀ nữ", gms: "♂ nam",
+          voice: ["giọng"], lang: ["ngôn ngữ"], langK: "Ngôn ngữ", sortK: "Sắp xếp",
+          sorts: ["★ Phổ biến trước", "Theo tên · A → Z", "Theo tên · Z → A"], sortS: ["★ Phổ biến", "A → Z", "Z → A"], pop: "★ Phổ biến",
+          top: "Phổ biến", rest: "Ngôn ngữ khác", noLang: "Không có ngôn ngữ này", hint: (n, w) => `${n} ${w} của giọng`, query: (q) => ` cho “${q}”`,
+          empty: "Không tìm thấy gì. Hãy thử ngôn ngữ, danh mục hoặc từ khác.", loading: "đang tải các giọng còn lại…",
+          listen: "Nghe", speaks: (n) => `Nói ${n} ngôn ngữ`, more: ["ngôn ngữ"], copyT: "Sao chép ID giọng", pick: "Lồng tiếng",
+          openWith: (n) => `Mở bot với giọng ${n}`, copied: (c) => `Đã sao chép ID ${c} — hãy gửi cho bot`, idIs: (c) => `ID giọng: ${c}`,
+          open: "Mở menu", close: "Đóng menu" },
+  };
+  const S = T[LANG] || T.uk;
+  const nf = new Intl.NumberFormat(S.loc);
+  const fmt = (n) => nf.format(n);
+  const plural = (n, f) => {
+    let i = 0;
+    if (S.pl === "slavic") { const a = Math.abs(n) % 10, b = Math.abs(n) % 100; i = a === 1 && b !== 11 ? 0 : a >= 2 && a <= 4 && (b < 12 || b > 14) ? 1 : 2; }
+    else if (S.pl === "one") i = n === 1 ? 0 : 1;
+    return f[Math.min(i, f.length - 1)];
+  };
+  const GENDER = { f: S.gf, m: S.gm };
+  if (matchMedia("(max-width: 480px)").matches) { GENDER.f = S.gfs; GENDER.m = S.gms; }
+  const SORTS = [["pop", S.sorts[0]], ["az", S.sorts[1]], ["za", S.sorts[2]]];
+  const PER = 30;
+  const COPY = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2.5"/><path d="M5 15V6.5A2.5 2.5 0 0 1 7.5 4H15"/></svg>';
+  const CHEV = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>';
+
+  // ── шапка сайту: меню на телефоні, перемикач мови сайту ─────────────────
+  const hdr = document.querySelector(".hdr"), nav = $("nav"), burger = document.querySelector(".burger");
+  const onScroll = () => hdr.classList.toggle("is-scrolled", window.scrollY > 8);
+  onScroll(); window.addEventListener("scroll", onScroll, { passive: true });
+  function setMenu(open) {
+    nav.classList.toggle("is-open", open); hdr.classList.toggle("menu-open", open);
+    burger.setAttribute("aria-expanded", String(open)); burger.setAttribute("aria-label", open ? S.close : S.open);
+  }
+  burger.addEventListener("click", () => setMenu(burger.getAttribute("aria-expanded") !== "true"));
+  nav.addEventListener("click", (e) => { if (e.target.closest("a")) setMenu(false); });
+  document.querySelectorAll("[data-lsw]").forEach((box) => {
+    const btn = box.querySelector(".lsw__btn");
+    const set = (open) => { box.classList.toggle("is-open", open); btn.setAttribute("aria-expanded", String(open)); };
+    btn.addEventListener("click", (e) => { e.stopPropagation(); set(!box.classList.contains("is-open")); });
+    document.addEventListener("click", (e) => { if (!box.contains(e.target)) set(false); });
+    box.querySelectorAll("a[data-lang]").forEach((a) => a.addEventListener("click", () => {
+      try { localStorage.setItem("vocara-lang", a.dataset.lang); } catch (err) {}
+      // вибраний голос і фільтр мови голосу переносимо на сторінку іншою мовою
+      if (location.search) a.href = a.getAttribute("href").split("?")[0] + location.search;
+    }));
+  });
+  document.querySelectorAll("[data-tg]").forEach((a) => { if (APP.bot) a.href = `https://t.me/${APP.bot}`; });
+  document.querySelectorAll("[data-brand]").forEach((el) => { el.textContent = APP.brand; });
+
+  let DATA, ALL = [], view = [], shown = 0, sel = null, TR = null;
+  const st = { q: "", model: "all", lang: VL || (LANG === "vi" || LANG === "tr" || LANG === "pt" || LANG === "es" || LANG === "en" || LANG === "ru" ? LANG : "uk"), g: "all", cat: "", sort: "pop" };
+
+  if (tg) {
+    tg.ready(); tg.expand();
+    try { tg.setHeaderColor("#000000"); tg.setBackgroundColor("#000000"); tg.setBottomBarColor && tg.setBottomBarColor("#000000"); } catch (e) {}
+  }
+  $("brand").textContent = APP.brand;
+  if (tg) document.title = `${S.title} · ${APP.brand}`;   // на сайті лишається SEO-заголовок сторінки (мовні сторінки каталогу теж)
+
+  // ── відтворення ──────────────────────────────────────────────────────────
+  const ICON = {
+    play: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.4-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z"/></svg>',
+    pause: '<svg viewBox="0 0 24 24" fill="currentColor"><rect x="6.5" y="5" width="4" height="14" rx="1.2"/><rect x="13.5" y="5" width="4" height="14" rx="1.2"/></svg>',
+    load: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M12 3a9 9 0 1 0 9 9"/></svg>',
+  };
+  const audio = new Audio(); audio.preload = "none";
+  let playing = null, raf = 0;
+  const cardOf = (code) => document.querySelector(`[data-card="${code}"]`);
+  const mmss = (s) => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, "0")}`;
+  function tick() {
+    const c = cardOf(playing);
+    if (c && audio.duration) {
+      c.style.setProperty("--p", Math.min(audio.currentTime / audio.duration, 1));
+      const t = c.querySelector(".eq time"); if (t) t.textContent = `${mmss(audio.currentTime)} / ${mmss(audio.duration)}`;
+    }
+    if (playing) raf = requestAnimationFrame(tick);
+  }
+  function setBtn(code, kind) {
+    const b = document.querySelector(`[data-play="${code}"]`); if (!b) return;
+    b.innerHTML = ICON[kind] + '<span class="ring"></span>';
+    b.classList.toggle("on", kind === "pause"); b.classList.toggle("load", kind === "load");
+  }
+  function stop() {
+    cancelAnimationFrame(raf);
+    const c = cardOf(playing);
+    if (c) { c.classList.remove("playing", "paused"); c.style.setProperty("--p", 0); }
+    if (playing) setBtn(playing, "play");
+    playing = null; audio.pause();
+  }
+  audio.addEventListener("ended", stop);
+  audio.addEventListener("playing", () => { if (playing) { setBtn(playing, "pause"); cardOf(playing)?.classList.add("playing"); cancelAnimationFrame(raf); tick(); } });
+  audio.addEventListener("error", () => { if (playing) stop(); });
+  function src(v) {
+    if (v.e === "pro") { const b = DATA.audio.pro; return b[parseInt(v.c[1], 16) % b.length] + v.c + ".mp3"; }
+    return ROOT + "voices/" + DATA.audio.neo + v.c + ".mp3";
+  }
+  function togglePlay(code) {
+    if (playing === code) return stop();
+    stop();
+    const v = ALL.find((x) => x.c === code); if (!v) return;
+    playing = code; setBtn(code, "load");
+    audio.src = src(v); audio.play().catch(() => stop());
+    tg?.HapticFeedback?.impactOccurred("light");
+  }
+
+  // ── вибір ────────────────────────────────────────────────────────────────
+  function link(code) { return `https://t.me/${APP.bot}?start=${code}`; }
+  // «Озвучити»: одразу відкриває бота з уже обраним голосом (у Telegram — закриває каталог, у браузері — нова вкладка)
+  function choose(code) {
+    const v = ALL.find((x) => x.c === code); if (!v) return;
+    sel = code; stop();
+    document.querySelectorAll(".card.sel").forEach((c) => c.classList.remove("sel"));
+    cardOf(code)?.classList.add("sel");
+    if (tg) {
+      tg.HapticFeedback?.notificationOccurred("success");
+      tg.openTelegramLink(link(code)); setTimeout(() => tg.close(), 150);
+    } else {
+      $("barBtn").textContent = S.openWith(v.n); $("barBtn").href = link(code); $("bar").classList.add("on");
+      window.open(link(code), "_blank", "noopener");
+    }
+  }
+  // копіювання ID голосу: його можна просто надіслати боту повідомленням
+  let toastT;
+  function toast(msg) { const t = $("toast"); t.textContent = msg; t.classList.add("on"); clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove("on"), 2200); }
+  async function copyId(code, el) {
+    let ok = false;
+    try { await navigator.clipboard.writeText(code); ok = true; } catch (e) {
+      const ta = document.createElement("textarea"); ta.value = code; ta.style.cssText = "position:fixed;opacity:0"; document.body.appendChild(ta); ta.select();
+      try { ok = document.execCommand("copy"); } catch (e2) {} ta.remove();
+    }
+    tg?.HapticFeedback?.impactOccurred("light");
+    toast(ok ? S.copied(code) : S.idIs(code));
+    if (ok && el) { el.classList.add("ok"); setTimeout(() => el.classList.remove("ok"), 1500); }
+  }
+
+  // ── переклад даних каталогу: назви мов — з браузера, характеристики й описи — зі словника voices/i18n/<мова>.json ──
+  let DN = null;
+  try { if (LANG !== "uk") DN = new Intl.DisplayNames([S.loc], { type: "language" }); } catch (e) {}
+  const langNames = {};
+  const L = (l) => {
+    const base = DATA.langs[l] || ["🌐", l];
+    if (!DN) return base;
+    if (!langNames[l]) { let n = null; try { n = DN.of(l); } catch (e) {} langNames[l] = n && n !== l ? n.charAt(0).toLocaleUpperCase(S.loc) + n.slice(1) : base[1]; }
+    return [base[0], langNames[l]];
+  };
+  const tagOf = (v) => (TR && TR.t[v.t]) || v.t;
+  function descOf(v) {
+    if (!TR) return v.d;
+    if (v._d) return v._d;
+    let s = v.d, end = "";
+    if (s.endsWith(".")) { s = s.slice(0, -1); end = "."; }
+    return (v._d = s.split(/(\. |, | · |: )/).map((p, i) => (i % 2 ? p : TR.f[p] || p)).join("") + end);
+  }
+  const catName = (i) => (TR && TR.cats && TR.cats[i]) || DATA.cats[i];
+
+  // ── дані й фільтри ───────────────────────────────────────────────────────
+  const rate = (v) => DATA.models[v.e]?.rate || 1;
+  const base = (skip) => { const q = st.q.trim().toLowerCase(); return ALL.filter((v) =>
+      (skip === "model" || st.model === "all" || v.e === st.model) &&
+      (skip === "lang" || q || st.lang === "all" || v.l === st.lang) &&
+      (skip === "g" || st.g === "all" || v.g === st.g) &&
+      (skip === "cat" || !st.cat || (st.cat === "pop" ? v.P : v.k.includes(+st.cat))) &&
+      (!q || v.c === q || v.n.toLowerCase().includes(q) || v.t.toLowerCase().includes(q) || v.d.toLowerCase().includes(q) ||
+        (TR && (tagOf(v).toLowerCase().includes(q) || descOf(v).toLowerCase().includes(q))))); };
+
+  function compute() {
+    const v = base();
+    const byName = (a, b) => a.n.localeCompare(b.n, S.loc);
+    if (st.sort === "az") v.sort(byName);
+    else if (st.sort === "za") v.sort((a, b) => byName(b, a));
+    else v.sort((a, b) => (b.P - a.P) || (b.p - a.p) || byName(a, b));
+    return v;
+  }
+  const countText = (n) => `${fmt(n)} ${plural(n, S.voice)}`;
+  function filter(soft) {
+    const nv = compute();
+    // «м'яке» оновлення (довантажились дані): якщо вже показані картки не змінились — список не перемальовуємо
+    if (soft && shown && nv.slice(0, Math.min(shown, view.length)).every((x, i) => view[i] && x.c === view[i].c) && nv.length >= Math.min(shown, view.length)) {
+      view = nv;
+      $("count").textContent = countText(view.length);
+      return;
+    }
+    view = nv;
+    shown = 0; $("list").innerHTML = ""; more();
+    const q = st.q.trim();
+    $("count").textContent = view.length ? countText(view.length) + (q ? S.query(q) : "") : "";
+    if (!view.length) $("list").innerHTML = `<div class="empty">${S.empty}</div>`;
+    window.scrollTo({ top: Math.min(window.scrollY, $("list").offsetTop - 260), behavior: "auto" });
+  }
+
+  const EQ = Array.from({ length: 26 }, (_, i) => `<i style="--h:${(0.35 + 0.65 * Math.abs(Math.sin(i * 1.7))).toFixed(2)};--d:${((i * 0.137) % 1).toFixed(2)}"></i>`).join("");
+  function card(v, i) {
+    const r = rate(v), l = L(v.l);
+    const extra = v.e === "pro" ? ` · <span class="plus" title="${esc(S.speaks(DATA.pro_langs))}">+${DATA.pro_langs - 1}<span class="w"> ${plural(DATA.pro_langs - 1, S.more)}</span></span>` : "";
+    return `<div class="card glow reveal${v.c === sel ? " sel" : ""}" data-card="${v.c}" style="--i:${i % PER}">
+      <button class="play sheen press" data-play="${v.c}" aria-label="${esc(S.listen)} ${esc(v.n)}">${ICON.play}<span class="ring"></span></button>
+      <div class="meta">
+        <div class="name"><span class="t">${esc(v.n)}</span>${r > 1 ? ' <span class="badge">PRO</span>' : ""}${v.P ? ' <span class="badge star">★</span>' : ""}</div>
+        <div class="tag">${esc(tagOf(v))}</div>
+        <div class="sub"><b>${l[0]} ${esc(l[1])}</b> · ${GENDER[v.g] || ""}${extra}</div>
+        <button class="id press" data-copy="${v.c}" title="${esc(S.copyT)}" aria-label="${esc(S.copyT)} ${v.c}">${COPY}<span>${v.c}</span></button>
+        <div class="desc">${esc(descOf(v))}</div>
+        <div class="eq" aria-hidden="true">${EQ}<time>0:00</time></div>
+      </div>
+      <button class="pick press" data-pick="${v.c}">${esc(S.pick)}</button>
+      <div class="bar-p"><i></i></div>
+    </div>`;
+  }
+  function more() {
+    if (shown >= view.length) return;
+    $("list").insertAdjacentHTML("beforeend", view.slice(shown, shown + PER).map((v, i) => card(v, i)).join(""));
+    shown += PER;
+    document.querySelectorAll(".reveal:not(.in):not(.obs)").forEach((el) => { el.classList.add("obs"); io.observe(el); });
+    if (playing && cardOf(playing)) { cardOf(playing).classList.add("playing"); setBtn(playing, "pause"); }
+  }
+  const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }), { rootMargin: "0px 0px -4% 0px" });
+  new IntersectionObserver((e) => e[0].isIntersecting && more(), { rootMargin: "700px" }).observe($("more"));
+  $("list").addEventListener("pointermove", (e) => {
+    const c = e.target.closest(".glow"); if (!c) return;
+    const r = c.getBoundingClientRect(); c.style.setProperty("--mx", `${e.clientX - r.left}px`); c.style.setProperty("--my", `${e.clientY - r.top}px`);
+  });
+  $("list").addEventListener("click", (e) => {
+    const p = e.target.closest("[data-play]"); if (p) return togglePlay(p.dataset.play);
+    const c = e.target.closest("[data-copy]"); if (c) return copyId(c.dataset.copy, c);
+    const k = e.target.closest("[data-pick]"); if (k) choose(k.dataset.pick);
+  });
+
+  // ── панель ───────────────────────────────────────────────────────────────
+  function seg(el, items, cur, attr) {
+    el.innerHTML = '<span class="thumb"></span>' + items.map(([k, l, x, ic]) => `<button data-${attr}="${k}" aria-pressed="${cur === k}"${ic ? ` aria-label="${esc(l)}"` : ""}>${ic ? `<span class="ic">${ic}</span><span class="tx">${esc(l)}</span>` : esc(l)}${x ? `<small>${x}</small>` : ""}</button>`).join("");
+    requestAnimationFrame(() => { const b = el.querySelector('[aria-pressed="true"]'), t = el.querySelector(".thumb"); if (b) { t.style.width = b.offsetWidth + "px"; t.style.transform = `translateX(${b.offsetLeft}px)`; } });
+  }
+  function renderControls() {
+    const m = DATA.models;
+    seg($("models"), [["all", S.all, ""], ["neo", m.neo.name.split(" ").pop(), ""], ["pro", m.pro.name.split(" ").pop(), `×${String(m.pro.rate).replace(".", LANG === "en" ? "." : ",")}`]], st.model, "model");
+    seg($("gender"), [["all", S.all, ""], ["f", S.f, "", "♀"], ["m", S.m, "", "♂"]], st.g, "g");
+    const cl = {}; base("lang").forEach((v) => cl[v.l] = (cl[v.l] || 0) + 1);
+    const allN = Object.values(cl).reduce((a, b) => a + b, 0);
+    const cur = st.lang === "all" ? ["🌐", S.allLangs] : L(st.lang);
+    $("langBtn").innerHTML = `<span class="lbl"><span class="k">${esc(S.langK)}</span>${cur[0]} ${esc(cur[1])} <span class="n">${fmt(st.lang === "all" ? allN : cl[st.lang] || 0)}</span></span>${CHEV}`;
+    $("sortBtn").innerHTML = `<span class="lbl"><span class="k">${esc(S.sortK)}</span>${esc({ pop: S.sortS[0], az: S.sortS[1], za: S.sortS[2] }[st.sort])}</span>${CHEV}`;
+    const cc = {}; let pop = 0; const pool = base("cat");
+    pool.forEach((v) => { if (v.P) pop++; v.k.forEach((k) => cc[k] = (cc[k] || 0) + 1); });
+    $("cats").innerHTML = [["", S.all, pool.length], ["pop", S.pop, pop], ...DATA.cats.map((c, i) => [String(i), catName(i), cc[i] || 0])]
+      .filter(([k, , n]) => k === "" || n > 0 || st.cat === k)
+      .map(([k, l, n]) => `<button class="cat press" data-cat="${k}" aria-pressed="${st.cat === k}">${esc(l)}<span class="n">${fmt(n)}</span></button>`).join("");
+    const s = DATA.stats;
+    const nv = s.bot_voices || ALL.length;       // те саме число, що в боті й на лендингу
+    document.querySelectorAll("[data-statline]").forEach((el) => {
+      el.innerHTML = `<b>${fmt(nv)}</b> ${plural(nv, S.voice)} · <b>${s.langs}</b> ${plural(s.langs, S.lang)}`;
+    });
+    renderLangs(cl, allN);
+  }
+  let langCounts = {}, langAll = 0;
+  function renderLangs(cl, allN) {
+    if (cl) { langCounts = cl; langAll = allN; }
+    const q = $("langQ").value.trim().toLowerCase();
+    const codes = Object.keys(langCounts).filter((l) => !q || L(l)[1].toLowerCase().includes(q) || (DATA.langs[l] || [])[1]?.toLowerCase().includes(q) || l === q);
+    const order = (a, b) => (DATA.first.indexOf(a) + 1 || 99) - (DATA.first.indexOf(b) + 1 || 99) || langCounts[b] - langCounts[a];
+    const btn = (l, f, nm, n) => `<button class="lang" data-lang="${l}" aria-pressed="${st.lang === l}"><span class="f">${f}</span><span class="nm">${esc(nm)}</span><span class="n">${fmt(n)}</span></button>`;
+    const first = [LANG, ...DATA.first.filter((l) => l !== LANG)];
+    const top = codes.filter((l) => first.includes(l)).sort((a, b) => first.indexOf(a) - first.indexOf(b) || order(a, b)),
+      rest = codes.filter((l) => !first.includes(l)).sort((a, b) => langCounts[b] - langCounts[a]);
+    $("langList").innerHTML = (q ? "" : `<div class="langs">${btn("all", "🌐", S.allLangs, langAll)}</div>`) +
+      (top.length ? `<div class="sec">${esc(S.top)}</div><div class="langs">${top.map((l) => btn(l, ...L(l), langCounts[l])).join("")}</div>` : "") +
+      (rest.length ? `<div class="sec">${esc(S.rest)}</div><div class="langs">${rest.map((l) => btn(l, ...L(l), langCounts[l])).join("")}</div>` : "") +
+      (!codes.length ? `<div class="empty">${esc(S.noLang)}</div>` : "");
+    const n = Object.keys(langCounts).length;
+    $("langHint").textContent = S.hint(n, plural(n, S.lang));
+    $("sortList").innerHTML = SORTS.map(([k, l]) => `<button class="lang" data-sort="${k}" aria-pressed="${st.sort === k}"><span class="nm">${esc(l)}</span></button>`).join("");
+  }
+  function sheet(id, on) {
+    ["langSheet", "sortSheet"].forEach((s) => $(s).classList.toggle("on", on && s === id));
+    $("sheetBg").classList.toggle("on", !!on);
+    $("langBtn").setAttribute("aria-expanded", on && id === "langSheet"); $("sortBtn").setAttribute("aria-expanded", on && id === "sortSheet");
+    if (on && id === "langSheet" && !("ontouchstart" in window)) setTimeout(() => $("langQ").focus(), 250);
+  }
+  function apply() { stop(); renderControls(); filter(); tg?.HapticFeedback?.selectionChanged(); }
+
+  $("langBtn").onclick = () => { $("langQ").value = ""; renderLangs(); sheet("langSheet", true); };
+  $("sortBtn").onclick = () => sheet("sortSheet", true);
+  $("sheetBg").onclick = () => sheet(null, false);
+  $("langQ").addEventListener("input", () => renderLangs());
+  document.addEventListener("keydown", (e) => { if (e.key !== "Escape") return; sheet(null, false); setMenu(false); });
+  document.addEventListener("click", (e) => {
+    const t = e.target.closest("[data-model],[data-g],[data-cat],.lang[data-lang],[data-sort]"); if (!t) return;
+    const d = t.dataset;
+    if (d.model != null) { st.model = d.model; if (!base().length) st.lang = "all"; }
+    else if (d.g != null) st.g = d.g;
+    else if (d.cat != null) st.cat = st.cat === d.cat ? "" : d.cat;
+    else if (d.lang != null) { st.lang = d.lang; if (st.q) { st.q = ""; $("q").value = ""; $("searchBox").classList.remove("has"); } sheet(null, false); }
+    else if (d.sort != null) { st.sort = d.sort; sheet(null, false); }
+    if (st.cat && !base().length) st.cat = "";
+    apply();
+  });
+  let t; $("q").addEventListener("input", (e) => { st.q = e.target.value; $("searchBox").classList.toggle("has", !!st.q); clearTimeout(t); t = setTimeout(() => { renderControls(); filter(); }, 160); });
+  $("clear").onclick = () => { st.q = ""; $("q").value = ""; $("searchBox").classList.remove("has"); renderControls(); filter(); };
+  window.addEventListener("resize", () => DATA && renderControls());
+
+  // ?v=<код> — підсвітити поточний голос; ?lang=xx — стартова мова голосів
+  const P = new URLSearchParams(location.search);
+  const tr = LANG === "uk" ? Promise.resolve(null) : fetch(`${ROOT}voices/i18n/${LANG}.json`).then((r) => (r.ok ? r.json() : null)).catch(() => null);
+  Promise.all([fetch(`${ROOT}voices/voices.json`).then((r) => r.json()), tr]).then(([d, dict]) => {
+    DATA = d; ALL = d.voices; TR = dict;
+    const cur = P.get("v") && ALL.find((x) => x.c === P.get("v"));
+    if (P.get("lang") && d.langs[P.get("lang")]) st.lang = P.get("lang"); else if (cur) st.lang = cur.l;
+    if (cur) { sel = cur.c; st.model = "all"; }
+    if (!VL && !ALL.some((v) => v.l === st.lang)) st.lang = "all";
+    renderControls();
+    if (!VL || ALL.some((v) => v.l === VL)) filter();   // мовна сторінка без голосів у першій порції — лишаємо статичний список до Pro
+    if (d.more) {
+      $("countR").textContent = S.loading;
+      // Pro-голоси (великий файл) — після показу сторінки, у вільну хвилину; на мовній сторінці — одразу
+      const idle = (fn) => (VL ? fn() : document.readyState === "complete" ? (window.requestIdleCallback || setTimeout)(fn, { timeout: 1500 })
+        : window.addEventListener("load", () => (window.requestIdleCallback || setTimeout)(fn, { timeout: 1500 }), { once: true }));
+      idle(() => fetch(`${ROOT}voices/${d.more}`).then((r) => r.json()).then((m) => {
+        const K = m.keys;
+        ALL = ALL.concat(m.rows.map((row) => { const o = { e: "pro" }; K.forEach((k, i) => o[k] = row[i]); return o; }));
+        $("countR").textContent = "";
+        const y = window.scrollY, keep = shown; renderControls(); filter(true);
+        while (shown < Math.min(keep, view.length)) more(); window.scrollTo(0, y);
+        if (P.get("v") && !sel) { const c2 = ALL.find((x) => x.c === P.get("v")); if (c2) sel = c2.c; }
+      }).catch(() => { $("countR").textContent = ""; }));
+    }
+  });
+})();
+</script>
+</body>
+</html>

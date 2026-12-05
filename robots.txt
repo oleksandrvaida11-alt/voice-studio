@@ -1,0 +1,5 @@
+# Усім пошуковикам і ШІ-краулерам відкрито все.
+User-agent: *
+Allow: /
+
+Sitemap: https://vocarapro.com/sitemap.xml
