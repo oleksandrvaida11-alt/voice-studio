@@ -1,6 +1,6 @@
 # VOCARA
 
-> VOCARA is a text to speech service: the Telegram bot @vocara_ai_bot (send text, get an MP3 in seconds), a catalog of 18,000+ AI voices in 95 languages and a REST API + MCP server for apps and AI agents. Neo model: 1 credit per character, each voice speaks its own language, dialogues with up to 15 roles. Pro model: 1.5 credits per character, every voice speaks 94 languages, emotion tags. 3,000 free credits on start, credits are valid for 30 days, one-time packs from $4, no subscription. Balance and API key live in the Telegram bot.
+> VOCARA is a text to speech service: the Telegram bot @vocara_ai_bot (send text, get an MP3 in seconds), a catalog of 18,000+ AI voices in 95 languages and a REST API + MCP server for apps and AI agents. Neo model: 1 credit per character, each voice speaks its own language, dialogues with up to 15 roles. Pro model: 1.5 credits per character, every voice speaks 94 languages, emotion tags. 5,000 free welcome credits in the bot (valid for 30 days), paid credits never expire, one-time packs from $4 or any custom amount, no subscription. Balance and API key live in the Telegram bot. The API is paid-only: the key is issued after the first top-up, and only paid and referral credits can be spent through the API.
 
 The site is available in Ukrainian (root), English, Russian, Spanish, Portuguese (Brazil), Turkish and Vietnamese. The API reference below is in Ukrainian; the same page in English: https://vocarapro.com/en/api/
 
@@ -16,23 +16,23 @@ The site is available in Ukrainian (root), English, Russian, Spanish, Portuguese
 
 ---
 
-> VOCARA — сервіс озвучки тексту: Telegram-бот @vocara_ai_bot, каталог голосів і REST API для програм та ШІ-агентів. Моделі Neo (1 кредит за символ, сотні голосів, кожен своєю мовою, діалоги до 15 ролей) і Pro (1,5 кредиту за символ, кожен голос говорить 94 мовами, теги емоцій). Баланс і ключ API — у Telegram-боті.
+> VOCARA — сервіс озвучки тексту: Telegram-бот @vocara_ai_bot, каталог голосів і REST API для програм та ШІ-агентів. Моделі Neo (1 кредит за символ, сотні голосів, кожен своєю мовою, діалоги до 15 ролей) і Pro (1,5 кредиту за символ, кожен голос говорить 94 мовами, теги емоцій). Баланс і ключ API — у Telegram-боті. API працює лише на платному тарифі: ключ — після першого поповнення, через API витрачаються тільки оплачені й реферальні кредити, вітальні — лише в боті.
 
 ## API (v1, бета)
 
 - Документація: https://vocarapro.com/api/
-- Ключ: у боті @vocara_ai_bot → меню «🔑 API» → «Створити ключ». Бот показує ключ (vk_live_…) і базову адресу API.
+- Ключ: поповнити баланс у боті @vocara_ai_bot («💳 Баланс», пакет або своя сума), далі меню «🔑 API» → «Створити ключ». Без оплати ключ не видається (`403 paid_plan_required`). Бот показує ключ (vk_live_…) і базову адресу API.
 - Авторизація: заголовок `Authorization: Bearer $VOCARA_API_KEY`. База: `$VOCARA_API_BASE/v1`.
-- `GET /v1/me` — баланс, тарифи, ліміти й назва ключа.
+- `GET /v1/me` — `balance` (увесь баланс), `api_balance` (скільки можна витратити через API), `paid`, тарифи, ліміти й назва ключа.
 - `GET /v1/voices?model=neo|pro&lang=uk&gender=m|f&q=…&limit=50&cursor=…` — каталог (`data`, `total`, `next_cursor`); `lang` — рідна мова голосу; голос задається кодом (`v…` — Neo, `p…` — Pro); `preview_url` може бути null.
-- `POST /v1/estimate {text, voice}` або `{script, roles}` — ціна до запуску (`cost`, `balance_after`, `enough`), безкоштовно.
+- `POST /v1/estimate {text, voice}` або `{script, roles}` — ціна до запуску (`cost`, `balance_after`, `enough` — від `api_balance`), безкоштовно. Заголовок `X-Balance` теж показує `api_balance`.
 - `POST /v1/speech {text, voice, speed?, language?, stability?, similarity?, wait?, callback_url?}` — озвучка; типово (`wait: false`) повертає задачу `202`; з `wait: true` чекає до 120 с і повертає `audio/mpeg`, інакше теж `202`.
 - `POST /v1/dialogues {script: "Ім'я: репліка\n…", roles: {Ім'я: код}}` — діалог до 15 ролей (лише Neo), пауза `{пауза: 1}`.
 - `GET /v1/jobs/{id}` — стан (`queued|processing|done|failed`), `audio_url` з токеном (24 год, без ключа), `error {code: maintenance|synthesis_failed, message}`; при збої кредити повертаються, `cost: 0`.
 - `GET /v1/jobs/{id}/audio` — MP3 з ключем (`409 job_not_ready`, поки не готово); `GET /v1/jobs` — задачі ключа за 30 днів.
 - `Idempotency-Key` на POST: повтор за 24 год повертає ту саму задачу (`200`, `Idempotent-Replayed: true`).
 - Вебхук: `callback_url` (https) → POST з `X-Vocara-Signature: sha256=<hex HMAC-SHA256 тіла>`, секрет = hex(HMAC-SHA256(ключ_API, "webhook")).
-- Помилки: `{"error": {"code", "message", "request_id"}}` (у 402 ще `need`, `balance`); 400 invalid_request, 401 invalid_api_key, 402 insufficient_credits, 404 voice_not_found|job_not_found|not_found, 409 model_mismatch|job_not_ready, 413 text_too_long, 429 rate_limited, 503 maintenance, 500 internal_error.
+- Помилки: `{"error": {"code", "message", "request_id"}}` (у 402 ще `need`, `balance` — доступно через API, `total_balance` — увесь баланс); 400 invalid_request, 401 invalid_api_key, 402 insufficient_credits, 403 paid_plan_required, 404 voice_not_found|job_not_found|not_found, 409 model_mismatch|job_not_ready, 413 text_too_long, 429 rate_limited, 503 maintenance, 500 internal_error.
 - Ліміти: 60 запитів/хв, 3 задачі одночасно, 100 000 символів за запит, файли — 24 год.
 
 ## MCP для агентів
