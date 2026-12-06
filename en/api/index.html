@@ -267,11 +267,11 @@ curl "$VOCARA_API_BASE/v1/speech" …</pre>
 <pre data-pane="claude" data-lang="sh"><code># Terminal: a server for all your projects (scope user)
 claude mcp add --transport stdio --scope user \
   --env VOCARA_API_KEY=vk_live_… --env VOCARA_API_BASE=… \
-  vocara -- npx -y vocara-mcp</code></pre>
+  vocara -- npx -y https://vocarapro.com/api/vocara-mcp.tgz</code></pre>
 <pre data-pane="codex" data-lang="toml" hidden><code># ~/.codex/config.toml
 [mcp_servers.vocara]
 command = "npx"
-args = ["-y", "vocara-mcp"]
+args = ["-y", "https://vocarapro.com/api/vocara-mcp.tgz"]
 env_vars = ["VOCARA_API_KEY", "VOCARA_API_BASE"]  # taken from your environment</code></pre>
 <pre data-pane="cursor" data-lang="json" hidden><code>// ~/.cursor/mcp.json
 {
@@ -279,7 +279,7 @@ env_vars = ["VOCARA_API_KEY", "VOCARA_API_BASE"]  # taken from your environment<
     "vocara": {
       "type": "stdio",
       "command": "npx",
-      "args": ["-y", "vocara-mcp"],
+      "args": ["-y", "https://vocarapro.com/api/vocara-mcp.tgz"],
       "env": { "VOCARA_API_KEY": "vk_live_…", "VOCARA_API_BASE": "…" }
     }
   }
@@ -288,26 +288,26 @@ env_vars = ["VOCARA_API_KEY", "VOCARA_API_BASE"]  # taken from your environment<
 mcp_servers:
   vocara:
     command: "npx"
-    args: ["-y", "vocara-mcp"]
+    args: ["-y", "https://vocarapro.com/api/vocara-mcp.tgz"]
     env:
       VOCARA_API_KEY: "vk_live_…"
       VOCARA_API_BASE: "…"</code></pre>
 <pre data-pane="openclaw" data-lang="sh" hidden><code># writes to ~/.openclaw/openclaw.json → mcp.servers.vocara
 openclaw mcp set vocara '{
   "command": "npx",
-  "args": ["-y", "vocara-mcp"],
+  "args": ["-y", "https://vocarapro.com/api/vocara-mcp.tgz"],
   "env": { "VOCARA_API_KEY": "vk_live_…", "VOCARA_API_BASE": "…" }
 }'</code></pre>
 <pre data-pane="gemini" data-lang="sh" hidden><code># ~/.gemini/settings.json → mcpServers (scope user)
 gemini mcp add -s user \
   -e VOCARA_API_KEY=vk_live_… -e VOCARA_API_BASE=… \
-  vocara npx -y vocara-mcp</code></pre>
+  vocara npx -y https://vocarapro.com/api/vocara-mcp.tgz</code></pre>
 <pre data-pane="json" data-lang="json" hidden><code>// Claude Desktop, Windsurf, Cline, Copilot CLI and others with mcpServers
 {
   "mcpServers": {
     "vocara": {
       "command": "npx",
-      "args": ["-y", "vocara-mcp"],
+      "args": ["-y", "https://vocarapro.com/api/vocara-mcp.tgz"],
       "env": { "VOCARA_API_KEY": "vk_live_…", "VOCARA_API_BASE": "…" }
     }
   }

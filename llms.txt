@@ -37,9 +37,9 @@ The site is available in Ukrainian (root), English, Russian, Spanish, Portuguese
 
 ## MCP для агентів
 
-- Сервер: `npx -y vocara-mcp`, змінні `VOCARA_API_KEY`, `VOCARA_API_BASE`, необов'язково `VOCARA_OUTPUT_DIR`.
+- Сервер: `npx -y https://vocarapro.com/api/vocara-mcp.tgz`, змінні `VOCARA_API_KEY`, `VOCARA_API_BASE`, необов'язково `VOCARA_OUTPUT_DIR`.
 - Інструменти: `list_voices`, `estimate`, `speak`, `dialogue`, `balance`; `speak` і `dialogue` зберігають MP3 (параметр `filename`) і самі дочікуються довгих задач.
-- Claude Code: `claude mcp add --transport stdio --scope user --env VOCARA_API_KEY=… --env VOCARA_API_BASE=… vocara -- npx -y vocara-mcp`
+- Claude Code: `claude mcp add --transport stdio --scope user --env VOCARA_API_KEY=… --env VOCARA_API_BASE=… vocara -- npx -y https://vocarapro.com/api/vocara-mcp.tgz`
 
 ## Інше
 
