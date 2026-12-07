@@ -246,6 +246,7 @@ curl "$VOCARA_API_BASE/v1/speech" …</pre>
             <li><code>estimate</code><b>Fiyatı hesapla</b><span>Başlamadan önce, ücretsiz.</span></li>
             <li><code>speak</code><b>Metni seslendir</b><span>Neo ya da Pro, tempo, dil, ses ayarları, dosya adı.</span></li>
             <li><code>dialogue</code><b>Diyalog oluştur</b><span>15 role kadar, replikler arasında duraklamalar; uzun olanları kendisi bekler.</span></li>
+            <li><code>generate_image</code><b>Görsel oluştur</b><span>Açıklamadan PNG, 1:1, 9:16 ve 16:9 biçimleri.</span></li>
             <li><code>balance</code><b>Bakiyeyi kontrol et</b><span>Kaç kredi kaldığını.</span></li>
           </ul>
           <p class="prompt"><small>Ajanına şunu söylemeyi dene</small>“README bölümünü Türkçe, erkek sesiyle seslendir; önce fiyatı göster.”</p>
@@ -328,7 +329,7 @@ gemini mcp add -s user \
       </header>
       <div class="ref">
         <nav class="ref__nav" aria-label="Kılavuz bölümleri">
-          <b>Temeller</b> <a href="#auth">Yetkilendirme</a> <a href="#base">Temel URL ve biçimler</a> <a href="#models-api">Modeller ve fiyatlar</a> <b>Uç noktalar</b> <a href="#me"><span class="m m--get">GET</span>/me</a> <a href="#voices"><span class="m m--get">GET</span>/voices</a> <a href="#estimate"><span class="m m--post">POST</span>/estimate</a> <a href="#speech"><span class="m m--post">POST</span>/speech</a> <a href="#dialogues"><span class="m m--post">POST</span>/dialogues</a> <a href="#jobs"><span class="m m--get">GET</span>/jobs</a> <b>Güvenilirlik</b> <a href="#webhooks">Webhook’lar</a> <a href="#errors">Hatalar</a> <a href="#limits">Limitler</a> <a href="#security">Anahtar güvenliği</a>
+          <b>Temeller</b> <a href="#auth">Yetkilendirme</a> <a href="#base">Temel URL ve biçimler</a> <a href="#models-api">Modeller ve fiyatlar</a> <b>Uç noktalar</b> <a href="#me"><span class="m m--get">GET</span>/me</a> <a href="#voices"><span class="m m--get">GET</span>/voices</a> <a href="#estimate"><span class="m m--post">POST</span>/estimate</a> <a href="#speech"><span class="m m--post">POST</span>/speech</a> <a href="#dialogues"><span class="m m--post">POST</span>/dialogues</a> <a href="#images"><span class="m m--post">POST</span>/images</a> <a href="#jobs"><span class="m m--get">GET</span>/jobs</a> <b>Güvenilirlik</b> <a href="#webhooks">Webhook’lar</a> <a href="#errors">Hatalar</a> <a href="#limits">Limitler</a> <a href="#security">Anahtar güvenliği</a>
         </nav>
 
         <div class="ref__body">
@@ -453,6 +454,18 @@ gemini mcp add -s user \
 }</code></pre></div>
           </article>
 
+          <article class="ep" id="images">
+            <h3>Görseller</h3>
+            <span class="route"><span class="m m--post">POST</span>/v1/images</span>
+            <p>Metin açıklamasından görsel: herhangi bir dilde en fazla 2.000 karakter, biçim <code>1:1</code>, <code>9:16</code> veya <code>16:9</code>. Fiyat görsel başına 1.500 kredi, botla aynı. <code>"wait": true</code> ile yanıt doğrudan PNG olur (genellikle 30–60 saniye); aksi halde <code>image_url</code> içeren bir iş alırsın.</p>
+            <div class="code code--sm"><pre data-lang="json"><code>{
+  "prompt": "Gece şehri önünde uzay giysili bir kedi, neon",
+  "aspect_ratio": "16:9",
+  "wait": true
+}</code></pre></div>
+            <p>Aynı anda bir görsel ve günde en fazla 20. Bot kullanıcılarının önceliği var: oluşturma meşgulse yanıt <code>Retry-After</code> ile <code>429 image_busy</code> olur ve kredi düşülmez. Açıklama kurallara aykırıysa <code>422 content_rejected</code> alırsın ve krediler iade edilir.</p>
+          </article>
+
           <article class="ep" id="jobs">
             <h3>İşler</h3>
             <span class="route"><span class="m m--get">GET</span>/v1/jobs/{id}</span>
@@ -507,6 +520,8 @@ def is_valid(body: bytes, header: str, api_key: str) -> bool:
                 <tr><td><code>404 voice_not_found</code></td><td>Böyle bir ses yok — kodu katalogda kontrol et. Benzerleri: <code>job_not_found</code>, <code>not_found</code> (böyle bir adres yok).</td></tr>
                 <tr><td><code>409 model_mismatch</code></td><td>Neo sesi için Pro parametreleri ya da Pro sesiyle diyalog.</td></tr>
                 <tr><td><code>409 job_not_ready</code></td><td>İşin sesi henüz hazır değil — <code>done</code> durumunu bekle.</td></tr>
+                <tr><td><code>422 content_rejected</code></td><td>Görseller: açıklama kurallara aykırı — değiştir; krediler iade edildi.</td></tr>
+                <tr><td><code>429 image_busy</code></td><td>Görsel oluşturma meşgul — <code>Retry-After</code> sonrası tekrar dene; kredi düşülmedi.</td></tr>
                 <tr><td><code>413 text_too_long</code></td><td>100.000 karakterden fazla — metni böl.</td></tr>
                 <tr><td><code>429 rate_limited</code></td><td>Çok fazla istek — <code>Retry-After</code> saniye bekle.</td></tr>
                 <tr><td><code>503 maintenance</code></td><td>Kısa bakım — <code>Retry-After</code> sonrasında tekrar dene; krediler düşülmedi ya da zaten iade edildi.</td></tr>
@@ -517,7 +532,7 @@ def is_valid(body: bytes, header: str, api_key: str) -> bool:
 
           <article class="ep" id="limits">
             <h3>Limitler</h3>
-            <p>Anahtar başına dakikada 60 istek, aynı anda 3 iş, istek başına 100.000 karakter, dosyalar 24 saat, iş geçmişi 30 gün saklanır. Her yanıt <code>X-RateLimit-Limit</code>, <code>X-RateLimit-Remaining</code> ve <code>X-RateLimit-Reset</code> başlıklarını taşır. Daha fazlası mı lazım? Destek ekibine yaz.</p>
+            <p>Anahtar başına dakikada 60 istek, aynı anda 3 iş, istek başına 100.000 karakter, görseller: aynı anda bir tane ve günde en fazla 20, dosyalar 24 saat, iş geçmişi 30 gün saklanır. Her yanıt <code>X-RateLimit-Limit</code>, <code>X-RateLimit-Remaining</code> ve <code>X-RateLimit-Reset</code> başlıklarını taşır. Daha fazlası mı lazım? Destek ekibine yaz.</p>
           </article>
 
           <article class="ep" id="security">

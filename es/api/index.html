@@ -246,6 +246,7 @@ curl "$VOCARA_API_BASE/v1/speech" …</pre>
             <li><code>estimate</code><b>Calcular el precio</b><span>Antes de empezar, gratis.</span></li>
             <li><code>speak</code><b>Locutar texto</b><span>Neo o Pro, ritmo, idioma, ajustes de voz, nombre de archivo.</span></li>
             <li><code>dialogue</code><b>Montar un diálogo</b><span>Hasta 15 roles, pausas entre réplicas; si es largo, espera él solo.</span></li>
+            <li><code>generate_image</code><b>Crear una imagen</b><span>Un PNG a partir de una descripción, formatos 1:1, 9:16 y 16:9.</span></li>
             <li><code>balance</code><b>Consultar el saldo</b><span>Cuántos créditos quedan.</span></li>
           </ul>
           <p class="prompt"><small>Prueba a decirle a tu agente</small>«Locuta la sección del README en español con voz masculina, pero primero muéstrame el precio».</p>
@@ -328,7 +329,7 @@ gemini mcp add -s user \
       </header>
       <div class="ref">
         <nav class="ref__nav" aria-label="Secciones de la referencia">
-          <b>Fundamentos</b> <a href="#auth">Autorización</a> <a href="#base">URL base y formatos</a> <a href="#models-api">Modelos y precios</a> <b>Endpoints</b> <a href="#me"><span class="m m--get">GET</span>/me</a> <a href="#voices"><span class="m m--get">GET</span>/voices</a> <a href="#estimate"><span class="m m--post">POST</span>/estimate</a> <a href="#speech"><span class="m m--post">POST</span>/speech</a> <a href="#dialogues"><span class="m m--post">POST</span>/dialogues</a> <a href="#jobs"><span class="m m--get">GET</span>/jobs</a> <b>Fiabilidad</b> <a href="#webhooks">Webhooks</a> <a href="#errors">Errores</a> <a href="#limits">Límites</a> <a href="#security">Seguridad de la clave</a>
+          <b>Fundamentos</b> <a href="#auth">Autorización</a> <a href="#base">URL base y formatos</a> <a href="#models-api">Modelos y precios</a> <b>Endpoints</b> <a href="#me"><span class="m m--get">GET</span>/me</a> <a href="#voices"><span class="m m--get">GET</span>/voices</a> <a href="#estimate"><span class="m m--post">POST</span>/estimate</a> <a href="#speech"><span class="m m--post">POST</span>/speech</a> <a href="#dialogues"><span class="m m--post">POST</span>/dialogues</a> <a href="#images"><span class="m m--post">POST</span>/images</a> <a href="#jobs"><span class="m m--get">GET</span>/jobs</a> <b>Fiabilidad</b> <a href="#webhooks">Webhooks</a> <a href="#errors">Errores</a> <a href="#limits">Límites</a> <a href="#security">Seguridad de la clave</a>
         </nav>
 
         <div class="ref__body">
@@ -453,6 +454,18 @@ gemini mcp add -s user \
 }</code></pre></div>
           </article>
 
+          <article class="ep" id="images">
+            <h3>Imágenes</h3>
+            <span class="route"><span class="m m--post">POST</span>/v1/images</span>
+            <p>Una imagen a partir de una descripción de texto: hasta 2.000 caracteres en cualquier idioma, formato <code>1:1</code>, <code>9:16</code> o <code>16:9</code>. El precio es de 1.500 créditos por imagen, igual que en el bot. Con <code>"wait": true</code> la respuesta es el PNG al instante (normalmente 30–60 segundos); si no, recibes una tarea con <code>image_url</code>.</p>
+            <div class="code code--sm"><pre data-lang="json"><code>{
+  "prompt": "Un gato con traje espacial frente a una ciudad nocturna, neón",
+  "aspect_ratio": "16:9",
+  "wait": true
+}</code></pre></div>
+            <p>Una imagen a la vez y hasta 20 al día. Los usuarios del bot tienen prioridad: si la generación está ocupada, la respuesta es <code>429 image_busy</code> con <code>Retry-After</code> y no se cobran créditos. Si la descripción incumple las normas, recibes <code>422 content_rejected</code> y se devuelven los créditos.</p>
+          </article>
+
           <article class="ep" id="jobs">
             <h3>Tareas</h3>
             <span class="route"><span class="m m--get">GET</span>/v1/jobs/{id}</span>
@@ -507,6 +520,8 @@ def is_valid(body: bytes, header: str, api_key: str) -> bool:
                 <tr><td><code>404 voice_not_found</code></td><td>No existe esa voz: comprueba el código en el catálogo. Similares: <code>job_not_found</code>, <code>not_found</code> (no existe esa URL).</td></tr>
                 <tr><td><code>409 model_mismatch</code></td><td>Parámetros de Pro para una voz Neo, o un diálogo con una voz Pro.</td></tr>
                 <tr><td><code>409 job_not_ready</code></td><td>El audio de la tarea aún no está listo: espera a <code>done</code>.</td></tr>
+                <tr><td><code>422 content_rejected</code></td><td>Imágenes: la descripción incumple las normas; cámbiala. Créditos devueltos.</td></tr>
+                <tr><td><code>429 image_busy</code></td><td>La generación de imágenes está ocupada: reintenta tras <code>Retry-After</code>. No se cobraron créditos.</td></tr>
                 <tr><td><code>413 text_too_long</code></td><td>Más de 100.000 caracteres: divide el texto.</td></tr>
                 <tr><td><code>429 rate_limited</code></td><td>Demasiadas peticiones: espera <code>Retry-After</code> segundos.</td></tr>
                 <tr><td><code>503 maintenance</code></td><td>Mantenimiento breve: reintenta pasado <code>Retry-After</code>; los créditos no se han cobrado o ya se han reembolsado.</td></tr>
@@ -517,7 +532,7 @@ def is_valid(body: bytes, header: str, api_key: str) -> bool:
 
           <article class="ep" id="limits">
             <h3>Límites</h3>
-            <p>60 peticiones por minuto por clave, 3 tareas simultáneas, 100.000 caracteres por petición; los archivos se guardan 24 horas y el historial de tareas, 30 días. Cada respuesta incluye <code>X-RateLimit-Limit</code>, <code>X-RateLimit-Remaining</code> y <code>X-RateLimit-Reset</code>. ¿Necesitas más? Escribe a soporte.</p>
+            <p>60 peticiones por minuto por clave, 3 tareas simultáneas, 100.000 caracteres por petición, imágenes: una a la vez y hasta 20 al día; los archivos se guardan 24 horas y el historial de tareas, 30 días. Cada respuesta incluye <code>X-RateLimit-Limit</code>, <code>X-RateLimit-Remaining</code> y <code>X-RateLimit-Reset</code>. ¿Necesitas más? Escribe a soporte.</p>
           </article>
 
           <article class="ep" id="security">

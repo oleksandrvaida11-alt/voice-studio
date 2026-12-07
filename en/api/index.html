@@ -246,6 +246,7 @@ curl "$VOCARA_API_BASE/v1/speech" …</pre>
             <li><code>estimate</code><b>Check the price</b><span>Before starting, free of charge.</span></li>
             <li><code>speak</code><b>Voice text</b><span>Neo or Pro, pace, language, voice settings, file name.</span></li>
             <li><code>dialogue</code><b>Build a dialogue</b><span>Up to 15 roles, pauses between lines; waits for long ones by itself.</span></li>
+            <li><code>generate_image</code><b>Create an image</b><span>A PNG from a description, formats 1:1, 9:16 and 16:9.</span></li>
             <li><code>balance</code><b>Check the balance</b><span>How many credits are left.</span></li>
           </ul>
           <p class="prompt"><small>Try telling your agent</small>“Voice the README section in English with a male voice, show me the price first.”</p>
@@ -328,7 +329,7 @@ gemini mcp add -s user \
       </header>
       <div class="ref">
         <nav class="ref__nav" aria-label="Reference sections">
-          <b>Basics</b> <a href="#auth">Authorization</a> <a href="#base">Base URL and formats</a> <a href="#models-api">Models and pricing</a> <b>Endpoints</b> <a href="#me"><span class="m m--get">GET</span>/me</a> <a href="#voices"><span class="m m--get">GET</span>/voices</a> <a href="#estimate"><span class="m m--post">POST</span>/estimate</a> <a href="#speech"><span class="m m--post">POST</span>/speech</a> <a href="#dialogues"><span class="m m--post">POST</span>/dialogues</a> <a href="#jobs"><span class="m m--get">GET</span>/jobs</a> <b>Reliability</b> <a href="#webhooks">Webhooks</a> <a href="#errors">Errors</a> <a href="#limits">Limits</a> <a href="#security">Key security</a>
+          <b>Basics</b> <a href="#auth">Authorization</a> <a href="#base">Base URL and formats</a> <a href="#models-api">Models and pricing</a> <b>Endpoints</b> <a href="#me"><span class="m m--get">GET</span>/me</a> <a href="#voices"><span class="m m--get">GET</span>/voices</a> <a href="#estimate"><span class="m m--post">POST</span>/estimate</a> <a href="#speech"><span class="m m--post">POST</span>/speech</a> <a href="#dialogues"><span class="m m--post">POST</span>/dialogues</a> <a href="#images"><span class="m m--post">POST</span>/images</a> <a href="#jobs"><span class="m m--get">GET</span>/jobs</a> <b>Reliability</b> <a href="#webhooks">Webhooks</a> <a href="#errors">Errors</a> <a href="#limits">Limits</a> <a href="#security">Key security</a>
         </nav>
 
         <div class="ref__body">
@@ -453,6 +454,18 @@ gemini mcp add -s user \
 }</code></pre></div>
           </article>
 
+          <article class="ep" id="images">
+            <h3>Images</h3>
+            <span class="route"><span class="m m--post">POST</span>/v1/images</span>
+            <p>An image from a text description: up to 2,000 characters in any language, format <code>1:1</code>, <code>9:16</code> or <code>16:9</code>. The price is 1,500 credits per image, the same as in the bot. With <code>"wait": true</code> the response is the PNG right away (usually 30–60 seconds); otherwise you get a job with <code>image_url</code>.</p>
+            <div class="code code--sm"><pre data-lang="json"><code>{
+  "prompt": "A cat in a spacesuit against a night city, neon",
+  "aspect_ratio": "16:9",
+  "wait": true
+}</code></pre></div>
+            <p>One image at a time and up to 20 a day. Bot users have priority: if generation is busy, the response is <code>429 image_busy</code> with <code>Retry-After</code>, and no credits are charged. If the description breaks the rules, you get <code>422 content_rejected</code> and the credits are refunded.</p>
+          </article>
+
           <article class="ep" id="jobs">
             <h3>Jobs</h3>
             <span class="route"><span class="m m--get">GET</span>/v1/jobs/{id}</span>
@@ -507,6 +520,8 @@ def is_valid(body: bytes, header: str, api_key: str) -> bool:
                 <tr><td><code>404 voice_not_found</code></td><td>No such voice — check the code in the catalog. Similar: <code>job_not_found</code>, <code>not_found</code> (no such URL).</td></tr>
                 <tr><td><code>409 model_mismatch</code></td><td>Pro parameters for a Neo voice, or a dialogue with a Pro voice.</td></tr>
                 <tr><td><code>409 job_not_ready</code></td><td>The job’s audio isn’t ready yet — wait for <code>done</code>.</td></tr>
+                <tr><td><code>422 content_rejected</code></td><td>Images: the description broke the rules — change it; credits refunded.</td></tr>
+                <tr><td><code>429 image_busy</code></td><td>Image generation is busy — retry after <code>Retry-After</code>; no credits charged.</td></tr>
                 <tr><td><code>413 text_too_long</code></td><td>Over 100,000 characters — split the text.</td></tr>
                 <tr><td><code>429 rate_limited</code></td><td>Too many requests — wait <code>Retry-After</code> seconds.</td></tr>
                 <tr><td><code>503 maintenance</code></td><td>Short maintenance — retry after <code>Retry-After</code>; credits were not charged or have already been refunded.</td></tr>
@@ -517,7 +532,7 @@ def is_valid(body: bytes, header: str, api_key: str) -> bool:
 
           <article class="ep" id="limits">
             <h3>Limits</h3>
-            <p>60 requests per minute per key, 3 concurrent jobs, 100,000 characters per request, files are kept for 24 hours, job history for 30 days. Every response carries <code>X-RateLimit-Limit</code>, <code>X-RateLimit-Remaining</code> and <code>X-RateLimit-Reset</code>. Need more? Write to support.</p>
+            <p>60 requests per minute per key, 3 concurrent jobs, 100,000 characters per request, images: one at a time and up to 20 a day, files are kept for 24 hours, job history for 30 days. Every response carries <code>X-RateLimit-Limit</code>, <code>X-RateLimit-Remaining</code> and <code>X-RateLimit-Reset</code>. Need more? Write to support.</p>
           </article>
 
           <article class="ep" id="security">

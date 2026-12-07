@@ -253,6 +253,7 @@ curl "$VOCARA_API_BASE/v1/speech" …</pre>
             <li><code>estimate</code><b>Порахувати ціну</b><span>До запуску, безкоштовно.</span></li>
             <li><code>speak</code><b>Озвучити текст</b><span>Neo або Pro, темп, мова, налаштування голосу, назва файлу.</span></li>
             <li><code>dialogue</code><b>Зібрати діалог</b><span>До 15 ролей, паузи між репліками; довгий — дочекається сам.</span></li>
+            <li><code>generate_image</code><b>Створити зображення</b><span>PNG за описом, формати 1:1, 9:16 і 16:9.</span></li>
             <li><code>balance</code><b>Перевірити баланс</b><span>Скільки кредитів лишилось.</span></li>
           </ul>
           <p class="prompt"><small>Спробуй сказати агенту</small>«Озвуч розділ README українською чоловічим голосом, спершу покажи ціну».</p>
@@ -345,6 +346,7 @@ gemini mcp add -s user \
           <a href="#estimate"><span class="m m--post">POST</span>/estimate</a>
           <a href="#speech"><span class="m m--post">POST</span>/speech</a>
           <a href="#dialogues"><span class="m m--post">POST</span>/dialogues</a>
+          <a href="#images"><span class="m m--post">POST</span>/images</a>
           <a href="#jobs"><span class="m m--get">GET</span>/jobs</a>
           <b>Надійність</b>
           <a href="#webhooks">Вебхуки</a>
@@ -475,6 +477,18 @@ gemini mcp add -s user \
 }</code></pre></div>
           </article>
 
+          <article class="ep" id="images">
+            <h3>Зображення</h3>
+            <span class="route"><span class="m m--post">POST</span>/v1/images</span>
+            <p>Картинка за текстовим описом: опис до 2 000 символів будь-якою мовою, формат <code>1:1</code>, <code>9:16</code> або <code>16:9</code>. Ціна — 1 500 кредитів за зображення, як у боті. З <code>"wait": true</code> відповідь — одразу PNG (зазвичай 30–60 секунд), інакше — задача з <code>image_url</code>.</p>
+            <div class="code code--sm"><pre data-lang="json"><code>{
+  "prompt": "Кіт у скафандрі на тлі нічного міста, неон",
+  "aspect_ratio": "16:9",
+  "wait": true
+}</code></pre></div>
+            <p>Одне зображення одночасно і до 20 на добу. Клієнти бота мають пріоритет: якщо генерація зайнята, відповідь — <code>429 image_busy</code> з <code>Retry-After</code>, кредити не списано. Якщо опис не пройшов правила — <code>422 content_rejected</code>, кредити повернуто.</p>
+          </article>
+
           <article class="ep" id="jobs">
             <h3>Задачі</h3>
             <span class="route"><span class="m m--get">GET</span>/v1/jobs/{id}</span>
@@ -529,6 +543,8 @@ def is_valid(body: bytes, header: str, api_key: str) -> bool:
                 <tr><td><code>404 voice_not_found</code></td><td>Такого голосу немає — перевір код у каталозі. Схожі: <code>job_not_found</code>, <code>not_found</code> (немає такої адреси).</td></tr>
                 <tr><td><code>409 model_mismatch</code></td><td>Параметри Pro для голосу Neo або діалог із голосом Pro.</td></tr>
                 <tr><td><code>409 job_not_ready</code></td><td>Аудіо задачі ще не готове — дочекайся <code>done</code>.</td></tr>
+                <tr><td><code>422 content_rejected</code></td><td>Зображення: опис не пройшов правила — зміни його; кредити повернуто.</td></tr>
+                <tr><td><code>429 image_busy</code></td><td>Генерація зображень зайнята — повтори після <code>Retry-After</code>; кредити не списано.</td></tr>
                 <tr><td><code>413 text_too_long</code></td><td>Понад 100 000 символів — поділи текст.</td></tr>
                 <tr><td><code>429 rate_limited</code></td><td>Забагато запитів — зачекай <code>Retry-After</code> секунд.</td></tr>
                 <tr><td><code>503 maintenance</code></td><td>Коротке обслуговування — повтори після <code>Retry-After</code>; кредити не списано або вже повернуто.</td></tr>
@@ -539,7 +555,7 @@ def is_valid(body: bytes, header: str, api_key: str) -> bool:
 
           <article class="ep" id="limits">
             <h3>Ліміти</h3>
-            <p>60 запитів на хвилину на ключ, 3 задачі одночасно, 100 000 символів за запит, файли зберігаються 24 години, історія задач — 30 днів. Кожна відповідь несе <code>X-RateLimit-Limit</code>, <code>X-RateLimit-Remaining</code> і <code>X-RateLimit-Reset</code>. Потрібно більше — напиши в підтримку.</p>
+            <p>60 запитів на хвилину на ключ, 3 задачі одночасно, 100 000 символів за запит, зображення — одне одночасно і до 20 на добу, файли зберігаються 24 години, історія задач — 30 днів. Кожна відповідь несе <code>X-RateLimit-Limit</code>, <code>X-RateLimit-Remaining</code> і <code>X-RateLimit-Reset</code>. Потрібно більше — напиши в підтримку.</p>
           </article>
 
           <article class="ep" id="security">

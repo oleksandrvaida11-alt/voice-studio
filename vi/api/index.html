@@ -246,6 +246,7 @@ curl "$VOCARA_API_BASE/v1/speech" …</pre>
             <li><code>estimate</code><b>Kiểm tra giá</b><span>Trước khi chạy, miễn phí.</span></li>
             <li><code>speak</code><b>Lồng tiếng văn bản</b><span>Neo hoặc Pro, nhịp độ, ngôn ngữ, tùy chỉnh giọng, tên file.</span></li>
             <li><code>dialogue</code><b>Dựng hội thoại</b><span>Tối đa 15 vai, khoảng dừng giữa các câu thoại; tự chờ khi hội thoại dài.</span></li>
+            <li><code>generate_image</code><b>Tạo hình ảnh</b><span>Ảnh PNG từ mô tả, định dạng 1:1, 9:16 và 16:9.</span></li>
             <li><code>balance</code><b>Kiểm tra số dư</b><span>Còn lại bao nhiêu tín dụng.</span></li>
           </ul>
           <p class="prompt"><small>Thử nói với agent của bạn</small>“Lồng tiếng phần README bằng tiếng Việt với giọng nam, cho tôi xem giá trước.”</p>
@@ -328,7 +329,7 @@ gemini mcp add -s user \
       </header>
       <div class="ref">
         <nav class="ref__nav" aria-label="Các mục tài liệu">
-          <b>Cơ bản</b> <a href="#auth">Xác thực</a> <a href="#base">URL gốc và định dạng</a> <a href="#models-api">Mô hình và giá</a> <b>Endpoint</b> <a href="#me"><span class="m m--get">GET</span>/me</a> <a href="#voices"><span class="m m--get">GET</span>/voices</a> <a href="#estimate"><span class="m m--post">POST</span>/estimate</a> <a href="#speech"><span class="m m--post">POST</span>/speech</a> <a href="#dialogues"><span class="m m--post">POST</span>/dialogues</a> <a href="#jobs"><span class="m m--get">GET</span>/jobs</a> <b>Độ tin cậy</b> <a href="#webhooks">Webhook</a> <a href="#errors">Lỗi</a> <a href="#limits">Giới hạn</a> <a href="#security">Bảo mật khóa</a>
+          <b>Cơ bản</b> <a href="#auth">Xác thực</a> <a href="#base">URL gốc và định dạng</a> <a href="#models-api">Mô hình và giá</a> <b>Endpoint</b> <a href="#me"><span class="m m--get">GET</span>/me</a> <a href="#voices"><span class="m m--get">GET</span>/voices</a> <a href="#estimate"><span class="m m--post">POST</span>/estimate</a> <a href="#speech"><span class="m m--post">POST</span>/speech</a> <a href="#dialogues"><span class="m m--post">POST</span>/dialogues</a> <a href="#images"><span class="m m--post">POST</span>/images</a> <a href="#jobs"><span class="m m--get">GET</span>/jobs</a> <b>Độ tin cậy</b> <a href="#webhooks">Webhook</a> <a href="#errors">Lỗi</a> <a href="#limits">Giới hạn</a> <a href="#security">Bảo mật khóa</a>
         </nav>
 
         <div class="ref__body">
@@ -453,6 +454,18 @@ gemini mcp add -s user \
 }</code></pre></div>
           </article>
 
+          <article class="ep" id="images">
+            <h3>Hình ảnh</h3>
+            <span class="route"><span class="m m--post">POST</span>/v1/images</span>
+            <p>Tạo ảnh từ mô tả bằng chữ: tối đa 2.000 ký tự bằng bất kỳ ngôn ngữ nào, định dạng <code>1:1</code>, <code>9:16</code> hoặc <code>16:9</code>. Giá là 1.500 tín dụng mỗi ảnh, giống trong bot. Với <code>"wait": true</code>, phản hồi là file PNG ngay (thường 30–60 giây); nếu không, bạn nhận một tác vụ có <code>image_url</code>.</p>
+            <div class="code code--sm"><pre data-lang="json"><code>{
+  "prompt": "Chú mèo mặc đồ phi hành gia trước thành phố về đêm, ánh neon",
+  "aspect_ratio": "16:9",
+  "wait": true
+}</code></pre></div>
+            <p>Mỗi lần một ảnh và tối đa 20 ảnh mỗi ngày. Người dùng bot được ưu tiên: nếu việc tạo ảnh đang bận, phản hồi là <code>429 image_busy</code> kèm <code>Retry-After</code> và không trừ tín dụng. Nếu mô tả vi phạm quy định, bạn nhận <code>422 content_rejected</code> và tín dụng được hoàn lại.</p>
+          </article>
+
           <article class="ep" id="jobs">
             <h3>Tác vụ</h3>
             <span class="route"><span class="m m--get">GET</span>/v1/jobs/{id}</span>
@@ -507,6 +520,8 @@ def is_valid(body: bytes, header: str, api_key: str) -> bool:
                 <tr><td><code>404 voice_not_found</code></td><td>Không có giọng này — hãy kiểm tra mã trong danh mục. Tương tự: <code>job_not_found</code>, <code>not_found</code> (không có URL này).</td></tr>
                 <tr><td><code>409 model_mismatch</code></td><td>Tham số Pro cho giọng Neo, hoặc hội thoại dùng giọng Pro.</td></tr>
                 <tr><td><code>409 job_not_ready</code></td><td>Âm thanh của tác vụ chưa sẵn sàng — hãy chờ đến khi có <code>done</code>.</td></tr>
+                <tr><td><code>422 content_rejected</code></td><td>Hình ảnh: mô tả vi phạm quy định — hãy sửa lại; tín dụng đã được hoàn.</td></tr>
+                <tr><td><code>429 image_busy</code></td><td>Tạo hình ảnh đang bận — thử lại sau <code>Retry-After</code>; không trừ tín dụng.</td></tr>
                 <tr><td><code>413 text_too_long</code></td><td>Vượt quá 100.000 ký tự — hãy chia nhỏ văn bản.</td></tr>
                 <tr><td><code>429 rate_limited</code></td><td>Quá nhiều yêu cầu — hãy chờ <code>Retry-After</code> giây.</td></tr>
                 <tr><td><code>503 maintenance</code></td><td>Bảo trì ngắn — thử lại sau <code>Retry-After</code>; tín dụng chưa bị trừ hoặc đã được hoàn lại.</td></tr>
@@ -517,7 +532,7 @@ def is_valid(body: bytes, header: str, api_key: str) -> bool:
 
           <article class="ep" id="limits">
             <h3>Giới hạn</h3>
-            <p>60 yêu cầu mỗi phút cho mỗi khóa, 3 tác vụ đồng thời, 100.000 ký tự mỗi yêu cầu, file được lưu 24 giờ, lịch sử tác vụ được lưu 30 ngày. Mỗi phản hồi đều có <code>X-RateLimit-Limit</code>, <code>X-RateLimit-Remaining</code> và <code>X-RateLimit-Reset</code>. Cần nhiều hơn? Hãy nhắn cho bộ phận hỗ trợ.</p>
+            <p>60 yêu cầu mỗi phút cho mỗi khóa, 3 tác vụ đồng thời, 100.000 ký tự mỗi yêu cầu, hình ảnh: mỗi lần một ảnh và tối đa 20 ảnh mỗi ngày, file được lưu 24 giờ, lịch sử tác vụ được lưu 30 ngày. Mỗi phản hồi đều có <code>X-RateLimit-Limit</code>, <code>X-RateLimit-Remaining</code> và <code>X-RateLimit-Reset</code>. Cần nhiều hơn? Hãy nhắn cho bộ phận hỗ trợ.</p>
           </article>
 
           <article class="ep" id="security">

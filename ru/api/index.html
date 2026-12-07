@@ -246,6 +246,7 @@ curl "$VOCARA_API_BASE/v1/speech" …</pre>
             <li><code>estimate</code><b>Посчитать цену</b><span>До запуска, бесплатно.</span></li>
             <li><code>speak</code><b>Озвучить текст</b><span>Neo или Pro, темп, язык, настройки голоса, имя файла.</span></li>
             <li><code>dialogue</code><b>Собрать диалог</b><span>До 15 ролей, паузы между репликами; длинный — дождётся сам.</span></li>
+            <li><code>generate_image</code><b>Создать изображение</b><span>PNG по описанию, форматы 1:1, 9:16 и 16:9.</span></li>
             <li><code>balance</code><b>Проверить баланс</b><span>Сколько кредитов осталось.</span></li>
           </ul>
           <p class="prompt"><small>Попробуй сказать агенту</small>«Озвучь раздел README на русском мужским голосом, сначала покажи цену».</p>
@@ -328,7 +329,7 @@ gemini mcp add -s user \
       </header>
       <div class="ref">
         <nav class="ref__nav" aria-label="Разделы справочника">
-          <b>Основы</b> <a href="#auth">Авторизация</a> <a href="#base">Адрес и форматы</a> <a href="#models-api">Модели и цена</a> <b>Эндпоинты</b> <a href="#me"><span class="m m--get">GET</span>/me</a> <a href="#voices"><span class="m m--get">GET</span>/voices</a> <a href="#estimate"><span class="m m--post">POST</span>/estimate</a> <a href="#speech"><span class="m m--post">POST</span>/speech</a> <a href="#dialogues"><span class="m m--post">POST</span>/dialogues</a> <a href="#jobs"><span class="m m--get">GET</span>/jobs</a> <b>Надёжность</b> <a href="#webhooks">Вебхуки</a> <a href="#errors">Ошибки</a> <a href="#limits">Лимиты</a> <a href="#security">Безопасность ключа</a>
+          <b>Основы</b> <a href="#auth">Авторизация</a> <a href="#base">Адрес и форматы</a> <a href="#models-api">Модели и цена</a> <b>Эндпоинты</b> <a href="#me"><span class="m m--get">GET</span>/me</a> <a href="#voices"><span class="m m--get">GET</span>/voices</a> <a href="#estimate"><span class="m m--post">POST</span>/estimate</a> <a href="#speech"><span class="m m--post">POST</span>/speech</a> <a href="#dialogues"><span class="m m--post">POST</span>/dialogues</a> <a href="#images"><span class="m m--post">POST</span>/images</a> <a href="#jobs"><span class="m m--get">GET</span>/jobs</a> <b>Надёжность</b> <a href="#webhooks">Вебхуки</a> <a href="#errors">Ошибки</a> <a href="#limits">Лимиты</a> <a href="#security">Безопасность ключа</a>
         </nav>
 
         <div class="ref__body">
@@ -453,6 +454,18 @@ gemini mcp add -s user \
 }</code></pre></div>
           </article>
 
+          <article class="ep" id="images">
+            <h3>Изображения</h3>
+            <span class="route"><span class="m m--post">POST</span>/v1/images</span>
+            <p>Картинка по текстовому описанию: описание до 2 000 символов на любом языке, формат <code>1:1</code>, <code>9:16</code> или <code>16:9</code>. Цена — 1 500 кредитов за изображение, как в боте. С <code>"wait": true</code> ответ — сразу PNG (обычно 30–60 секунд), иначе — задача с <code>image_url</code>.</p>
+            <div class="code code--sm"><pre data-lang="json"><code>{
+  "prompt": "Кот в скафандре на фоне ночного города, неон",
+  "aspect_ratio": "16:9",
+  "wait": true
+}</code></pre></div>
+            <p>Одно изображение одновременно и до 20 в сутки. У клиентов бота приоритет: если генерация занята, ответ — <code>429 image_busy</code> с <code>Retry-After</code>, кредиты не списаны. Если описание не прошло правила — <code>422 content_rejected</code>, кредиты возвращены.</p>
+          </article>
+
           <article class="ep" id="jobs">
             <h3>Задачи</h3>
             <span class="route"><span class="m m--get">GET</span>/v1/jobs/{id}</span>
@@ -507,6 +520,8 @@ def is_valid(body: bytes, header: str, api_key: str) -> bool:
                 <tr><td><code>404 voice_not_found</code></td><td>Такого голоса нет — проверь код в каталоге. Похожие: <code>job_not_found</code>, <code>not_found</code> (нет такого адреса).</td></tr>
                 <tr><td><code>409 model_mismatch</code></td><td>Параметры Pro для голоса Neo или диалог с голосом Pro.</td></tr>
                 <tr><td><code>409 job_not_ready</code></td><td>Аудио задачи ещё не готово — дождись <code>done</code>.</td></tr>
+                <tr><td><code>422 content_rejected</code></td><td>Изображения: описание не прошло правила — измени его; кредиты возвращены.</td></tr>
+                <tr><td><code>429 image_busy</code></td><td>Генерация изображений занята — повтори после <code>Retry-After</code>; кредиты не списаны.</td></tr>
                 <tr><td><code>413 text_too_long</code></td><td>Больше 100 000 символов — раздели текст.</td></tr>
                 <tr><td><code>429 rate_limited</code></td><td>Слишком много запросов — подожди <code>Retry-After</code> секунд.</td></tr>
                 <tr><td><code>503 maintenance</code></td><td>Короткое обслуживание — повтори после <code>Retry-After</code>; кредиты не списаны или уже возвращены.</td></tr>
@@ -517,7 +532,7 @@ def is_valid(body: bytes, header: str, api_key: str) -> bool:
 
           <article class="ep" id="limits">
             <h3>Лимиты</h3>
-            <p>60 запросов в минуту на ключ, 3 задачи одновременно, 100 000 символов за запрос, файлы хранятся 24 часа, история задач — 30 дней. Каждый ответ несёт <code>X-RateLimit-Limit</code>, <code>X-RateLimit-Remaining</code> и <code>X-RateLimit-Reset</code>. Нужно больше — напиши в поддержку.</p>
+            <p>60 запросов в минуту на ключ, 3 задачи одновременно, 100 000 символов за запрос, изображения — одно одновременно и до 20 в сутки, файлы хранятся 24 часа, история задач — 30 дней. Каждый ответ несёт <code>X-RateLimit-Limit</code>, <code>X-RateLimit-Remaining</code> и <code>X-RateLimit-Reset</code>. Нужно больше — напиши в поддержку.</p>
           </article>
 
           <article class="ep" id="security">
