@@ -216,7 +216,7 @@ await writeFile("speech.mp3", Buffer.from(await r.arrayBuffer()));</code></pre>
           <h3>Gửi văn bản</h3>
           <p>Một yêu cầu <code>POST /v1/speech</code> kèm văn bản và mã giọng từ <a class="link" href="../voices/">danh mục</a>.</p>
 <pre class="step3__vis" aria-hidden="true">export VOCARA_API_KEY=vk_live_…
-export VOCARA_API_BASE=…   <span class="t-c"># lấy từ bot</span>
+export VOCARA_API_BASE=https://api.vocarapro.com
 curl "$VOCARA_API_BASE/v1/speech" …</pre>
         </li>
         <li class="step3 reveal">
@@ -267,7 +267,7 @@ curl "$VOCARA_API_BASE/v1/speech" …</pre>
           </div>
 <pre data-pane="claude" data-lang="sh"><code># Terminal: máy chủ cho tất cả dự án của bạn (scope user)
 claude mcp add --transport stdio --scope user \
-  --env VOCARA_API_KEY=vk_live_… --env VOCARA_API_BASE=… \
+  --env VOCARA_API_KEY=vk_live_… --env VOCARA_API_BASE=https://api.vocarapro.com \
   vocara -- npx -y https://vocarapro.com/api/vocara-mcp.tgz</code></pre>
 <pre data-pane="codex" data-lang="toml" hidden><code># ~/.codex/config.toml
 [mcp_servers.vocara]
@@ -281,7 +281,7 @@ env_vars = ["VOCARA_API_KEY", "VOCARA_API_BASE"]  # lấy từ môi trường c�
       "type": "stdio",
       "command": "npx",
       "args": ["-y", "https://vocarapro.com/api/vocara-mcp.tgz"],
-      "env": { "VOCARA_API_KEY": "vk_live_…", "VOCARA_API_BASE": "…" }
+      "env": { "VOCARA_API_KEY": "vk_live_…", "VOCARA_API_BASE": "https://api.vocarapro.com" }
     }
   }
 }</code></pre>
@@ -292,16 +292,16 @@ mcp_servers:
     args: ["-y", "https://vocarapro.com/api/vocara-mcp.tgz"]
     env:
       VOCARA_API_KEY: "vk_live_…"
-      VOCARA_API_BASE: "…"</code></pre>
+      VOCARA_API_BASE: "https://api.vocarapro.com"</code></pre>
 <pre data-pane="openclaw" data-lang="sh" hidden><code># ghi vào ~/.openclaw/openclaw.json → mcp.servers.vocara
 openclaw mcp set vocara '{
   "command": "npx",
   "args": ["-y", "https://vocarapro.com/api/vocara-mcp.tgz"],
-  "env": { "VOCARA_API_KEY": "vk_live_…", "VOCARA_API_BASE": "…" }
+  "env": { "VOCARA_API_KEY": "vk_live_…", "VOCARA_API_BASE": "https://api.vocarapro.com" }
 }'</code></pre>
 <pre data-pane="gemini" data-lang="sh" hidden><code># ~/.gemini/settings.json → mcpServers (scope user)
 gemini mcp add -s user \
-  -e VOCARA_API_KEY=vk_live_… -e VOCARA_API_BASE=… \
+  -e VOCARA_API_KEY=vk_live_… -e VOCARA_API_BASE=https://api.vocarapro.com \
   vocara npx -y https://vocarapro.com/api/vocara-mcp.tgz</code></pre>
 <pre data-pane="json" data-lang="json" hidden><code>// Claude Desktop, Windsurf, Cline, Copilot CLI và các công cụ khác dùng mcpServers
 {
@@ -309,7 +309,7 @@ gemini mcp add -s user \
     "vocara": {
       "command": "npx",
       "args": ["-y", "https://vocarapro.com/api/vocara-mcp.tgz"],
-      "env": { "VOCARA_API_KEY": "vk_live_…", "VOCARA_API_BASE": "…" }
+      "env": { "VOCARA_API_KEY": "vk_live_…", "VOCARA_API_BASE": "https://api.vocarapro.com" }
     }
   }
 }
@@ -341,7 +341,7 @@ gemini mcp add -s user \
 
           <article class="ep" id="base">
             <h3>URL gốc và định dạng</h3>
-            <p>Bot hiển thị URL gốc của API cùng với khóa; trong các ví dụ, đó là biến <code>VOCARA_API_BASE</code>. Yêu cầu và phản hồi là JSON mã hóa UTF-8, âm thanh là <code>audio/mpeg</code> (MP3, 44,1 kHz, 128 kbps). Thời gian theo ISO-8601 UTC. Giọng được chỉ định bằng mã ngắn trong danh mục: <code>v…</code> cho Neo, <code>p…</code> cho Pro.</p>
+            <p>URL gốc của API là <code>https://api.vocarapro.com</code>; trong các ví dụ, đó là biến <code>VOCARA_API_BASE</code>. Yêu cầu và phản hồi là JSON mã hóa UTF-8, âm thanh là <code>audio/mpeg</code> (MP3, 44,1 kHz, 128 kbps). Thời gian theo ISO-8601 UTC. Giọng được chỉ định bằng mã ngắn trong danh mục: <code>v…</code> cho Neo, <code>p…</code> cho Pro.</p>
             <p>Để việc gửi lại yêu cầu sau khi mất kết nối không bị trừ tín dụng hai lần, hãy thêm header <code>Idempotency-Key</code> với một chuỗi duy nhất bất kỳ: trong 24 giờ, yêu cầu gửi lại sẽ trả về đúng tác vụ đó với mã <code>200</code> và header <code>Idempotent-Replayed: true</code>, không bị trừ phí lần hai.</p>
           </article>
 

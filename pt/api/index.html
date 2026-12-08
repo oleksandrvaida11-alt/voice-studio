@@ -216,7 +216,7 @@ await writeFile("speech.mp3", Buffer.from(await r.arrayBuffer()));</code></pre>
           <h3>Envie o texto</h3>
           <p>Um <code>POST /v1/speech</code> com o texto e o código de uma voz do <a class="link" href="../voices/">catálogo</a>.</p>
 <pre class="step3__vis" aria-hidden="true">export VOCARA_API_KEY=vk_live_…
-export VOCARA_API_BASE=…   <span class="t-c"># do bot</span>
+export VOCARA_API_BASE=https://api.vocarapro.com
 curl "$VOCARA_API_BASE/v1/speech" …</pre>
         </li>
         <li class="step3 reveal">
@@ -267,7 +267,7 @@ curl "$VOCARA_API_BASE/v1/speech" …</pre>
           </div>
 <pre data-pane="claude" data-lang="sh"><code># Terminal: um servidor para todos os seus projetos (scope user)
 claude mcp add --transport stdio --scope user \
-  --env VOCARA_API_KEY=vk_live_… --env VOCARA_API_BASE=… \
+  --env VOCARA_API_KEY=vk_live_… --env VOCARA_API_BASE=https://api.vocarapro.com \
   vocara -- npx -y https://vocarapro.com/api/vocara-mcp.tgz</code></pre>
 <pre data-pane="codex" data-lang="toml" hidden><code># ~/.codex/config.toml
 [mcp_servers.vocara]
@@ -281,7 +281,7 @@ env_vars = ["VOCARA_API_KEY", "VOCARA_API_BASE"]  # lidas do seu ambiente</code>
       "type": "stdio",
       "command": "npx",
       "args": ["-y", "https://vocarapro.com/api/vocara-mcp.tgz"],
-      "env": { "VOCARA_API_KEY": "vk_live_…", "VOCARA_API_BASE": "…" }
+      "env": { "VOCARA_API_KEY": "vk_live_…", "VOCARA_API_BASE": "https://api.vocarapro.com" }
     }
   }
 }</code></pre>
@@ -292,16 +292,16 @@ mcp_servers:
     args: ["-y", "https://vocarapro.com/api/vocara-mcp.tgz"]
     env:
       VOCARA_API_KEY: "vk_live_…"
-      VOCARA_API_BASE: "…"</code></pre>
+      VOCARA_API_BASE: "https://api.vocarapro.com"</code></pre>
 <pre data-pane="openclaw" data-lang="sh" hidden><code># grava em ~/.openclaw/openclaw.json → mcp.servers.vocara
 openclaw mcp set vocara '{
   "command": "npx",
   "args": ["-y", "https://vocarapro.com/api/vocara-mcp.tgz"],
-  "env": { "VOCARA_API_KEY": "vk_live_…", "VOCARA_API_BASE": "…" }
+  "env": { "VOCARA_API_KEY": "vk_live_…", "VOCARA_API_BASE": "https://api.vocarapro.com" }
 }'</code></pre>
 <pre data-pane="gemini" data-lang="sh" hidden><code># ~/.gemini/settings.json → mcpServers (scope user)
 gemini mcp add -s user \
-  -e VOCARA_API_KEY=vk_live_… -e VOCARA_API_BASE=… \
+  -e VOCARA_API_KEY=vk_live_… -e VOCARA_API_BASE=https://api.vocarapro.com \
   vocara npx -y https://vocarapro.com/api/vocara-mcp.tgz</code></pre>
 <pre data-pane="json" data-lang="json" hidden><code>// Claude Desktop, Windsurf, Cline, Copilot CLI e outros com mcpServers
 {
@@ -309,7 +309,7 @@ gemini mcp add -s user \
     "vocara": {
       "command": "npx",
       "args": ["-y", "https://vocarapro.com/api/vocara-mcp.tgz"],
-      "env": { "VOCARA_API_KEY": "vk_live_…", "VOCARA_API_BASE": "…" }
+      "env": { "VOCARA_API_KEY": "vk_live_…", "VOCARA_API_BASE": "https://api.vocarapro.com" }
     }
   }
 }
@@ -341,7 +341,7 @@ gemini mcp add -s user \
 
           <article class="ep" id="base">
             <h3>URL base e formatos</h3>
-            <p>O bot mostra a URL base da API junto com a chave; nos exemplos ela é a variável <code>VOCARA_API_BASE</code>. Requisições e respostas são JSON em UTF-8, o áudio é <code>audio/mpeg</code> (MP3, 44,1 kHz, 128 kbps). Os horários estão em ISO-8601 UTC. A voz é definida pelo código curto do catálogo: <code>v…</code> para o Neo, <code>p…</code> para o Pro.</p>
+            <p>A URL base da API é <code>https://api.vocarapro.com</code>; nos exemplos ela é a variável <code>VOCARA_API_BASE</code>. Requisições e respostas são JSON em UTF-8, o áudio é <code>audio/mpeg</code> (MP3, 44,1 kHz, 128 kbps). Os horários estão em ISO-8601 UTC. A voz é definida pelo código curto do catálogo: <code>v…</code> para o Neo, <code>p…</code> para o Pro.</p>
             <p>Para que repetir a requisição depois de uma queda de conexão não cobre duas vezes, adicione um cabeçalho <code>Idempotency-Key</code> com qualquer string única: por 24 horas, a repetição devolve o mesmo job com o código <code>200</code> e o cabeçalho <code>Idempotent-Replayed: true</code>, sem segunda cobrança.</p>
           </article>
 

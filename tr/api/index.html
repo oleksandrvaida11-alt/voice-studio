@@ -216,7 +216,7 @@ await writeFile("speech.mp3", Buffer.from(await r.arrayBuffer()));</code></pre>
           <h3>Metni gönder</h3>
           <p>Tek bir <code>POST /v1/speech</code>: metin ve <a class="link" href="../voices/">katalogdan</a> bir ses kodu.</p>
 <pre class="step3__vis" aria-hidden="true">export VOCARA_API_KEY=vk_live_…
-export VOCARA_API_BASE=…   <span class="t-c"># bottan</span>
+export VOCARA_API_BASE=https://api.vocarapro.com
 curl "$VOCARA_API_BASE/v1/speech" …</pre>
         </li>
         <li class="step3 reveal">
@@ -267,7 +267,7 @@ curl "$VOCARA_API_BASE/v1/speech" …</pre>
           </div>
 <pre data-pane="claude" data-lang="sh"><code># Terminal: tüm projelerin için bir sunucu (scope user)
 claude mcp add --transport stdio --scope user \
-  --env VOCARA_API_KEY=vk_live_… --env VOCARA_API_BASE=… \
+  --env VOCARA_API_KEY=vk_live_… --env VOCARA_API_BASE=https://api.vocarapro.com \
   vocara -- npx -y https://vocarapro.com/api/vocara-mcp.tgz</code></pre>
 <pre data-pane="codex" data-lang="toml" hidden><code># ~/.codex/config.toml
 [mcp_servers.vocara]
@@ -281,7 +281,7 @@ env_vars = ["VOCARA_API_KEY", "VOCARA_API_BASE"]  # ortamından alınır</code><
       "type": "stdio",
       "command": "npx",
       "args": ["-y", "https://vocarapro.com/api/vocara-mcp.tgz"],
-      "env": { "VOCARA_API_KEY": "vk_live_…", "VOCARA_API_BASE": "…" }
+      "env": { "VOCARA_API_KEY": "vk_live_…", "VOCARA_API_BASE": "https://api.vocarapro.com" }
     }
   }
 }</code></pre>
@@ -292,16 +292,16 @@ mcp_servers:
     args: ["-y", "https://vocarapro.com/api/vocara-mcp.tgz"]
     env:
       VOCARA_API_KEY: "vk_live_…"
-      VOCARA_API_BASE: "…"</code></pre>
+      VOCARA_API_BASE: "https://api.vocarapro.com"</code></pre>
 <pre data-pane="openclaw" data-lang="sh" hidden><code># ~/.openclaw/openclaw.json dosyasına yazar → mcp.servers.vocara
 openclaw mcp set vocara '{
   "command": "npx",
   "args": ["-y", "https://vocarapro.com/api/vocara-mcp.tgz"],
-  "env": { "VOCARA_API_KEY": "vk_live_…", "VOCARA_API_BASE": "…" }
+  "env": { "VOCARA_API_KEY": "vk_live_…", "VOCARA_API_BASE": "https://api.vocarapro.com" }
 }'</code></pre>
 <pre data-pane="gemini" data-lang="sh" hidden><code># ~/.gemini/settings.json → mcpServers (scope user)
 gemini mcp add -s user \
-  -e VOCARA_API_KEY=vk_live_… -e VOCARA_API_BASE=… \
+  -e VOCARA_API_KEY=vk_live_… -e VOCARA_API_BASE=https://api.vocarapro.com \
   vocara npx -y https://vocarapro.com/api/vocara-mcp.tgz</code></pre>
 <pre data-pane="json" data-lang="json" hidden><code>// Claude Desktop, Windsurf, Cline, Copilot CLI ve mcpServers kullanan diğerleri
 {
@@ -309,7 +309,7 @@ gemini mcp add -s user \
     "vocara": {
       "command": "npx",
       "args": ["-y", "https://vocarapro.com/api/vocara-mcp.tgz"],
-      "env": { "VOCARA_API_KEY": "vk_live_…", "VOCARA_API_BASE": "…" }
+      "env": { "VOCARA_API_KEY": "vk_live_…", "VOCARA_API_BASE": "https://api.vocarapro.com" }
     }
   }
 }
@@ -341,7 +341,7 @@ gemini mcp add -s user \
 
           <article class="ep" id="base">
             <h3>Temel URL ve biçimler</h3>
-            <p>Bot, API’nin temel URL’sini anahtarla birlikte gösterir; örneklerde bu <code>VOCARA_API_BASE</code> değişkenidir. İstekler ve yanıtlar UTF-8 kodlamalı JSON, ses ise <code>audio/mpeg</code> (MP3, 44,1 kHz, 128 kbit/sn). Zamanlar ISO-8601 UTC biçimindedir. Ses, katalogdaki kısa koduyla belirtilir: Neo için <code>v…</code>, Pro için <code>p…</code>.</p>
+            <p>API’nin temel URL’si <code>https://api.vocarapro.com</code>; örneklerde bu <code>VOCARA_API_BASE</code> değişkenidir. İstekler ve yanıtlar UTF-8 kodlamalı JSON, ses ise <code>audio/mpeg</code> (MP3, 44,1 kHz, 128 kbit/sn). Zamanlar ISO-8601 UTC biçimindedir. Ses, katalogdaki kısa koduyla belirtilir: Neo için <code>v…</code>, Pro için <code>p…</code>.</p>
             <p>Bağlantı koptuktan sonra tekrarlanan bir isteğin iki kez ücretlendirilmemesi için herhangi bir benzersiz dizeyle bir <code>Idempotency-Key</code> başlığı ekle: 24 saat boyunca tekrar, aynı işi <code>200</code> koduyla ve <code>Idempotent-Replayed: true</code> başlığıyla, ikinci bir ücretlendirme olmadan döndürür.</p>
           </article>
 

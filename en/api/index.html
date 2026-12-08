@@ -216,7 +216,7 @@ await writeFile("speech.mp3", Buffer.from(await r.arrayBuffer()));</code></pre>
           <h3>Send text</h3>
           <p>One <code>POST /v1/speech</code> with the text and a voice code from the <a class="link" href="../voices/">catalog</a>.</p>
 <pre class="step3__vis" aria-hidden="true">export VOCARA_API_KEY=vk_live_…
-export VOCARA_API_BASE=…   <span class="t-c"># from the bot</span>
+export VOCARA_API_BASE=https://api.vocarapro.com
 curl "$VOCARA_API_BASE/v1/speech" …</pre>
         </li>
         <li class="step3 reveal">
@@ -267,7 +267,7 @@ curl "$VOCARA_API_BASE/v1/speech" …</pre>
           </div>
 <pre data-pane="claude" data-lang="sh"><code># Terminal: a server for all your projects (scope user)
 claude mcp add --transport stdio --scope user \
-  --env VOCARA_API_KEY=vk_live_… --env VOCARA_API_BASE=… \
+  --env VOCARA_API_KEY=vk_live_… --env VOCARA_API_BASE=https://api.vocarapro.com \
   vocara -- npx -y https://vocarapro.com/api/vocara-mcp.tgz</code></pre>
 <pre data-pane="codex" data-lang="toml" hidden><code># ~/.codex/config.toml
 [mcp_servers.vocara]
@@ -281,7 +281,7 @@ env_vars = ["VOCARA_API_KEY", "VOCARA_API_BASE"]  # taken from your environment<
       "type": "stdio",
       "command": "npx",
       "args": ["-y", "https://vocarapro.com/api/vocara-mcp.tgz"],
-      "env": { "VOCARA_API_KEY": "vk_live_…", "VOCARA_API_BASE": "…" }
+      "env": { "VOCARA_API_KEY": "vk_live_…", "VOCARA_API_BASE": "https://api.vocarapro.com" }
     }
   }
 }</code></pre>
@@ -292,16 +292,16 @@ mcp_servers:
     args: ["-y", "https://vocarapro.com/api/vocara-mcp.tgz"]
     env:
       VOCARA_API_KEY: "vk_live_…"
-      VOCARA_API_BASE: "…"</code></pre>
+      VOCARA_API_BASE: "https://api.vocarapro.com"</code></pre>
 <pre data-pane="openclaw" data-lang="sh" hidden><code># writes to ~/.openclaw/openclaw.json → mcp.servers.vocara
 openclaw mcp set vocara '{
   "command": "npx",
   "args": ["-y", "https://vocarapro.com/api/vocara-mcp.tgz"],
-  "env": { "VOCARA_API_KEY": "vk_live_…", "VOCARA_API_BASE": "…" }
+  "env": { "VOCARA_API_KEY": "vk_live_…", "VOCARA_API_BASE": "https://api.vocarapro.com" }
 }'</code></pre>
 <pre data-pane="gemini" data-lang="sh" hidden><code># ~/.gemini/settings.json → mcpServers (scope user)
 gemini mcp add -s user \
-  -e VOCARA_API_KEY=vk_live_… -e VOCARA_API_BASE=… \
+  -e VOCARA_API_KEY=vk_live_… -e VOCARA_API_BASE=https://api.vocarapro.com \
   vocara npx -y https://vocarapro.com/api/vocara-mcp.tgz</code></pre>
 <pre data-pane="json" data-lang="json" hidden><code>// Claude Desktop, Windsurf, Cline, Copilot CLI and others with mcpServers
 {
@@ -309,7 +309,7 @@ gemini mcp add -s user \
     "vocara": {
       "command": "npx",
       "args": ["-y", "https://vocarapro.com/api/vocara-mcp.tgz"],
-      "env": { "VOCARA_API_KEY": "vk_live_…", "VOCARA_API_BASE": "…" }
+      "env": { "VOCARA_API_KEY": "vk_live_…", "VOCARA_API_BASE": "https://api.vocarapro.com" }
     }
   }
 }
@@ -341,7 +341,7 @@ gemini mcp add -s user \
 
           <article class="ep" id="base">
             <h3>Base URL and formats</h3>
-            <p>The bot shows the API base URL together with the key; in the examples it is the <code>VOCARA_API_BASE</code> variable. Requests and responses are JSON in UTF-8, audio is <code>audio/mpeg</code> (MP3, 44.1 kHz, 128 kbps). Times are ISO-8601 UTC. A voice is set by its short catalog code: <code>v…</code> for Neo, <code>p…</code> for Pro.</p>
+            <p>The API base URL is <code>https://api.vocarapro.com</code>; in the examples it is the <code>VOCARA_API_BASE</code> variable. Requests and responses are JSON in UTF-8, audio is <code>audio/mpeg</code> (MP3, 44.1 kHz, 128 kbps). Times are ISO-8601 UTC. A voice is set by its short catalog code: <code>v…</code> for Neo, <code>p…</code> for Pro.</p>
             <p>So that retrying after a dropped connection doesn’t charge you twice, add an <code>Idempotency-Key</code> header with any unique string: for 24 hours a retry returns the same job with code <code>200</code> and the <code>Idempotent-Replayed: true</code> header, with no second charge.</p>
           </article>
 

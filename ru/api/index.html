@@ -216,7 +216,7 @@ await writeFile("speech.mp3", Buffer.from(await r.arrayBuffer()));</code></pre>
           <h3>Отправь текст</h3>
           <p>Один <code>POST /v1/speech</code> с текстом и кодом голоса из <a class="link" href="../voices/">каталога</a>.</p>
 <pre class="step3__vis" aria-hidden="true">export VOCARA_API_KEY=vk_live_…
-export VOCARA_API_BASE=…   <span class="t-c"># из бота</span>
+export VOCARA_API_BASE=https://api.vocarapro.com
 curl "$VOCARA_API_BASE/v1/speech" …</pre>
         </li>
         <li class="step3 reveal">
@@ -267,7 +267,7 @@ curl "$VOCARA_API_BASE/v1/speech" …</pre>
           </div>
 <pre data-pane="claude" data-lang="sh"><code># Терминал: сервер для всех твоих проектов (scope user)
 claude mcp add --transport stdio --scope user \
-  --env VOCARA_API_KEY=vk_live_… --env VOCARA_API_BASE=… \
+  --env VOCARA_API_KEY=vk_live_… --env VOCARA_API_BASE=https://api.vocarapro.com \
   vocara -- npx -y https://vocarapro.com/api/vocara-mcp.tgz</code></pre>
 <pre data-pane="codex" data-lang="toml" hidden><code># ~/.codex/config.toml
 [mcp_servers.vocara]
@@ -281,7 +281,7 @@ env_vars = ["VOCARA_API_KEY", "VOCARA_API_BASE"]  # берутся из твое
       "type": "stdio",
       "command": "npx",
       "args": ["-y", "https://vocarapro.com/api/vocara-mcp.tgz"],
-      "env": { "VOCARA_API_KEY": "vk_live_…", "VOCARA_API_BASE": "…" }
+      "env": { "VOCARA_API_KEY": "vk_live_…", "VOCARA_API_BASE": "https://api.vocarapro.com" }
     }
   }
 }</code></pre>
@@ -292,16 +292,16 @@ mcp_servers:
     args: ["-y", "https://vocarapro.com/api/vocara-mcp.tgz"]
     env:
       VOCARA_API_KEY: "vk_live_…"
-      VOCARA_API_BASE: "…"</code></pre>
+      VOCARA_API_BASE: "https://api.vocarapro.com"</code></pre>
 <pre data-pane="openclaw" data-lang="sh" hidden><code># запись в ~/.openclaw/openclaw.json → mcp.servers.vocara
 openclaw mcp set vocara '{
   "command": "npx",
   "args": ["-y", "https://vocarapro.com/api/vocara-mcp.tgz"],
-  "env": { "VOCARA_API_KEY": "vk_live_…", "VOCARA_API_BASE": "…" }
+  "env": { "VOCARA_API_KEY": "vk_live_…", "VOCARA_API_BASE": "https://api.vocarapro.com" }
 }'</code></pre>
 <pre data-pane="gemini" data-lang="sh" hidden><code># ~/.gemini/settings.json → mcpServers (scope user)
 gemini mcp add -s user \
-  -e VOCARA_API_KEY=vk_live_… -e VOCARA_API_BASE=… \
+  -e VOCARA_API_KEY=vk_live_… -e VOCARA_API_BASE=https://api.vocarapro.com \
   vocara npx -y https://vocarapro.com/api/vocara-mcp.tgz</code></pre>
 <pre data-pane="json" data-lang="json" hidden><code>// Claude Desktop, Windsurf, Cline, Copilot CLI и другие с mcpServers
 {
@@ -309,7 +309,7 @@ gemini mcp add -s user \
     "vocara": {
       "command": "npx",
       "args": ["-y", "https://vocarapro.com/api/vocara-mcp.tgz"],
-      "env": { "VOCARA_API_KEY": "vk_live_…", "VOCARA_API_BASE": "…" }
+      "env": { "VOCARA_API_KEY": "vk_live_…", "VOCARA_API_BASE": "https://api.vocarapro.com" }
     }
   }
 }
@@ -341,7 +341,7 @@ gemini mcp add -s user \
 
           <article class="ep" id="base">
             <h3>Адрес и форматы</h3>
-            <p>Базовый адрес API бот показывает вместе с ключом; в примерах это переменная <code>VOCARA_API_BASE</code>. Запросы и ответы — JSON в UTF-8, аудио — <code>audio/mpeg</code> (MP3, 44,1 кГц, 128 кбит/с). Время — ISO-8601 UTC. Голос задаётся коротким кодом из каталога: <code>v…</code> — Neo, <code>p…</code> — Pro.</p>
+            <p>Базовый адрес API — <code>https://api.vocarapro.com</code>; в примерах это переменная <code>VOCARA_API_BASE</code>. Запросы и ответы — JSON в UTF-8, аудио — <code>audio/mpeg</code> (MP3, 44,1 кГц, 128 кбит/с). Время — ISO-8601 UTC. Голос задаётся коротким кодом из каталога: <code>v…</code> — Neo, <code>p…</code> — Pro.</p>
             <p>Чтобы повтор запроса после обрыва связи не списал кредиты дважды, добавь заголовок <code>Idempotency-Key</code> с любой уникальной строкой: в течение 24 часов повтор вернёт ту же задачу с кодом <code>200</code> и заголовком <code>Idempotent-Replayed: true</code>, без повторного списания.</p>
           </article>
 
