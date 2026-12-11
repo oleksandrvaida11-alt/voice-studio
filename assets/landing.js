@@ -62,7 +62,18 @@
   var nf = new Intl.NumberFormat(L.loc);
 
   // ── бренд і посилання ─────────────────────────────────────────────
-  var tg = "https://t.me/" + SITE.bot;
+  // 11.12.2026: кожне посилання на бота з сайту несе мітку ?start=site…, інакше в «Звідки прийшли»
+  // весь трафік сайту падав у «—» і виглядав як «невідомо звідки».
+  var tgTag = (function () {
+    var p = location.pathname.replace(/^\/(uk|en|ru|es|pt|tr|vi)(?=\/|$)/, "") || "/";
+    if (p.indexOf("/voices") === 0) return "site_voices";
+    if (p.indexOf("/api") === 0) return "site_api";
+    if (p.indexOf("/blog") === 0) return "site_blog";
+    if (p.indexOf("/telegram-bot") === 0) return "site_tgbot";
+    if (p.indexOf("/video") === 0) return "site_video";
+    return "site";
+  })();
+  var tg = "https://t.me/" + SITE.bot + "?start=" + tgTag;
   $$("[data-tg]").forEach(function (a) { a.href = tg; });
   $$("[data-support]").forEach(function (a) { a.href = SITE.support ? "https://t.me/" + SITE.support : tg; });
   $$("[data-brand]").forEach(function (el) { el.textContent = SITE.brand; });
